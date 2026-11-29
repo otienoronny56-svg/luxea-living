@@ -45,7 +45,8 @@
     'id', 'ref_id', 'business_name', 'contact_person', 'phone',
     'coverage_areas', 'services_offered',
     'price_wash_fold_per_kg', 'price_linen_turnover_set', 'price_dry_clean_suit',
-    'express_available', 'status', 'rating', 'completed_orders_count', 'created_at'
+    'express_available', 'status', 'rating', 'completed_orders_count',
+    'logo_url', 'cover_image_url', 'gallery_urls', 'created_at'
   ].join(',');
 
   function getCredentials() {
@@ -964,6 +965,9 @@
         coverage_areas: partnerData.coverageAreas || ['Westlands', 'Kilimani', 'Ruaka'],
         price_wash_fold_per_kg: parseFloat(partnerData.priceWashFold) || 250,
         price_linen_turnover_set: parseFloat(partnerData.priceLinenTurnover) || 1500,
+        logo_url: partnerData.logoUrl || null,
+        cover_image_url: partnerData.coverImageUrl || null,
+        gallery_urls: Array.isArray(partnerData.galleryUrls) ? partnerData.galleryUrls : [],
         price_dry_clean_suit: parseFloat(partnerData.priceDryClean) || 900,
         express_available: partnerData.expressAvailable !== false,
         status: 'pending',

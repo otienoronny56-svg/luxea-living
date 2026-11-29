@@ -19,23 +19,42 @@
     .hotels-hero { position: relative; max-width: 1180px; margin: 22px auto 0; border-radius: 20px; overflow: hidden; height: 240px; }
     .hotels-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hotels-hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(24,16,12,0.82) 0%, rgba(24,16,12,0.18) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 32px; color: #FFFFFF; }
-    .hotels-wrap { max-width: 1180px; margin: 28px auto 56px; padding: 0 20px; }
-    #hotelsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; align-items: stretch; }
-    .hotel-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(36,24,18,0.05); transition: transform 0.22s ease, box-shadow 0.22s ease; }
-    .hotel-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(36,24,18,0.09); }
+    .hotels-wrap { max-width: 1180px; margin: 24px auto 56px; padding: 0 20px; }
+    .lux-layout-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .lux-layout-meta { font-size: 0.84rem; color: #604D42; font-weight: 600; }
+    .lux-layout-switcher { display: inline-flex; align-items: center; gap: 4px; padding: 4px; background: rgba(255,255,255,0.78); backdrop-filter: blur(12px); border: 1px solid rgba(178,135,86,0.28); border-radius: 999px; box-shadow: 0 4px 16px rgba(36,24,18,0.05); }
+    .lux-layout-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: none; background: transparent; color: #604D42; font-size: 0.78rem; font-weight: 700; border-radius: 999px; cursor: pointer; transition: all 0.2s ease; }
+    .lux-layout-btn:hover { color: #241812; }
+    .lux-layout-btn.active { background: #241812; color: #F9F6F0; box-shadow: 0 3px 10px rgba(36,24,18,0.18); }
+
+    /* Default: Futuristic Asymmetric Bento Grid */
+    #hotelsGrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; align-items: stretch; }
+    #hotelsGrid.layout-bento .hotel-card { grid-column: span 6; }
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) .hotel-media { height: 100%; min-height: 300px; }
+    /* Classic Even Grid */
+    #hotelsGrid.layout-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+    #hotelsGrid.layout-grid .hotel-card { grid-column: auto; display: flex; flex-direction: column; }
+    /* Editorial Showcase List */
+    #hotelsGrid.layout-list { grid-template-columns: 1fr; }
+    #hotelsGrid.layout-list .hotel-card { grid-column: auto; display: grid; grid-template-columns: 340px 1fr; }
+    #hotelsGrid.layout-list .hotel-media { height: 100%; min-height: 240px; }
+
+    .hotel-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(36,24,18,0.05); transition: transform 0.24s ease, box-shadow 0.24s ease; }
+    .hotel-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(36,24,18,0.1); }
     .hotel-media { position: relative; height: 220px; background: #1E140F; overflow: hidden; flex-shrink: 0; }
-    .hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .hotel-card:hover .hotel-media img { transform: scale(1.03); }
-    .hotel-media-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,16,12,0.08) 0%, rgba(24,16,12,0.62) 100%); pointer-events: none; }
-    .hotel-rating-pill { position: absolute; top: 12px; right: 12px; background: rgba(24,16,12,0.78); backdrop-filter: blur(6px); color: #F5E6D3; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
-    .hotel-area-pill { position: absolute; bottom: 12px; left: 14px; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
-    .hotel-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
+    .hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .hotel-card:hover .hotel-media img { transform: scale(1.04); }
+    .hotel-media-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,16,12,0.08) 0%, rgba(24,16,12,0.65) 100%); pointer-events: none; }
+    .hotel-rating-pill { position: absolute; top: 14px; right: 14px; background: rgba(24,16,12,0.72); backdrop-filter: blur(8px); color: #F5E6D3; font-size: 0.78rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); }
+    .hotel-area-pill { position: absolute; bottom: 14px; left: 16px; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .hotel-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
     .hotel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid rgba(178,135,86,0.16); padding-bottom: 12px; }
-    .hotel-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; line-height: 1.15; margin: 0; color: #241812; }
+    .hotel-title { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; line-height: 1.15; margin: 0; color: #241812; }
     .hotel-from { font-size: 0.76rem; color: #604D42; white-space: nowrap; }
-    .hotel-from strong { color: #241812; font-size: 0.92rem; }
+    .hotel-from strong { color: #241812; font-size: 0.94rem; }
     .hotel-rooms { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .room-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #FDFBF7; border: 1px solid rgba(178,135,86,0.16); border-radius: 10px; }
+    .room-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #FDFBF7; border: 1px solid rgba(178,135,86,0.16); border-radius: 12px; }
     .room-info { min-width: 0; }
     .room-name { font-size: 0.85rem; font-weight: 700; color: #241812; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .room-specs { font-size: 0.72rem; color: #756256; margin-top: 2px; }
@@ -43,9 +62,16 @@
     .room-price { font-size: 0.85rem; font-weight: 700; color: #241812; text-align: right; }
     .room-price small { display: block; font-size: 0.68rem; font-weight: 500; color: #756256; }
     .room-book-btn { padding: 6px 12px; font-size: 0.76rem; border-radius: 8px; white-space: nowrap; }
+    @media (max-width: 900px) {
+      #hotelsGrid.layout-bento .hotel-card,
+      #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1),
+      #hotelsGrid.layout-list .hotel-card { grid-column: span 12; display: flex; flex-direction: column; }
+      #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) .hotel-media,
+      #hotelsGrid.layout-list .hotel-media { height: 220px; min-height: 220px; }
+    }
     @media (max-width: 720px) {
       .hotels-hero { margin: 12px 16px 0; height: 200px; }
-      #hotelsGrid { grid-template-columns: 1fr; }
+      #hotelsGrid.layout-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -76,7 +102,15 @@
   </section>
 
   <main class="hotels-wrap">
-    <div id="hotelsGrid"></div>
+    <div class="lux-layout-bar">
+      <div class="lux-layout-meta" id="hotelsCountLabel">Curated Partner Hotels</div>
+      <div class="lux-layout-switcher" role="group" aria-label="Choose grid layout">
+        <button type="button" class="lux-layout-btn active" data-layout="bento">✦ Bento</button>
+        <button type="button" class="lux-layout-btn" data-layout="grid">⊞ Grid</button>
+        <button type="button" class="lux-layout-btn" data-layout="list">☰ Showcase</button>
+      </div>
+    </div>
+    <div id="hotelsGrid" class="layout-bento"></div>
   </main>
 
   <script src="/assets/js/main.js?v=3.0.0"></script>
@@ -145,6 +179,23 @@
       }
 
       const list = [...HOTELS, ...extraHotels];
+      const countEl = document.getElementById('hotelsCountLabel');
+      if (countEl) countEl.textContent = `${list.length} Verified Luxury Partner Hotels`;
+
+      // Interactive layout switcher (Bento / Grid / Showcase)
+      const savedLayout = localStorage.getItem('luxea_hotels_layout') || 'bento';
+      const applyLayout = (mode) => {
+        grid.classList.remove('layout-bento', 'layout-grid', 'layout-list');
+        grid.classList.add(`layout-${mode}`);
+        document.querySelectorAll('.lux-layout-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.layout === mode);
+        });
+        localStorage.setItem('luxea_hotels_layout', mode);
+      };
+      applyLayout(savedLayout);
+      document.querySelectorAll('.lux-layout-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLayout(btn.dataset.layout));
+      });
       grid.innerHTML = list.map(h => {
         const minKes = Math.min(...h.rooms.map(r => r.kes));
         return `

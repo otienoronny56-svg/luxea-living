@@ -109,7 +109,16 @@
       </div>
 
       <!-- Providers Grid Container (Injected by laundryManager.js) -->
-      <div id="laundryProvidersGrid" class="laundry-providers-grid">
+      <div class="lux-layout-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <span style="font-size:0.84rem; color:#604D42; font-weight:600;">Verified Fabric Care &amp; Linen Valets</span>
+        <div class="lux-layout-switcher" role="group" aria-label="Choose laundry layout">
+          <button type="button" class="lux-layout-btn active" data-laundry-layout="bento">✦ Bento</button>
+          <button type="button" class="lux-layout-btn" data-laundry-layout="grid">⊞ Grid</button>
+          <button type="button" class="lux-layout-btn" data-laundry-layout="list">☰ Showcase</button>
+        </div>
+      </div>
+
+      <div id="laundryProvidersGrid" class="laundry-providers-grid layout-bento">
         <!-- Rendered Provider Cards -->
       </div>
 
@@ -323,6 +332,22 @@
                 <input type="checkbox" id="expressAvailable" checked>
                 <strong>Offer Express Same-Day Service (Turnaround under 6 hours)</strong>
               </label>
+            </div>
+          </div>
+
+          <!-- Brand Logo & Client Satisfaction Photos -->
+          <div style="background: var(--color-linen-light); padding: 18px; border-radius: var(--radius-md); border: 1px solid var(--color-khaki-light);">
+            <strong style="display: block; font-size: 0.95rem; color: var(--color-espresso); margin-bottom: 6px;">Brand Identity &amp; Client Satisfaction Gallery</strong>
+            <p style="font-size: 0.8rem; color: var(--color-cocoa); margin: 0 0 14px;">Upload your business logo and photos of freshly pressed linens, packaged deliveries, or happy client setups to stand out.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+              <div class="form-group">
+                <label class="form-label" for="regLogoFile">Business Logo (PNG / JPG / WEBP)</label>
+                <input type="file" id="regLogoFile" class="form-control" accept="image/*">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regGalleryFiles">Work &amp; Client Satisfaction Photos (up to 4)</label>
+                <input type="file" id="regGalleryFiles" class="form-control" accept="image/*" multiple>
+              </div>
             </div>
           </div>
 
@@ -551,6 +576,25 @@
         }
       });
     });
+  </script>
+  <script>
+    (function () {
+      const grid = document.getElementById('laundryProvidersGrid');
+      if (!grid) return;
+      const saved = localStorage.getItem('luxea_laundry_layout') || 'bento';
+      const apply = (mode) => {
+        grid.classList.remove('layout-bento', 'layout-grid', 'layout-list');
+        grid.classList.add('layout-' + mode);
+        document.querySelectorAll('[data-laundry-layout]').forEach(b => {
+          b.classList.toggle('active', b.dataset.laundryLayout === mode);
+        });
+        localStorage.setItem('luxea_laundry_layout', mode);
+      };
+      apply(saved);
+      document.querySelectorAll('[data-laundry-layout]').forEach(b => {
+        b.addEventListener('click', () => apply(b.dataset.laundryLayout));
+      });
+    })();
   </script>
 </body>
 </html>

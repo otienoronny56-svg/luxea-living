@@ -473,3 +473,166 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   MODERN LUXURY VALET CARDS, MEDIA & FUTURISTIC LAYOUT SWITCHER
+   ========================================================================== */
+.lux-layout-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(178, 135, 86, 0.28);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(36, 24, 18, 0.05);
+}
+.lux-layout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border: none;
+  background: transparent;
+  color: #604D42;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lux-layout-btn:hover { color: #241812; }
+.lux-layout-btn.active {
+  background: #241812;
+  color: #F9F6F0;
+  box-shadow: 0 3px 10px rgba(36, 24, 18, 0.18);
+}
+
+.provider-card {
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 22px !important;
+  border: 1px solid rgba(178, 135, 86, 0.22) !important;
+  box-shadow: 0 10px 28px rgba(36, 24, 18, 0.06);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+.provider-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(36, 24, 18, 0.1);
+}
+.provider-cover {
+  position: relative;
+  height: 185px;
+  background: #1E140F;
+  overflow: hidden;
+}
+.provider-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.provider-card:hover .provider-cover img { transform: scale(1.04); }
+.provider-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24,16,12,0.08) 0%, rgba(24,16,12,0.68) 100%);
+}
+.provider-logo-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #241812;
+}
+.provider-logo-badge img { width: 100%; height: 100%; object-fit: cover; }
+.provider-cover .provider-rating-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(24, 16, 12, 0.76);
+  backdrop-filter: blur(8px);
+  color: #F5E6D3;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.provider-card-inner {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  gap: 14px;
+}
+.provider-proof-strip {
+  margin-top: 10px;
+}
+.provider-proof-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8C6436;
+  margin-bottom: 6px;
+}
+.provider-proof-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.provider-proof-thumbs img {
+  width: 100%;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(178, 135, 86, 0.2);
+}
+
+@media (min-width: 900px) {
+  .laundry-providers-grid.layout-bento {
+    display: grid !important;
+    grid-template-columns: repeat(12, 1fr) !important;
+    gap: 22px !important;
+  }
+  .laundry-providers-grid.layout-bento .provider-card {
+    grid-column: span 4;
+  }
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+1) {
+    grid-column: span 7;
+  }
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+2) {
+    grid-column: span 5;
+  }
+  .laundry-providers-grid.layout-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 22px !important;
+  }
+  .laundry-providers-grid.layout-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+  .laundry-providers-grid.layout-list .provider-card {
+    display: grid !important;
+    grid-template-columns: 300px 1fr !important;
+  }
+  .laundry-providers-grid.layout-list .provider-cover {
+    height: 100% !important;
+    min-height: 240px;
+  }
+}

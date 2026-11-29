@@ -1218,3 +1218,84 @@ body.detail-open .stays-page-wrap {
   }
 }
 
+
+
+/* ==========================================================================
+   FUTURISTIC LAYOUT SWITCHER & ASYMMETRIC BENTO GRID
+   ========================================================================== */
+.lux-layout-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(178, 135, 86, 0.28);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(36, 24, 18, 0.05);
+}
+.lux-layout-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 13px;
+  border: none;
+  background: transparent;
+  color: #604D42;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lux-layout-btn:hover { color: #241812; }
+.lux-layout-btn.active {
+  background: #241812;
+  color: #F9F6F0;
+  box-shadow: 0 3px 10px rgba(36, 24, 18, 0.18);
+}
+
+@media (min-width: 900px) {
+  .browse-feed.layout-bento {
+    display: grid !important;
+    grid-template-columns: repeat(12, 1fr) !important;
+    gap: 22px !important;
+  }
+  .browse-feed.layout-bento .browse-card {
+    grid-column: span 4;
+    border-radius: 22px;
+  }
+  .browse-feed.layout-bento .browse-card:nth-child(5n+1) {
+    grid-column: span 8;
+  }
+  .browse-feed.layout-bento .browse-card:nth-child(5n+1) .browse-card-media {
+    height: 320px;
+  }
+  .browse-feed.layout-bento .browse-card:nth-child(5n+2) {
+    grid-column: span 4;
+  }
+  .browse-feed.layout-bento .browse-card:nth-child(5n+2) .browse-card-media {
+    height: 320px;
+  }
+
+  .browse-feed.layout-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 22px !important;
+  }
+
+  .browse-feed.layout-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  .browse-feed.layout-list .browse-card {
+    display: grid !important;
+    grid-template-columns: 360px 1fr !important;
+    align-items: stretch;
+  }
+  .browse-feed.layout-list .browse-card-media {
+    height: 100% !important;
+    min-height: 230px;
+  }
+}

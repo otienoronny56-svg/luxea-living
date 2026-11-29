@@ -231,59 +231,95 @@ export function initLaundryManager() {
       return;
     }
 
-    providersContainer.innerHTML = filtered.map(provider => {
+    const FALLBACK_COVERS = [
+      'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&w=900&q=80'
+    ];
+    const FALLBACK_GALLERY = [
+      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=400&q=80',
+      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=400&q=80'
+    ];
+
+    providersContainer.innerHTML = filtered.map((provider, idx) => {
       const areasHtml = (provider.coverage_areas || []).map(a => `<span class="provider-area-tag">${a}</span>`).join('');
+      const coverUrl = provider.cover_image_url || FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
+      const initials = (provider.business_name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const logoHtml = provider.logo_url
+        ? `<img src="${provider.logo_url}" alt="${provider.business_name} logo" loading="lazy">`
+        : `<span>${initials}</span>`;
+      const gallery = (Array.isArray(provider.gallery_urls) && provider.gallery_urls.length > 0)
+        ? provider.gallery_urls.slice(0, 3)
+        : FALLBACK_GALLERY;
 
       return `
         <div class="provider-card" data-provider-id="${provider.id}">
-          <div>
-            <div class="provider-header">
-              <div>
-                <span style="font-size: 0.68rem; font-weight: 700; color: var(--color-camel-dark); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">
-                  ✦ VERIFIED LUXEA PARTNER
-                </span>
-                <h3 class="provider-title">${provider.business_name}</h3>
-              </div>
-              <div class="provider-rating-pill">
-                <span>★ ${provider.rating || '5.0'}</span>
-                <small style="opacity: 0.8;">(${provider.completed_orders_count || 12})</small>
-              </div>
-            </div>
-
-            <div class="provider-areas-tags">
-              ${areasHtml}
-            </div>
-
-            <p class="provider-bio">${provider.tagline || 'Specialized in fast, spotless fabric care with convenient doorstep delivery.'}</p>
-
-            <div class="provider-pricing-box">
-              <div class="pricing-row">
-                <span>🧺 Wash &amp; Fold</span>
-                <strong><span data-kes="${provider.price_wash_fold_per_kg}">KSh ${provider.price_wash_fold_per_kg}</span> / kg</strong>
-              </div>
-              <div class="pricing-row">
-                <span>👔 Dry Clean Suit</span>
-                <strong data-kes="${provider.price_dry_clean_suit}">KSh ${provider.price_dry_clean_suit}</strong>
-              </div>
-              <div class="pricing-row">
-                <span>🏡 Host Linen Set</span>
-                <strong data-kes="${provider.price_linen_turnover_set}">KSh ${provider.price_linen_turnover_set}</strong>
-              </div>
-              ${provider.express_available ? `
-                <div style="font-size: 0.74rem; color: #166534; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 4px;">
-                  ⚡ ${provider.turnaround || 'Same-day express turnaround'}
-                </div>
-              ` : ''}
+          <div class="provider-cover">
+            <img src="${coverUrl}" alt="${provider.business_name}" loading="lazy">
+            <div class="provider-cover-overlay"></div>
+            <div class="provider-logo-badge" title="${provider.business_name}">${logoHtml}</div>
+            <div class="provider-rating-pill">
+              <span>★ ${provider.rating || '5.0'}</span>
+              <small style="opacity: 0.8;">(${provider.completed_orders_count || 12})</small>
             </div>
           </div>
 
-          <div class="provider-footer">
-            <button type="button" class="btn btn-primary btn-sm book-this-provider-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
-              <span>Book Pickup →</span>
-            </button>
-            <a href="tel:${provider.phone}" class="btn btn-outline btn-sm" style="padding: 10px 14px;" title="Call provider directly">
-              <span>📞 Call</span>
-            </a>
+          <div class="provider-card-inner">
+            <div>
+              <div class="provider-header" style="margin-bottom: 8px;">
+                <div>
+                  <span style="font-size: 0.68rem; font-weight: 700; color: var(--color-camel-dark); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">
+                    ✦ VERIFIED LUXEA VALET
+                  </span>
+                  <h3 class="provider-title">${provider.business_name}</h3>
+                </div>
+              </div>
+
+              <div class="provider-areas-tags">
+                ${areasHtml}
+              </div>
+
+              <p class="provider-bio">${provider.tagline || 'Specialized in fast, spotless fabric care with convenient doorstep delivery.'}</p>
+
+              <div class="provider-proof-strip">
+                <div class="provider-proof-label">✦ Client Satisfaction &amp; Care Proof</div>
+                <div class="provider-proof-thumbs">
+                  ${gallery.map(img => `<img src="${img}" alt="Client satisfaction showcase" loading="lazy">`).join('')}
+                </div>
+              </div>
+
+              <div class="provider-pricing-box" style="margin-top: 12px;">
+                <div class="pricing-row">
+                  <span>🧺 Wash &amp; Fold</span>
+                  <strong><span data-kes="${provider.price_wash_fold_per_kg}">KSh ${provider.price_wash_fold_per_kg}</span> / kg</strong>
+                </div>
+                <div class="pricing-row">
+                  <span>👔 Dry Clean Suit</span>
+                  <strong data-kes="${provider.price_dry_clean_suit}">KSh ${provider.price_dry_clean_suit}</strong>
+                </div>
+                <div class="pricing-row">
+                  <span>🏡 Host Linen Set</span>
+                  <strong data-kes="${provider.price_linen_turnover_set}">KSh ${provider.price_linen_turnover_set}</strong>
+                </div>
+                ${provider.express_available ? `
+                  <div style="font-size: 0.74rem; color: #166534; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 4px;">
+                    ⚡ ${provider.turnaround || 'Same-day express turnaround'}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="provider-footer">
+              <button type="button" class="btn btn-primary btn-sm book-this-provider-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
+                <span>Book Pickup →</span>
+              </button>
+              <a href="tel:${provider.phone}" class="btn btn-outline btn-sm" style="padding: 10px 14px;" title="Call provider directly">
+                <span>📞 Call</span>
+              </a>
+            </div>
           </div>
         </div>
       `;
@@ -696,6 +732,29 @@ export function initLaundryManager() {
     const coverageCheckboxes = regForm.querySelectorAll('input[name="coverage"]:checked');
     const coverage = Array.from(coverageCheckboxes).map(c => c.value);
 
+    // Optional Logo & Client Satisfaction Gallery uploads to Supabase Storage
+    let logoUrl = null;
+    const galleryUrls = [];
+    const client = window.LuxeaDB?.getClient?.();
+    const uploadLaundryImg = async (file, folder) => {
+      if (!client || !file) return null;
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `laundry/${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${safeName}`;
+      const { error } = await client.storage.from('lux_listings').upload(path, file, { upsert: true });
+      if (error) return null;
+      const { data } = client.storage.from('lux_listings').getPublicUrl(path);
+      return data?.publicUrl || null;
+    };
+
+    const logoFile = regForm.querySelector('#regLogoFile')?.files?.[0];
+    if (logoFile) logoUrl = await uploadLaundryImg(logoFile, 'logos');
+
+    const galleryFiles = Array.from(regForm.querySelector('#regGalleryFiles')?.files || []).slice(0, 4);
+    for (const f of galleryFiles) {
+      const url = await uploadLaundryImg(f, 'gallery');
+      if (url) galleryUrls.push(url);
+    }
+
     const partnerData = {
       businessName: regForm.querySelector('#bizName').value.trim(),
       contactPerson: regForm.querySelector('#contactPerson').value.trim(),
@@ -706,7 +765,10 @@ export function initLaundryManager() {
       priceWashFold: parseFloat(regForm.querySelector('#priceWashFold').value) || 250,
       priceLinenTurnover: parseFloat(regForm.querySelector('#priceLinenTurnover').value) || 1500,
       priceDryClean: parseFloat(regForm.querySelector('#priceDryClean').value) || 900,
-      expressAvailable: regForm.querySelector('#expressAvailable').checked
+      expressAvailable: regForm.querySelector('#expressAvailable').checked,
+      logoUrl,
+      coverImageUrl: galleryUrls[0] || null,
+      galleryUrls
     };
 
     try {

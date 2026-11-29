@@ -90,13 +90,20 @@
       </div>
 
       <!-- Results Subhead Row (Phone 2) -->
-      <div class="results-subhead">
-        <span id="resultsCount">Loading curated stays...</span>
-        <span id="activeFilterSummary" style="font-size: 0.8rem; color: var(--color-camel-dark);">Showing all stays</span>
+      <div class="results-subhead" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span id="resultsCount">Loading curated stays...</span>
+          <span id="activeFilterSummary" style="font-size: 0.8rem; color: var(--color-camel-dark); margin-left: 8px;">Showing all stays</span>
+        </div>
+        <div class="lux-layout-switcher" role="group" aria-label="Choose stays layout">
+          <button type="button" class="lux-layout-btn active" data-stays-layout="bento">✦ Bento</button>
+          <button type="button" class="lux-layout-btn" data-stays-layout="grid">⊞ Grid</button>
+          <button type="button" class="lux-layout-btn" data-stays-layout="list">☰ Showcase</button>
+        </div>
       </div>
 
       <!-- Vertical Luxury Property Feed (Phone 2) -->
-      <div class="browse-feed" id="browseFeedContainer">
+      <div class="browse-feed layout-bento" id="browseFeedContainer">
         <!-- Injected dynamically via JS -->
       </div>
     </div>
@@ -491,6 +498,22 @@
       initFooter();
 
       const feedContainer = document.getElementById('browseFeedContainer');
+
+      // Futuristic Layout Switcher (Bento / Grid / Showcase)
+      const savedStaysLayout = localStorage.getItem('luxea_stays_layout') || 'bento';
+      const applyStaysLayout = (mode) => {
+        if (!feedContainer) return;
+        feedContainer.classList.remove('layout-bento', 'layout-grid', 'layout-list');
+        feedContainer.classList.add(`layout-${mode}`);
+        document.querySelectorAll('[data-stays-layout]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.staysLayout === mode);
+        });
+        localStorage.setItem('luxea_stays_layout', mode);
+      };
+      applyStaysLayout(savedStaysLayout);
+      document.querySelectorAll('[data-stays-layout]').forEach(btn => {
+        btn.addEventListener('click', () => applyStaysLayout(btn.dataset.staysLayout));
+      });
       const browseView = document.getElementById('browseView');
       const detailView = document.getElementById('detailView');
       const backBtn = document.getElementById('backToBrowseBtn');
