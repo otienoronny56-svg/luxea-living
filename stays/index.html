@@ -539,7 +539,8 @@
         try {
           const cachedProps = JSON.parse(localStorage.getItem('luxea_cached_properties') || '[]');
           cachedProps.forEach(cp => {
-            if (!allCatalog.some(s => s.id === cp.id)) {
+            const cpName = (cp.name || '').trim().toLowerCase();
+            if (!allCatalog.some(s => s.id === cp.id || (cpName && (s.name || '').trim().toLowerCase() === cpName))) {
               allCatalog.push({
                 id: cp.id,
                 name: cp.name,
