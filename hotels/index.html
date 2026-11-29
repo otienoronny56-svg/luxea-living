@@ -62,7 +62,23 @@
     .room-price { font-size: 0.85rem; font-weight: 700; color: #241812; text-align: right; }
     .room-price small { display: block; font-size: 0.68rem; font-weight: 500; color: #756256; }
     .room-book-btn { padding: 6px 12px; font-size: 0.76rem; border-radius: 8px; white-space: nowrap; }
+    .hotel-card { cursor: pointer; }
+    .hotel-detail-view { display: none; }
+    .hotel-detail-view.active { display: block; }
+    .hotel-detail-back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(178,135,86,0.32); background: #FFFFFF; color: #241812; font-size: 0.82rem; font-weight: 700; cursor: pointer; margin-bottom: 20px; }
+    .hotel-detail-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-bottom: 28px; }
+    .hotel-detail-main-img { width: 100%; height: 380px; object-fit: cover; border-radius: 22px; display: block; }
+    .hotel-detail-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hotel-detail-thumbs img { width: 100%; height: 184px; object-fit: cover; border-radius: 16px; display: block; }
+    .hotel-detail-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(178,135,86,0.2); }
+    .hotel-rooms-showcase { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+    .hotel-room-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 22px rgba(36,24,18,0.05); }
+    .hotel-room-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .hotel-room-card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
     @media (max-width: 900px) {
+      .hotel-detail-hero { grid-template-columns: 1fr; }
+      .hotel-detail-main-img { height: 260px; }
+      .hotel-detail-thumbs img { height: 130px; }
       #hotelsGrid.layout-bento .hotel-card,
       #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1),
       #hotelsGrid.layout-list .hotel-card { grid-column: span 12; display: flex; flex-direction: column; }
@@ -102,15 +118,19 @@
   </section>
 
   <main class="hotels-wrap">
-    <div class="lux-layout-bar">
-      <div class="lux-layout-meta" id="hotelsCountLabel">Curated Partner Hotels</div>
-      <div class="lux-layout-switcher" role="group" aria-label="Choose grid layout">
-        <button type="button" class="lux-layout-btn active" data-layout="bento">✦ Bento</button>
-        <button type="button" class="lux-layout-btn" data-layout="grid">⊞ Grid</button>
-        <button type="button" class="lux-layout-btn" data-layout="list">☰ Showcase</button>
+    <div id="hotelsBrowseSection">
+      <div class="lux-layout-bar">
+        <div class="lux-layout-meta" id="hotelsCountLabel">Curated Partner Hotels</div>
+        <div class="lux-layout-switcher" role="group" aria-label="Choose grid layout">
+          <button type="button" class="lux-layout-btn active" data-layout="bento">✦ Bento</button>
+          <button type="button" class="lux-layout-btn" data-layout="grid">⊞ Grid</button>
+          <button type="button" class="lux-layout-btn" data-layout="list">☰ Showcase</button>
+        </div>
       </div>
+      <div id="hotelsGrid" class="layout-bento"></div>
     </div>
-    <div id="hotelsGrid" class="layout-bento"></div>
+
+    <section id="hotelDetailSection" class="hotel-detail-view" aria-live="polite"></section>
   </main>
 
   <script src="/assets/js/main.js?v=3.0.0"></script>
@@ -124,11 +144,20 @@
         name: 'JW Marriott Hotel Nairobi',
         area: 'Westlands, Nairobi',
         image: '/assets/images/hotels/jw_marriott_day.webp',
+        gallery: [
+          '/assets/images/hotels/jw_marriott_night.webp',
+          '/assets/images/hotels/urban_hotel_suite.webp',
+          '/assets/images/stays/westlands_loft_bath.webp',
+          '/assets/images/hotels/guest_morning.webp'
+        ],
         rating: '★ 4.98',
+        reviewsCount: 142,
+        description: 'Iconic 5-star skyscraper hotel in the heart of Westlands featuring panoramic skyline suites, rooftop fine dining, luxury spa, and 24-hour executive concierge.',
+        amenities: ['Infinity Pool', 'Executive Lounge', 'Full-Service Spa', 'Airport Chauffeur', 'High-Speed Fiber'],
         rooms: [
-          { name: 'Deluxe King Room', kes: 34500, specs: '1 King • Breakfast' },
-          { name: 'Executive Skyline Suite', kes: 54000, specs: 'Lounge Access • Breakfast' },
-          { name: 'Presidential Suite', kes: 145000, specs: '2 Beds • Butler' }
+          { name: 'Deluxe King Room', kes: 34500, specs: '1 King • 42 m² • Breakfast Included', image: '/assets/images/hotels/urban_hotel_suite.webp' },
+          { name: 'Executive Skyline Suite', kes: 54000, specs: 'Lounge Access • 68 m² • Breakfast', image: '/assets/images/stays/westlands_loft_1.webp' },
+          { name: 'Presidential Suite', kes: 145000, specs: '2 Beds • 140 m² • Private Butler', image: '/assets/images/hotels/jw_marriott_night.webp' }
         ]
       },
       {
@@ -136,11 +165,20 @@
         name: 'Mövenpick Hotel & Residences',
         area: 'Westlands, Nairobi',
         image: '/assets/images/hotels/movenpick_night.webp',
+        gallery: [
+          '/assets/images/hotels/urban_hotel_suite.webp',
+          '/assets/images/stays/nairobi_apts_1.webp',
+          '/assets/images/stays/westlands_loft_bath.webp',
+          '/assets/images/hotels/nairobi_skyline.webp'
+        ],
         rating: '★ 4.94',
+        reviewsCount: 98,
+        description: 'Swiss hospitality meets contemporary Nairobi living with a signature revolving restaurant, heated outdoor pool, and full-service extended-stay residences.',
+        amenities: ['Heated Pool', 'Revolving Restaurant', 'Fitness Studio', 'Valet Parking', 'Room Service'],
         rooms: [
-          { name: 'Superior Room', kes: 24500, specs: '1 Queen • Pool & Gym' },
-          { name: '1-Bedroom Residence', kes: 36000, specs: 'Kitchen • Balcony' },
-          { name: 'Executive Suite', kes: 48000, specs: 'Panoramic View' }
+          { name: 'Superior Room', kes: 24500, specs: '1 Queen • Pool & Gym Access', image: '/assets/images/stays/nordic_bed.webp' },
+          { name: '1-Bedroom Residence', kes: 36000, specs: 'Full Kitchen • Private Balcony', image: '/assets/images/stays/nairobi_apts_1.webp' },
+          { name: 'Executive Suite', kes: 48000, specs: 'Panoramic City View • Lounge', image: '/assets/images/stays/westlands_loft_2.webp' }
         ]
       },
       {
@@ -148,10 +186,19 @@
         name: 'The Sarit Executive Hotel',
         area: 'Parklands / Westlands, Nairobi',
         image: '/assets/images/hotels/urban_hotel_suite.webp',
+        gallery: [
+          '/assets/images/stays/ruaka_studio_1.webp',
+          '/assets/images/stays/nairobi_apts_2.webp',
+          '/assets/images/hotels/guest_morning.webp',
+          '/assets/images/hotels/sheraton_tower.webp'
+        ],
         rating: '★ 4.95',
+        reviewsCount: 64,
+        description: 'Boutique business-class hotel tailored for executives and diplomatic guests, steps from Sarit Centre with soundproof workspaces and bespoke breakfast.',
+        amenities: ['Business Center', 'Artisan Breakfast', 'Valet Parking', 'Express Laundry', '24/7 Security'],
         rooms: [
-          { name: 'Executive Studio', kes: 19500, specs: 'Work Desk • Breakfast' },
-          { name: 'Corner City Suite', kes: 29000, specs: 'Living Area • Valet' }
+          { name: 'Executive Studio', kes: 19500, specs: 'Work Desk • Breakfast Included', image: '/assets/images/stays/ruaka_studio_1.webp' },
+          { name: 'Corner City Suite', kes: 29000, specs: 'Separate Living Area • Valet', image: '/assets/images/stays/nairobi_apts_2.webp' }
         ]
       }
     ];
@@ -199,11 +246,11 @@
       grid.innerHTML = list.map(h => {
         const minKes = Math.min(...h.rooms.map(r => r.kes));
         return `
-        <article class="hotel-card">
+        <article class="hotel-card" data-hotel-id="${h.id}">
           <div class="hotel-media">
             <img src="${h.image}" alt="${h.name}" loading="lazy">
             <div class="hotel-media-overlay"></div>
-            <span class="hotel-rating-pill">${h.rating}</span>
+            <span class="hotel-rating-pill">${h.rating}${h.reviewsCount ? ` (${h.reviewsCount})` : ''}</span>
             <span class="hotel-area-pill">${h.area}</span>
           </div>
           <div class="hotel-body">
@@ -221,15 +268,97 @@
                   </div>
                   <div class="room-action">
                     <div class="room-price" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)}<small>/ night</small></div>
-                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm room-book-btn">Book</a>
+                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm room-book-btn" onclick="event.stopPropagation()">Book</a>
                   </div>
                 </div>
               `).join('')}
             </div>
+
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; border-radius:10px;" data-open-hotel="${h.id}">
+              View All Rooms, Photos &amp; Pricing →
+            </button>
           </div>
         </article>
       `;
       }).join('');
+
+      const browseSection = document.getElementById('hotelsBrowseSection');
+      const detailSection = document.getElementById('hotelDetailSection');
+      const heroSection = document.querySelector('.hotels-hero');
+
+      function openHotelDetail(hotelId) {
+        const h = list.find(item => item.id === hotelId);
+        if (!h || !detailSection) return;
+        const gallery = (h.gallery && h.gallery.length > 0) ? h.gallery : [h.image];
+        const minKes = Math.min(...h.rooms.map(r => r.kes));
+
+        detailSection.innerHTML = `
+          <button type="button" class="hotel-detail-back" id="backToHotelsBtn">← Back to All Hotels</button>
+          <div class="hotel-detail-hero">
+            <img src="${h.image}" alt="${h.name}" class="hotel-detail-main-img">
+            <div class="hotel-detail-thumbs">
+              ${gallery.slice(0, 4).map(src => `<img src="${src}" alt="${h.name} gallery" loading="lazy">`).join('')}
+            </div>
+          </div>
+
+          <div class="hotel-detail-header">
+            <div>
+              <div style="font-size:0.76rem; font-weight:700; color:#8C6436; text-transform:uppercase; letter-spacing:0.08em;">✦ VERIFIED LUXEA PARTNER HOTEL • ${h.area}</div>
+              <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3vw,2.7rem); margin:6px 0 8px;">${h.name}</h1>
+              <p style="margin:0; max-width:720px; font-size:0.94rem; color:#604D42; line-height:1.6;">${h.description || 'Verified luxury hotel partner with curated suites and direct concierge reservation.'}</p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+                ${(h.amenities || ['Verified Partner', 'Direct Concierge']).map(a => `<span style="padding:5px 12px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(178,135,86,0.28); font-size:0.76rem; font-weight:600; color:#4A342A;">✓ ${a}</span>`).join('')}
+              </div>
+            </div>
+            <div style="text-align:right; background:#FFFFFF; padding:16px 20px; border-radius:16px; border:1px solid rgba(178,135,86,0.24);">
+              <div style="font-size:1.1rem; font-weight:800; color:#B28756;">${h.rating} <small style="font-weight:500; color:#604D42;">(${h.reviewsCount || 24} reviews)</small></div>
+              <div style="font-size:0.8rem; color:#604D42; margin-top:6px;">Rooms starting from</div>
+              <div style="font-size:1.35rem; font-weight:800; color:#241812;" data-kes="${minKes}">${fmt(minKes)} <small style="font-size:0.76rem; font-weight:500;">/ night</small></div>
+            </div>
+          </div>
+
+          <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; margin:0 0 16px;">Available Rooms &amp; Suites (${h.rooms.length})</h2>
+          <div class="hotel-rooms-showcase">
+            ${h.rooms.map(r => `
+              <div class="hotel-room-card">
+                <img src="${r.image || h.image}" alt="${r.name}" loading="lazy">
+                <div class="hotel-room-card-body">
+                  <div>
+                    <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; margin:0 0 4px;">${r.name}</h3>
+                    <div style="font-size:0.82rem; color:#604D42;">${r.specs}</div>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid rgba(178,135,86,0.16);">
+                    <div style="font-size:1.08rem; font-weight:800; color:#241812;" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)} <small style="font-size:0.74rem; font-weight:500; color:#756256;">/ night</small></div>
+                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book This Room →</a>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        if (browseSection) browseSection.style.display = 'none';
+        if (heroSection) heroSection.style.display = 'none';
+        detailSection.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.history.replaceState(null, '', `?hotel=${encodeURIComponent(h.id)}`);
+        window.LuxeaCurrency?.refreshPrices?.();
+
+        document.getElementById('backToHotelsBtn')?.addEventListener('click', () => {
+          detailSection.classList.remove('active');
+          if (browseSection) browseSection.style.display = '';
+          if (heroSection) heroSection.style.display = '';
+          window.history.replaceState(null, '', window.location.pathname);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      grid.querySelectorAll('.hotel-card').forEach(card => {
+        card.addEventListener('click', () => openHotelDetail(card.dataset.hotelId));
+      });
+
+      const initialHotel = new URLSearchParams(window.location.search).get('hotel');
+      if (initialHotel) openHotelDetail(initialHotel);
 
       window.LuxeaCurrency?.refreshPrices?.();
     });

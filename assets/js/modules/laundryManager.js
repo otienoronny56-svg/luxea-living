@@ -316,14 +316,135 @@ export function initLaundryManager() {
               <button type="button" class="btn btn-primary btn-sm book-this-provider-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
                 <span>Book Pickup →</span>
               </button>
-              <a href="tel:${provider.phone}" class="btn btn-outline btn-sm" style="padding: 10px 14px;" title="Call provider directly">
-                <span>📞 Call</span>
-              </a>
+              <button type="button" class="btn btn-outline btn-sm view-provider-detail-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
+                <span>Full Pricing &amp; Photos</span>
+              </button>
             </div>
           </div>
         </div>
       `;
     }).join('');
+
+    const detailPane = document.getElementById('laundryProviderDetailView');
+    const layoutBar = document.querySelector('#laundryBrowseView .lux-layout-bar');
+    const searchBar = document.querySelector('#laundryBrowseView .laundry-search-bar');
+    const locFilters = document.querySelector('#laundryBrowseView .laundry-loc-filters');
+
+    function openProviderDetail(providerId) {
+      const idx = filtered.findIndex(p => p.id === providerId);
+      const p = filtered[idx];
+      if (!p || !detailPane) return;
+
+      const coverUrl = p.cover_image_url || FALLBACK_COVERS[Math.max(0, idx) % FALLBACK_COVERS.length];
+      const initials = (p.business_name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+      const logoHtml = p.logo_url
+        ? `<img src="${p.logo_url}" alt="${p.business_name} logo" style="width:100%;height:100%;object-fit:cover;">`
+        : `<span>${initials}</span>`;
+      const gallery = (Array.isArray(p.gallery_urls) && p.gallery_urls.length > 0) ? p.gallery_urls : FALLBACK_GALLERY;
+
+      const washKg = Number(p.price_wash_fold_per_kg) || 250;
+      const drySuit = Number(p.price_dry_clean_suit) || 900;
+      const linenSet = Number(p.price_linen_turnover_set) || 1500;
+      const duvetSingle = Math.round(washKg * 3);
+      const duvetKing = Math.round(washKg * 4.5);
+      const curtainPanel = Math.round(washKg * 1.8);
+      const blanketHeavy = Math.round(washKg * 3.4);
+      const carpetSmall = Math.round(washKg * 5);
+
+      const serviceMenu = [
+        { icon: '🧺', name: 'Wash, Dry & Fold', unit: 'per kg', kes: washKg, note: 'Everyday wear, sorted by color & fabric' },
+        { icon: '🛏️', name: 'Duvet Cleaning (Single / Double)', unit: 'per duvet', kes: duvetSingle, note: 'Deep sanitization & hypoallergenic rinse' },
+        { icon: '👑', name: 'Duvet Cleaning (Queen / King)', unit: 'per duvet', kes: duvetKing, note: 'High-capacity drum wash & fluff dry' },
+        { icon: '🧣', name: 'Heavy Blankets & Throws', unit: 'per blanket', kes: blanketHeavy, note: 'Soft-finish wool & fleece care' },
+        { icon: '🪟', name: 'Curtains & Blackout Drapes', unit: 'per panel', kes: curtainPanel, note: 'Steam-pressed, hook-safe handling' },
+        { icon: '👔', name: 'Dry Cleaning (Suit / Gown / Coat)', unit: 'per piece', kes: drySuit, note: 'Eco-solvent spotting & hanger delivery' },
+        { icon: '🏡', name: 'Host Linen Turnover Set', unit: 'per bed set', kes: linenSet, note: 'Crisp hotel-grade sheets, duvet cover & towels' },
+        { icon: '🧶', name: 'Area Rugs & Carpets', unit: 'per rug', kes: carpetSmall, note: 'Deep extraction & odor neutralization' }
+      ];
+
+      detailPane.innerHTML = `
+        <button type="button" id="backToLaundryListBtn" style="display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(178,135,86,0.32);background:#FFF;color:#241812;font-size:0.82rem;font-weight:700;cursor:pointer;margin-bottom:20px;">
+          ← Back to All Laundry Valets
+        </button>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-bottom:24px;">
+          <div style="position:relative;border-radius:22px;overflow:hidden;min-height:280px;background:#1E140F;">
+            <img src="${coverUrl}" alt="${p.business_name}" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,16,12,0.1),rgba(24,16,12,0.72));"></div>
+            <div style="position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:12px;">
+              <div style="width:56px;height:56px;border-radius:14px;background:#FFF;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;color:#241812;box-shadow:0 6px 16px rgba(0,0,0,0.25);">${logoHtml}</div>
+              <div style="color:#FFF;">
+                <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#F5E6D3;">✦ VERIFIED LUXEA VALET</div>
+                <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;margin:2px 0 0;color:#FFF;">${p.business_name}</h2>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#FFF;border:1px solid rgba(178,135,86,0.22);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+                <span style="font-weight:800;color:#B28756;font-size:1rem;">★ ${p.rating || '5.0'} <small style="font-weight:500;color:#604D42;">(${p.completed_orders_count || 12} completed orders)</small></span>
+                ${p.express_available ? '<span style="font-size:0.74rem;font-weight:700;color:#166534;background:#DCFCE7;padding:4px 10px;border-radius:999px;">⚡ Express Available</span>' : ''}
+              </div>
+              <p style="font-size:0.9rem;color:#604D42;margin:0 0 12px;line-height:1.55;">${p.tagline || 'Specialized in spotless fabric care, duvets, curtains, and hotel-grade host linen turnovers with doorstep pickup.'}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+                ${(p.coverage_areas || []).map(a => `<span class="provider-area-tag">${a}</span>`).join('')}
+              </div>
+              <div style="font-size:0.74rem;font-weight:700;color:#8C6436;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">✦ Client Satisfaction &amp; Quality Gallery</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                ${gallery.slice(0, 3).map(img => `<img src="${img}" alt="Client work showcase" style="width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(178,135,86,0.2);">`).join('')}
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="detailBookProviderBtn" style="flex:1;justify-content:center;padding:11px 16px;">Book Pickup with ${p.business_name} →</button>
+              <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="padding:11px 16px;">📞 Call</a>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin:0 0 14px;color:#241812;">Complete Service &amp; Itemized Pricing Menu</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:28px;">
+          ${serviceMenu.map(item => `
+            <div style="background:#FFF;border:1px solid rgba(178,135,86,0.2);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="font-weight:700;font-size:0.92rem;color:#241812;">${item.icon} ${item.name}</div>
+                <div style="font-size:0.75rem;color:#756256;margin-top:3px;">${item.note}</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0;">
+                <strong style="font-size:0.98rem;color:#241812;" data-kes="${item.kes}">KSh ${item.kes.toLocaleString()}</strong>
+                <div style="font-size:0.7rem;color:#8C6436;font-weight:600;">${item.unit}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      providersContainer.classList.add('hidden');
+      if (layoutBar) layoutBar.style.display = 'none';
+      if (searchBar) searchBar.style.display = 'none';
+      if (locFilters) locFilters.style.display = 'none';
+      detailPane.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.LuxeaCurrency?.refreshPrices?.();
+
+      document.getElementById('backToLaundryListBtn')?.addEventListener('click', () => {
+        detailPane.classList.add('hidden');
+        providersContainer.classList.remove('hidden');
+        if (layoutBar) layoutBar.style.display = 'flex';
+        if (searchBar) searchBar.style.display = '';
+        if (locFilters) locFilters.style.display = '';
+      });
+      document.getElementById('detailBookProviderBtn')?.addEventListener('click', () => {
+        openOrderModalWithProvider(p);
+      });
+    }
+
+    providersContainer.querySelectorAll('.view-provider-detail-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openProviderDetail(btn.dataset.providerId);
+      });
+    });
 
     // Attach click events on "Book Pickup" buttons
     providersContainer.querySelectorAll('.book-this-provider-btn').forEach(btn => {
