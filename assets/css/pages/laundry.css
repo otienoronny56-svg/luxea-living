@@ -3,16 +3,17 @@
    ========================================================================== */
 
 .laundry-page-container {
-  max-width: 960px;
-  margin: 32px auto 80px;
-  padding: 0 16px;
+  width: 100%;
+  max-width: min(1680px, 96vw);
+  margin: 24px auto 80px;
+  padding: 0 clamp(14px, 2.5vw, 40px);
 }
 
 .laundry-hero-banner {
   background: linear-gradient(135deg, var(--color-espresso), var(--color-cocoa-deep));
   color: var(--color-linen-light);
-  border-radius: var(--radius-lg);
-  padding: 32px 28px;
+  border-radius: 22px;
+  padding: clamp(24px, 3vw, 40px) clamp(20px, 3vw, 40px);
   margin-bottom: 24px;
   box-shadow: 0 12px 36px rgba(74, 52, 42, 0.25);
   display: flex;
@@ -24,10 +25,11 @@
 
 .laundry-hero-info h1 {
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: clamp(1.65rem, 2.6vw, 2.4rem);
   font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 6px;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 8px;
 }
 
 .laundry-hero-info p {
@@ -634,5 +636,37 @@
   .laundry-providers-grid.layout-list .provider-cover {
     height: 100% !important;
     min-height: 240px;
+  }
+}
+
+
+/* Tablet & Unfolded Foldable (600px–899px) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .laundry-providers-grid.layout-bento,
+  .laundry-providers-grid.layout-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 18px !important;
+  }
+  .laundry-providers-grid.layout-bento .provider-card:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* Trifold & Ultrawide Desktop (>= 1440px) */
+@media (min-width: 1440px) {
+  .laundry-providers-grid.layout-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* Narrow Foldable Cover Screens (<= 420px) */
+@media (max-width: 420px) {
+  .lux-layout-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .laundry-providers-grid {
+    grid-template-columns: 1fr !important;
   }
 }

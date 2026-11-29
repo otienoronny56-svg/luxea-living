@@ -1299,3 +1299,35 @@ body.detail-open .stays-page-wrap {
     min-height: 230px;
   }
 }
+
+
+/* Tablet & Unfolded Foldable (600px–899px) */
+@media (min-width: 600px) and (max-width: 899px) {
+  .browse-feed.layout-bento,
+  .browse-feed.layout-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 18px !important;
+  }
+  .browse-feed.layout-bento .browse-card:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* Trifold & Ultrawide Desktop (>= 1440px) */
+@media (min-width: 1440px) {
+  .browse-feed.layout-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* Narrow Foldable Cover Screens (<= 420px) */
+@media (max-width: 420px) {
+  .lux-layout-btn {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+  }
+  .browse-feed {
+    grid-template-columns: 1fr !important;
+  }
+}

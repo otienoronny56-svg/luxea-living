@@ -63,14 +63,22 @@ body {
   overflow-x: hidden;
 }
 
-/* Containers */
+/* Containers — Fluid wide-canvas for desktop/ultrawide + adaptive for tablets, folds & trifolds */
 .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: min(1680px, 96vw);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: clamp(14px, 2.5vw, 40px);
+  padding-right: clamp(14px, 2.5vw, 40px);
+}
+
+/* Narrow foldable cover screens (e.g. Galaxy Z Fold cover: 280px–380px) */
+@media (max-width: 380px) {
+  .container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 }
 
 /* Typography */
