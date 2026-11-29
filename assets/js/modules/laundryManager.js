@@ -257,7 +257,7 @@ export function initLaundryManager() {
 
       return `
         <div class="provider-card" data-provider-id="${provider.id}">
-          <div class="provider-cover">
+          <div class="provider-cover" style="height: 215px;">
             <img src="${coverUrl}" alt="${provider.business_name}" loading="lazy">
             <div class="provider-cover-overlay"></div>
             <div class="provider-logo-badge" title="${provider.business_name}">${logoHtml}</div>
@@ -267,58 +267,19 @@ export function initLaundryManager() {
             </div>
           </div>
 
-          <div class="provider-card-inner">
+          <div class="provider-card-inner" style="padding: 14px 16px 16px; gap: 8px;">
             <div>
-              <div class="provider-header" style="margin-bottom: 8px;">
-                <div>
-                  <span style="font-size: 0.68rem; font-weight: 700; color: var(--color-camel-dark); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 2px;">
-                    ✦ VERIFIED LUXEA VALET
-                  </span>
-                  <h3 class="provider-title">${provider.business_name}</h3>
-                </div>
-              </div>
-
-              <div class="provider-areas-tags">
-                ${areasHtml}
-              </div>
-
-              <p class="provider-bio">${provider.tagline || 'Specialized in fast, spotless fabric care with convenient doorstep delivery.'}</p>
-
-              <div class="provider-proof-strip">
-                <div class="provider-proof-label">✦ Client Satisfaction &amp; Care Proof</div>
-                <div class="provider-proof-thumbs">
-                  ${gallery.map(img => `<img src="${img}" alt="Client satisfaction showcase" loading="lazy">`).join('')}
-                </div>
-              </div>
-
-              <div class="provider-pricing-box" style="margin-top: 12px;">
-                <div class="pricing-row">
-                  <span>🧺 Wash &amp; Fold</span>
-                  <strong><span data-kes="${provider.price_wash_fold_per_kg}">KSh ${provider.price_wash_fold_per_kg}</span> / kg</strong>
-                </div>
-                <div class="pricing-row">
-                  <span>👔 Dry Clean Suit</span>
-                  <strong data-kes="${provider.price_dry_clean_suit}">KSh ${provider.price_dry_clean_suit}</strong>
-                </div>
-                <div class="pricing-row">
-                  <span>🏡 Host Linen Set</span>
-                  <strong data-kes="${provider.price_linen_turnover_set}">KSh ${provider.price_linen_turnover_set}</strong>
-                </div>
-                ${provider.express_available ? `
-                  <div style="font-size: 0.74rem; color: #166534; font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 4px;">
-                    ⚡ ${provider.turnaround || 'Same-day express turnaround'}
-                  </div>
-                ` : ''}
+              <h3 class="provider-title" style="font-size: 1.18rem; margin: 0 0 4px;">${provider.business_name}</h3>
+              <div style="font-size: 0.78rem; color: #756256; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                📍 ${(provider.coverage_areas || ['Nairobi']).slice(0, 3).join(' • ')}
               </div>
             </div>
 
-            <div class="provider-footer">
-              <button type="button" class="btn btn-primary btn-sm book-this-provider-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
-                <span>Book Pickup →</span>
-              </button>
-              <button type="button" class="btn btn-outline btn-sm view-provider-detail-btn" data-provider-id="${provider.id}" style="padding: 10px 14px;">
-                <span>Full Pricing &amp; Photos</span>
-              </button>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid rgba(178,135,86,0.14);">
+              <div style="font-size: 0.82rem; color: #604D42;">
+                From <strong style="color: #241812; font-size: 0.94rem;" data-kes="${provider.price_wash_fold_per_kg}">KSh ${provider.price_wash_fold_per_kg}</strong><small>/kg</small>
+              </div>
+              <span style="font-size: 0.76rem; font-weight: 700; color: #8C6436;">View Rates &amp; Gallery →</span>
             </div>
           </div>
         </div>

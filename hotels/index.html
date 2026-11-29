@@ -247,36 +247,18 @@
         const minKes = Math.min(...h.rooms.map(r => r.kes));
         return `
         <article class="hotel-card" data-hotel-id="${h.id}">
-          <div class="hotel-media">
+          <div class="hotel-media" style="height: 235px;">
             <img src="${h.image}" alt="${h.name}" loading="lazy">
             <div class="hotel-media-overlay"></div>
             <span class="hotel-rating-pill">${h.rating}${h.reviewsCount ? ` (${h.reviewsCount})` : ''}</span>
             <span class="hotel-area-pill">${h.area}</span>
           </div>
-          <div class="hotel-body">
-            <div class="hotel-head">
-              <h2 class="hotel-title">${h.name}</h2>
-              <div class="hotel-from">From <strong data-kes="${minKes}">${fmt(minKes)}</strong></div>
+          <div class="hotel-body" style="padding: 15px 18px 16px; gap: 8px;">
+            <h2 class="hotel-title" style="font-size: 1.38rem;">${h.name}</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(178,135,86,0.14);">
+              <div class="hotel-from">From <strong data-kes="${minKes}">${fmt(minKes)}</strong> / night</div>
+              <span style="font-size:0.76rem; font-weight:700; color:#8C6436;">${h.rooms.length} Suites →</span>
             </div>
-
-            <div class="hotel-rooms">
-              ${h.rooms.map(r => `
-                <div class="room-row">
-                  <div class="room-info">
-                    <div class="room-name">${r.name}</div>
-                    <div class="room-specs">${r.specs}</div>
-                  </div>
-                  <div class="room-action">
-                    <div class="room-price" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)}<small>/ night</small></div>
-                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm room-book-btn" onclick="event.stopPropagation()">Book</a>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-
-            <button type="button" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; border-radius:10px;" data-open-hotel="${h.id}">
-              View All Rooms, Photos &amp; Pricing →
-            </button>
           </div>
         </article>
       `;
