@@ -420,16 +420,20 @@ export function initLaundryManager() {
       `;
 
       providersContainer.classList.add('hidden');
+      providersContainer.style.setProperty('display', 'none', 'important');
       if (layoutBar) layoutBar.style.display = 'none';
       if (searchBar) searchBar.style.display = 'none';
       if (locFilters) locFilters.style.display = 'none';
       detailPane.classList.remove('hidden');
+      detailPane.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       window.LuxeaCurrency?.refreshPrices?.();
 
       document.getElementById('backToLaundryListBtn')?.addEventListener('click', () => {
         detailPane.classList.add('hidden');
+        detailPane.style.display = 'none';
         providersContainer.classList.remove('hidden');
+        providersContainer.style.removeProperty('display');
         if (layoutBar) layoutBar.style.display = 'flex';
         if (searchBar) searchBar.style.display = '';
         if (locFilters) locFilters.style.display = '';
@@ -441,8 +445,17 @@ export function initLaundryManager() {
 
     providersContainer.querySelectorAll('.view-provider-detail-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
+        e.preventDefault();
         e.stopPropagation();
         openProviderDetail(btn.dataset.providerId);
+      });
+    });
+
+    providersContainer.querySelectorAll('.provider-card').forEach(card => {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) return;
+        openProviderDetail(card.dataset.providerId);
       });
     });
 
