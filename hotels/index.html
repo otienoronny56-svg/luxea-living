@@ -16,16 +16,37 @@
   <script src="/assets/js/supabase.js?v=3.0.0"></script>
   <style>
     body { background: #F9F6F0; color: #241812; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .hotels-hero { position: relative; max-width: 1180px; margin: 22px auto 0; border-radius: 20px; overflow: hidden; height: 280px; }
+    .hotels-hero { position: relative; max-width: 1180px; margin: 22px auto 0; border-radius: 20px; overflow: hidden; height: 240px; }
     .hotels-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hotels-hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(24,16,12,0.82) 0%, rgba(24,16,12,0.2) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 32px; color: #FFFFFF; }
-    .hotels-wrap { max-width: 1180px; margin: 24px auto 40px; padding: 0 20px; }
-    .hotel-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 18px; overflow: hidden; margin-bottom: 24px; display: grid; grid-template-columns: 360px 1fr; box-shadow: 0 6px 22px rgba(36,24,18,0.04); }
-    @media (max-width: 860px) { .hotel-card { grid-template-columns: 1fr; } .hotels-hero { margin: 12px 16px 0; height: 220px; } }
-    .hotel-media { position: relative; min-height: 260px; background: #1E140F; }
-    .hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .hotel-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
-    .room-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #FDFBF7; border: 1px solid rgba(178,135,86,0.18); border-radius: 10px; flex-wrap: wrap; }
+    .hotels-hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(24,16,12,0.82) 0%, rgba(24,16,12,0.18) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 28px 32px; color: #FFFFFF; }
+    .hotels-wrap { max-width: 1180px; margin: 28px auto 56px; padding: 0 20px; }
+    #hotelsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; align-items: stretch; }
+    .hotel-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(36,24,18,0.05); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .hotel-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(36,24,18,0.09); }
+    .hotel-media { position: relative; height: 220px; background: #1E140F; overflow: hidden; flex-shrink: 0; }
+    .hotel-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .hotel-card:hover .hotel-media img { transform: scale(1.03); }
+    .hotel-media-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(24,16,12,0.08) 0%, rgba(24,16,12,0.62) 100%); pointer-events: none; }
+    .hotel-rating-pill { position: absolute; top: 12px; right: 12px; background: rgba(24,16,12,0.78); backdrop-filter: blur(6px); color: #F5E6D3; font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
+    .hotel-area-pill { position: absolute; bottom: 12px; left: 14px; color: #FFFFFF; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
+    .hotel-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; gap: 14px; }
+    .hotel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid rgba(178,135,86,0.16); padding-bottom: 12px; }
+    .hotel-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; line-height: 1.15; margin: 0; color: #241812; }
+    .hotel-from { font-size: 0.76rem; color: #604D42; white-space: nowrap; }
+    .hotel-from strong { color: #241812; font-size: 0.92rem; }
+    .hotel-rooms { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .room-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; background: #FDFBF7; border: 1px solid rgba(178,135,86,0.16); border-radius: 10px; }
+    .room-info { min-width: 0; }
+    .room-name { font-size: 0.85rem; font-weight: 700; color: #241812; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .room-specs { font-size: 0.72rem; color: #756256; margin-top: 2px; }
+    .room-action { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .room-price { font-size: 0.85rem; font-weight: 700; color: #241812; text-align: right; }
+    .room-price small { display: block; font-size: 0.68rem; font-weight: 500; color: #756256; }
+    .room-book-btn { padding: 6px 12px; font-size: 0.76rem; border-radius: 8px; white-space: nowrap; }
+    @media (max-width: 720px) {
+      .hotels-hero { margin: 12px 16px 0; height: 200px; }
+      #hotelsGrid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -124,37 +145,40 @@
       }
 
       const list = [...HOTELS, ...extraHotels];
-      grid.innerHTML = list.map(h => `
+      grid.innerHTML = list.map(h => {
+        const minKes = Math.min(...h.rooms.map(r => r.kes));
+        return `
         <article class="hotel-card">
           <div class="hotel-media">
             <img src="${h.image}" alt="${h.name}" loading="lazy">
+            <div class="hotel-media-overlay"></div>
+            <span class="hotel-rating-pill">${h.rating}</span>
+            <span class="hotel-area-pill">${h.area}</span>
           </div>
           <div class="hotel-body">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-              <div>
-                <div style="font-size:0.78rem; color:#8C6436; font-weight:700; text-transform:uppercase;">${h.area}</div>
-                <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.65rem; margin:2px 0 0;">${h.name}</h2>
-              </div>
-              <span style="font-weight:700; color:#B28756;">${h.rating}</span>
+            <div class="hotel-head">
+              <h2 class="hotel-title">${h.name}</h2>
+              <div class="hotel-from">From <strong data-kes="${minKes}">${fmt(minKes)}</strong></div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="hotel-rooms">
               ${h.rooms.map(r => `
                 <div class="room-row">
-                  <div>
-                    <strong style="font-size:0.9rem;">${r.name}</strong>
-                    <div style="font-size:0.76rem; color:#604D42;">${r.specs}</div>
+                  <div class="room-info">
+                    <div class="room-name">${r.name}</div>
+                    <div class="room-specs">${r.specs}</div>
                   </div>
-                  <div style="display:flex; align-items:center; gap:12px;">
-                    <strong style="font-size:0.95rem;" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)}<small style="font-weight:normal; opacity:0.8;"> / night</small></strong>
-                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book Room</a>
+                  <div class="room-action">
+                    <div class="room-price" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)}<small>/ night</small></div>
+                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm room-book-btn">Book</a>
                   </div>
                 </div>
               `).join('')}
             </div>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       window.LuxeaCurrency?.refreshPrices?.();
     });
