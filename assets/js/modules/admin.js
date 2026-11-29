@@ -379,7 +379,7 @@ export function initAdminDashboard() {
       const dbLaundry = typeof window.LuxeaDB.fetchLaundryPartners === 'function'
         ? await window.LuxeaDB.fetchLaundryPartners()
         : JSON.parse(localStorage.getItem('luxea_laundry_partners') || '[]');
-      cachedLaundryPartners = (dbLaundry && dbLaundry.length > 0) ? dbLaundry : [...DEFAULT_LAUNDRY_PROVIDERS];
+      cachedLaundryPartners = Array.isArray(dbLaundry) ? dbLaundry : [];
 
       cachedLaundryOrders = typeof window.LuxeaDB.fetchLaundryOrders === 'function'
         ? await window.LuxeaDB.fetchLaundryOrders()
@@ -395,11 +395,12 @@ export function initAdminDashboard() {
       cachedHostWaitlist = JSON.parse(localStorage.getItem('luxea_host_waitlist') || '[]');
       cachedProfiles = [];
       cachedLaundryPartners = JSON.parse(localStorage.getItem('luxea_laundry_partners') || '[]');
-      if (!cachedLaundryPartners || cachedLaundryPartners.length === 0) {
-        cachedLaundryPartners = [...DEFAULT_LAUNDRY_PROVIDERS];
-      }
       cachedLaundryOrders = JSON.parse(localStorage.getItem('luxea_laundry_orders') || '[]');
     }
+
+    // Filter out pre-launch demo/placeholder records so Admin Console KPIs & tables
+    // start from 0 and reflect real production data only (placeholders remain live on public pages).
+    const realOnly = (arr) => (Array.isArray(arr) ? arr.filter(item => !item || item.is_demo !== true) : []);
 
     // Arrange all lists from NEWEST to OLDEST by default
     const sortNewestFirst = (arr) => {
@@ -407,33 +408,13 @@ export function initAdminDashboard() {
       return arr.sort((a, b) => new Date(b.created_at || b.signature_date || 0) - new Date(a.created_at || a.signature_date || 0));
     };
 
-    cachedHosts = sortNewestFirst(cachedHosts);
-    cachedGuests = sortNewestFirst(cachedGuests);
-    cachedHostWaitlist = sortNewestFirst(cachedHostWaitlist);
-    cachedProfiles = sortNewestFirst(cachedProfiles);
-    cachedStays = sortNewestFirst(cachedStays);
-    cachedLaundryPartners = sortNewestFirst(cachedLaundryPartners);
-    cachedLaundryOrders = sortNewestFirst(cachedLaundryOrders);
-
-
-
-    // Fallback stays catalog
-    if (!cachedStays || cachedStays.length === 0) {
-      cachedStays = LUXEA_STAYS.map(s => ({
-        id: s.id,
-        slug: s.id,
-        name: s.name,
-        category: s.category,
-        property_type: s.propertyType || s.category,
-        city: s.city,
-        area: s.location,
-        location_group: s.locationGroup,
-        price_per_night_usd: s.usdPrice,
-        price_per_night_kes: s.kesPrice,
-        cover_image_url: s.image,
-        is_available: true
-      }));
-    }
+    cachedHosts = sortNewestFirst(realOnly(cachedHosts));
+    cachedGuests = sortNewestFirst(realOnly(cachedGuests));
+    cachedHostWaitlist = sortNewestFirst(realOnly(cachedHostWaitlist));
+    cachedProfiles = sortNewestFirst(realOnly(cachedProfiles));
+    cachedStays = sortNewestFirst(realOnly(cachedStays));
+    cachedLaundryPartners = sortNewestFirst(realOnly(cachedLaundryPartners));
+    cachedLaundryOrders = sortNewestFirst(realOnly(cachedLaundryOrders));
 
     renderMetricsAndAnalytics();
     renderAllViews();
