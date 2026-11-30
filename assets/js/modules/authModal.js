@@ -160,14 +160,17 @@ export function updateHeaderAuthState() {
       const firstInitial = esc((user.name ? user.name.trim()[0] : (user.email ? user.email[0] : 'L')).toUpperCase());
 
       const isAdmin = user.role === 'super_admin' || user.role === 'admin';
+      const isLaundryPartner = user.role === 'laundry_partner' || Boolean(user.isLaundryPartner);
       const roleLabel = user.role === 'super_admin'
         ? 'Super Admin'
         : user.role === 'admin'
         ? 'System Admin'
         : user.role === 'host'
         ? 'Host Partner'
+        : isLaundryPartner
+        ? 'Laundry Valet Partner'
         : 'VIP Member';
-      const roleBadgeClass = isAdmin ? 'badge-admin' : user.role === 'host' ? 'badge-host' : 'badge-member';
+      const roleBadgeClass = isAdmin ? 'badge-admin' : (user.role === 'host' || isLaundryPartner) ? 'badge-host' : 'badge-member';
 
       authContainer.innerHTML = `
         <div class="lux-user-menu-wrap">
@@ -203,7 +206,14 @@ export function updateHeaderAuthState() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                 <span>Register Another Property</span>
               </a>
+            ` : isLaundryPartner ? `
+              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
+                <span>Laundry Partner Dashboard</span>
+              </a>
             ` : ''}
+
+            <div id="luxDynamicLaundrySlot"></div>
 
             <a href="/stays" class="dropdown-link">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -220,7 +230,14 @@ export function updateHeaderAuthState() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 <span>Host with Luxea</span>
               </a>
+            ` : isLaundryPartner ? `
+              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
+                <span>Laundry Partner Dashboard</span>
+              </a>
             ` : ''}
+
+            <div id="luxDynamicLaundrySlot"></div>
 
             <div class="dropdown-divider"></div>
 
@@ -245,6 +262,27 @@ export function updateHeaderAuthState() {
       signOutBtn?.addEventListener('click', async () => {
         await handleSignOut();
       });
+
+      // Dynamically detect approved Laundry Valet Partners and show their Dashboard link
+      if (!isLaundryPartner && window.LuxeaDB && typeof window.LuxeaDB.getCurrentLaundryPartner === 'function') {
+        window.LuxeaDB.getCurrentLaundryPartner().then((partner) => {
+          if (!partner) return;
+          const slot = authContainer.querySelector('#luxDynamicLaundrySlot');
+          if (slot) {
+            slot.innerHTML = `
+              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
+                <span>Laundry Partner Dashboard</span>
+              </a>
+            `;
+          }
+          const badge = authContainer.querySelector('.user-info-role');
+          if (badge && !isAdmin && user.role !== 'host') {
+            badge.textContent = 'Laundry Valet Partner';
+            badge.className = 'user-info-role badge-host';
+          }
+        }).catch(() => {});
+      }
     } else {
       authContainer.innerHTML = `
         <button class="btn btn-outline btn-sm lux-auth-trigger-btn" id="openAuthModalHeaderBtn">
