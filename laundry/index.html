@@ -179,64 +179,286 @@
     </div>
 
     <!-- =========================================================================
-         VIEW 3: PARTNER OPERATIONS DASHBOARD (Internal Workspace for Providers)
+         VIEW 3: PARTNER OPERATIONS WORKSPACE (Full Sidebar Dashboard)
          ========================================================================= -->
     <div id="laundryDashboardView" class="hidden">
-      
-      <!-- Partner Profile Strip -->
-      <div class="laundry-card" style="padding: 18px 24px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--color-linen); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
-              🧺
-            </div>
-            <div>
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <strong id="partnerDisplayName" style="font-size: 1.1rem; color: var(--color-espresso);">Valet Service Partner</strong>
-                <span id="partnerDisplayRef" style="font-family: monospace; font-size: 0.78rem; font-weight: 700; background: var(--color-linen); color: var(--color-camel-dark); padding: 2px 6px; border-radius: 4px;">LXL-2026-ACTIVE</span>
-              </div>
-              <small id="partnerDisplayPhone" style="color: var(--color-cocoa);">0700 000 000</small>
+      <div class="partner-workspace-shell">
+        <!-- Left Sidebar Navigation -->
+        <aside class="partner-sidebar" aria-label="Partner Workspace Navigation">
+          <div class="partner-sidebar-brand">
+            <div class="partner-sidebar-avatar" id="partnerSidebarAvatar">🧺</div>
+            <div style="min-width:0;">
+              <strong id="partnerDisplayName" style="display:block;font-size:0.98rem;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Valet Service Partner</strong>
+              <span id="partnerDisplayRef" style="font-family:monospace;font-size:0.72rem;color:#E2C49A;letter-spacing:0.04em;">LXL-2026-ACTIVE</span>
+              <small id="partnerDisplayPhone" style="display:block;font-size:0.74rem;color:rgba(255,255,255,0.7);margin-top:2px;">0700 000 000</small>
             </div>
           </div>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <button type="button" class="btn btn-outline btn-sm" id="backToMarketplaceBtn">
-              <span>← Customer View</span>
+
+          <nav class="partner-nav-list">
+            <button type="button" class="partner-nav-item active" data-ws-tab="overview">
+              <span>📊</span><span>Overview</span>
             </button>
-            <button type="button" class="btn btn-text btn-sm" id="logoutLaundryBtn" style="color: #DC2626;">Sign Out</button>
+            <button type="button" class="partner-nav-item" data-ws-tab="orders">
+              <span>📦</span><span>Orders &amp; Requests</span>
+              <span class="partner-nav-badge" id="navPendingBadge" style="display:none;">0</span>
+            </button>
+            <button type="button" class="partner-nav-item" data-ws-tab="revenue">
+              <span>💰</span><span>Revenue &amp; Payouts</span>
+            </button>
+            <button type="button" class="partner-nav-item" data-ws-tab="profile">
+              <span>🏪</span><span>Profile, Rates &amp; Media</span>
+            </button>
+            <button type="button" class="partner-nav-item" data-ws-tab="security">
+              <span>🔒</span><span>Security &amp; 2FA</span>
+            </button>
+          </nav>
+
+          <div class="partner-sidebar-footer">
+            <button type="button" class="partner-nav-item" id="backToMarketplaceBtn">
+              <span>←</span><span>Customer View</span>
+            </button>
+            <button type="button" class="partner-nav-item danger" id="logoutLaundryBtn">
+              <span>🚪</span><span>Sign Out</span>
+            </button>
           </div>
+        </aside>
+
+        <!-- Main Workspace Content -->
+        <div class="partner-workspace-main">
+
+          <!-- TAB 1: OVERVIEW -->
+          <section class="ws-panel active" id="wsPanelOverview">
+            <div class="ws-header">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Partner Operations Overview</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Real-time snapshot of your incoming pickup requests, active washes, and earnings.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="wsQuickOrdersBtn">Manage Orders →</button>
+            </div>
+
+            <div class="laundry-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="statPendingOrders">0</div>
+                <div class="laundry-stat-label">Pending Requests</div>
+              </div>
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="statActiveOrders">0</div>
+                <div class="laundry-stat-label">In Washing / Delivery</div>
+              </div>
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="statTotalEarnings">KES 0</div>
+                <div class="laundry-stat-label">Completed Revenue</div>
+              </div>
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="statPartnerRating">★ 5.0</div>
+                <div class="laundry-stat-label">Client Rating</div>
+              </div>
+            </div>
+
+            <div class="laundry-card" style="margin-top:20px;">
+              <h3 style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.35rem;">Quick Actions</h3>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                <button type="button" class="ws-quick-tile" data-ws-jump="orders">
+                  <strong>📦 Accept / Deny Requests</strong>
+                  <small>Review incoming pickup jobs</small>
+                </button>
+                <button type="button" class="ws-quick-tile" data-ws-jump="profile">
+                  <strong>🖼️ Update Logo &amp; Rates</strong>
+                  <small>Edit kg/duvet pricing &amp; photos</small>
+                </button>
+                <button type="button" class="ws-quick-tile" data-ws-jump="security">
+                  <strong>🔐 Security &amp; 2FA Setup</strong>
+                  <small>Email, password &amp; authenticator</small>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: ORDERS & REQUESTS -->
+          <section class="ws-panel" id="wsPanelOrders">
+            <div class="ws-header">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Orders &amp; Pickup Requests</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Accept or decline new requests and update job progress in real time.</p>
+              </div>
+              <div class="ws-filter-pills" id="wsOrderFilterPills">
+                <button type="button" class="ws-pill active" data-order-filter="all">All</button>
+                <button type="button" class="ws-pill" data-order-filter="pending">Pending</button>
+                <button type="button" class="ws-pill" data-order-filter="active">Active</button>
+                <button type="button" class="ws-pill" data-order-filter="completed">Completed</button>
+                <button type="button" class="ws-pill" data-order-filter="cancelled">Declined</button>
+              </div>
+            </div>
+
+            <div class="laundry-card">
+              <div id="laundryOrdersContainer" class="laundry-orders-list">
+                <!-- Dynamic Order Cards Loaded via laundryManager.js -->
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: REVENUE & PAYOUTS -->
+          <section class="ws-panel" id="wsPanelRevenue">
+            <div class="ws-header">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Revenue &amp; M-Pesa Payouts</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Track completed job earnings and payout settlement details.</p>
+              </div>
+            </div>
+
+            <div class="laundry-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="revCompletedTotal">KES 0</div>
+                <div class="laundry-stat-label">Total Settled Revenue</div>
+              </div>
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="revPendingTotal">KES 0</div>
+                <div class="laundry-stat-label">In-Progress Pipeline</div>
+              </div>
+              <div class="laundry-stat-box">
+                <div class="laundry-stat-num" id="revMpesaNumber" style="font-size:1.25rem;">—</div>
+                <div class="laundry-stat-label">M-Pesa Payout Account</div>
+              </div>
+            </div>
+
+            <div class="laundry-card" style="margin-top:20px;">
+              <h3 style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.3rem;">Completed Jobs Ledger</h3>
+              <div id="wsRevenueLedger" style="font-size:0.88rem;color:var(--color-cocoa);">No completed orders yet.</div>
+            </div>
+          </section>
+
+          <!-- TAB 4: PROFILE, RATES & MEDIA -->
+          <section class="ws-panel" id="wsPanelProfile">
+            <div class="ws-header">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Business Profile, Rates &amp; Media</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Update your public listing details, pricing, brand logo, and client satisfaction gallery.</p>
+              </div>
+            </div>
+
+            <div class="laundry-card">
+              <form id="wsProfileForm" style="display:flex;flex-direction:column;gap:16px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wsBizName">Business Name</label>
+                    <input type="text" id="wsBizName" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsContactPerson">Contact Person</label>
+                    <input type="text" id="wsContactPerson" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsPhone">Dispatch Phone</label>
+                    <input type="tel" id="wsPhone" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsMpesa">M-Pesa Payout Number</label>
+                    <input type="text" id="wsMpesa" class="form-control">
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wsPriceWash">Wash &amp; Fold (KES / kg)</label>
+                    <input type="number" id="wsPriceWash" class="form-control" min="50" step="10">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsPriceLinen">Host Linen Set (KES)</label>
+                    <input type="number" id="wsPriceLinen" class="form-control" min="200" step="50">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsPriceDry">Dry Clean Suit (KES)</label>
+                    <input type="number" id="wsPriceDry" class="form-control" min="200" step="50">
+                  </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                  <div class="form-group">
+                    <label class="form-label" for="wsLogoUpload">Update Business Logo</label>
+                    <input type="file" id="wsLogoUpload" class="form-control" accept="image/*">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wsGalleryUpload">Upload Client Satisfaction Photos (up to 4)</label>
+                    <input type="file" id="wsGalleryUpload" class="form-control" accept="image/*" multiple>
+                  </div>
+                </div>
+
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
+                  <input type="checkbox" id="wsExpressToggle">
+                  <strong>Offer Express Same-Day Service</strong>
+                </label>
+
+                <div>
+                  <button type="submit" class="btn btn-primary" id="wsSaveProfileBtn">Save Business Profile &amp; Rates</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- TAB 5: SECURITY & SETTINGS -->
+          <section class="ws-panel" id="wsPanelSecurity">
+            <div class="ws-header">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Account Security &amp; Settings</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Manage your login email, password, and Two-Factor Authentication (2FA).</p>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
+              <!-- Update Email -->
+              <div class="laundry-card">
+                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">📧 Update Login Email</h3>
+                <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Current email: <strong id="wsCurrentEmail">—</strong></p>
+                <form id="wsUpdateEmailForm" style="display:flex;flex-direction:column;gap:12px;">
+                  <input type="email" id="wsNewEmailInput" class="form-control" placeholder="Enter new email address" required>
+                  <button type="submit" class="btn btn-primary btn-sm">Update Email</button>
+                </form>
+              </div>
+
+              <!-- Change / Reset Password -->
+              <div class="laundry-card">
+                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">🔑 Password Management</h3>
+                <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Set a new password directly or send a recovery link to your email.</p>
+                <form id="wsUpdatePasswordForm" style="display:flex;flex-direction:column;gap:12px;">
+                  <input type="password" id="wsNewPasswordInput" class="form-control" placeholder="New password (min 8 characters)" minlength="8" required>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="wsSendResetLinkBtn">Email Reset Link</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Two-Factor Authentication (2FA) -->
+              <div class="laundry-card" style="grid-column:1 / -1;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+                  <div>
+                    <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.35rem;">🛡️ Two-Factor Authentication (2FA)</h3>
+                    <p style="font-size:0.84rem;color:var(--color-cocoa);margin:0;">Protect your partner workspace with an authenticator app (Google Authenticator, Authy, or 1Password).</p>
+                  </div>
+                  <span id="ws2faStatusBadge" style="padding:5px 12px;border-radius:999px;font-size:0.76rem;font-weight:700;background:#FEF3C7;color:#92400E;">Checking 2FA...</span>
+                </div>
+
+                <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="wsEnable2faBtn">Enable 2FA Authenticator</button>
+                  <button type="button" class="btn btn-outline btn-sm hidden" id="wsDisable2faBtn" style="color:#DC2626;border-color:#FCA5A5;">Disable 2FA</button>
+                </div>
+
+                <div id="ws2faEnrollBox" class="hidden" style="margin-top:18px;padding:18px;background:#FDFBF7;border:1px solid rgba(178,135,86,0.25);border-radius:14px;">
+                  <p style="font-size:0.84rem;margin:0 0 12px;font-weight:600;">1. Scan this QR code in your Authenticator app, then enter the 6-digit code below:</p>
+                  <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
+                    <img id="ws2faQrImg" src="" alt="2FA QR Code" style="width:160px;height:160px;border-radius:10px;background:#FFF;padding:6px;border:1px solid #E5E7EB;">
+                    <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px;">
+                      <input type="text" id="ws2faCodeInput" class="form-control" placeholder="Enter 6-digit code (e.g. 123456)" maxlength="6" inputmode="numeric">
+                      <button type="button" class="btn btn-primary btn-sm" id="wsVerify2faBtn">Verify &amp; Activate 2FA</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
         </div>
       </div>
-
-      <!-- Live Performance Metrics -->
-      <div class="laundry-stats-grid">
-        <div class="laundry-stat-box">
-          <div class="laundry-stat-num" id="statPendingOrders">0</div>
-          <div class="laundry-stat-label">Pending Requests</div>
-        </div>
-        <div class="laundry-stat-box">
-          <div class="laundry-stat-num" id="statActiveOrders">0</div>
-          <div class="laundry-stat-label">In Washing / Delivery</div>
-        </div>
-        <div class="laundry-stat-box">
-          <div class="laundry-stat-num" id="statTotalEarnings">KES 0</div>
-          <div class="laundry-stat-label">Total Completed Revenue</div>
-        </div>
-      </div>
-
-      <!-- Active Client Orders Feed Card -->
-      <div class="laundry-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-          <div>
-            <h2>Incoming Client Orders</h2>
-            <p class="card-sub" style="margin-bottom: 0;">Jobs received from guests and hosts in your designated coverage zones.</p>
-          </div>
-        </div>
-
-        <div id="laundryOrdersContainer" class="laundry-orders-list">
-          <!-- Dynamic Order Cards Loaded via laundryManager.js -->
-        </div>
-      </div>
-
     </div>
 
     <!-- =========================================================================
@@ -597,6 +819,249 @@
       document.querySelectorAll('[data-laundry-layout]').forEach(b => {
         b.addEventListener('click', () => apply(b.dataset.laundryLayout));
       });
+    })();
+
+    // Partner Workspace Controller (Sidebar Tabs, Profile/Rates, Revenue, Security & 2FA)
+    (function () {
+      const panels = {
+        overview: document.getElementById('wsPanelOverview'),
+        orders: document.getElementById('wsPanelOrders'),
+        revenue: document.getElementById('wsPanelRevenue'),
+        profile: document.getElementById('wsPanelProfile'),
+        security: document.getElementById('wsPanelSecurity')
+      };
+
+      function switchWsTab(tab) {
+        Object.entries(panels).forEach(([k, el]) => {
+          if (el) el.classList.toggle('active', k === tab);
+        });
+        document.querySelectorAll('[data-ws-tab]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.wsTab === tab);
+        });
+        if (tab === 'profile' || tab === 'revenue' || tab === 'security') {
+          hydrateWorkspaceData();
+        }
+      }
+
+      document.querySelectorAll('[data-ws-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchWsTab(btn.dataset.wsTab));
+      });
+      document.querySelectorAll('[data-ws-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchWsTab(btn.dataset.wsJump));
+      });
+      document.getElementById('wsQuickOrdersBtn')?.addEventListener('click', () => switchWsTab('orders'));
+
+      // Order filter pills
+      document.querySelectorAll('[data-order-filter]').forEach(pill => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('[data-order-filter]').forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          const mode = pill.dataset.orderFilter;
+          document.querySelectorAll('#laundryOrdersContainer .order-card').forEach(card => {
+            const txt = (card.textContent || '').toLowerCase();
+            if (mode === 'all') card.style.display = '';
+            else if (mode === 'pending') card.style.display = txt.includes('pending') ? '' : 'none';
+            else if (mode === 'active') card.style.display = (txt.includes('collected') || txt.includes('washing') || txt.includes('delivery')) ? '' : 'none';
+            else if (mode === 'completed') card.style.display = txt.includes('completed') ? '' : 'none';
+            else if (mode === 'cancelled') card.style.display = (txt.includes('cancelled') || txt.includes('declined')) ? '' : 'none';
+          });
+        });
+      });
+
+      let activePartner = null;
+      let enrolledFactorId = null;
+
+      async function hydrateWorkspaceData() {
+        const client = window.LuxeaDB?.getClient?.();
+        if (!client) return;
+
+        // 1. Partner profile & rates
+        if (typeof window.LuxeaDB.getCurrentLaundryPartner === 'function') {
+          activePartner = await window.LuxeaDB.getCurrentLaundryPartner();
+          if (activePartner) {
+            const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = v; };
+            setVal('wsBizName', activePartner.business_name);
+            setVal('wsContactPerson', activePartner.contact_person);
+            setVal('wsPhone', activePartner.phone);
+            setVal('wsMpesa', activePartner.mpesa_number || activePartner.phone);
+            setVal('wsPriceWash', activePartner.price_wash_fold_per_kg || 250);
+            setVal('wsPriceLinen', activePartner.price_linen_turnover_set || 1500);
+            setVal('wsPriceDry', activePartner.price_dry_clean_suit || 900);
+            const exp = document.getElementById('wsExpressToggle');
+            if (exp) exp.checked = Boolean(activePartner.express_available);
+            const revMpesa = document.getElementById('revMpesaNumber');
+            if (revMpesa) revMpesa.textContent = activePartner.mpesa_number || activePartner.phone || 'Not set';
+            const ratingEl = document.getElementById('statPartnerRating');
+            if (ratingEl) ratingEl.textContent = `★ ${activePartner.rating || '5.0'}`;
+            const av = document.getElementById('partnerSidebarAvatar');
+            if (av && activePartner.logo_url) {
+              av.innerHTML = `<img src="${activePartner.logo_url}" alt="Logo">`;
+            }
+          }
+        }
+
+        // 2. Revenue totals
+        const totalEl = document.getElementById('statTotalEarnings');
+        const revDone = document.getElementById('revCompletedTotal');
+        if (totalEl && revDone) revDone.textContent = totalEl.textContent;
+
+        // 3. Auth Email & 2FA Status
+        const { data: uData } = await client.auth.getUser();
+        const emailEl = document.getElementById('wsCurrentEmail');
+        if (emailEl && uData?.user?.email) emailEl.textContent = uData.user.email;
+
+        try {
+          const { data: mfaData } = await client.auth.mfa.listFactors();
+          const verifiedTotp = (mfaData?.totp || []).find(f => f.status === 'verified');
+          const badge = document.getElementById('ws2faStatusBadge');
+          const enableBtn = document.getElementById('wsEnable2faBtn');
+          const disableBtn = document.getElementById('wsDisable2faBtn');
+          if (verifiedTotp) {
+            enrolledFactorId = verifiedTotp.id;
+            if (badge) { badge.textContent = '✓ 2FA Active'; badge.style.background = '#DCFCE7'; badge.style.color = '#166534'; }
+            enableBtn?.classList.add('hidden');
+            disableBtn?.classList.remove('hidden');
+          } else {
+            if (badge) { badge.textContent = 'Not Enabled'; badge.style.background = '#FEF3C7'; badge.style.color = '#92400E'; }
+            enableBtn?.classList.remove('hidden');
+            disableBtn?.classList.add('hidden');
+          }
+        } catch (e) {}
+      }
+
+      // Save Business Profile, Rates & Media
+      document.getElementById('wsProfileForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!activePartner) return;
+        const btn = document.getElementById('wsSaveProfileBtn');
+        if (btn) { btn.disabled = true; btn.textContent = 'Saving...'; }
+
+        const client = window.LuxeaDB?.getClient?.();
+        const uploadImg = async (file, folder) => {
+          if (!client || !file) return null;
+          const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+          const path = `laundry/${folder}/${Date.now()}_${safe}`;
+          const { error } = await client.storage.from('lux_listings').upload(path, file, { upsert: true });
+          if (error) return null;
+          return client.storage.from('lux_listings').getPublicUrl(path)?.data?.publicUrl || null;
+        };
+
+        const updates = {
+          business_name: document.getElementById('wsBizName').value.trim(),
+          contact_person: document.getElementById('wsContactPerson').value.trim(),
+          phone: document.getElementById('wsPhone').value.trim(),
+          mpesa_number: document.getElementById('wsMpesa').value.trim(),
+          price_wash_fold_per_kg: parseFloat(document.getElementById('wsPriceWash').value) || 250,
+          price_linen_turnover_set: parseFloat(document.getElementById('wsPriceLinen').value) || 1500,
+          price_dry_clean_suit: parseFloat(document.getElementById('wsPriceDry').value) || 900,
+          express_available: document.getElementById('wsExpressToggle').checked
+        };
+
+        const logoFile = document.getElementById('wsLogoUpload')?.files?.[0];
+        if (logoFile) {
+          const url = await uploadImg(logoFile, 'logos');
+          if (url) updates.logo_url = url;
+        }
+        const galFiles = Array.from(document.getElementById('wsGalleryUpload')?.files || []).slice(0, 4);
+        if (galFiles.length > 0) {
+          const urls = [];
+          for (const f of galFiles) {
+            const u = await uploadImg(f, 'gallery');
+            if (u) urls.push(u);
+          }
+          if (urls.length > 0) {
+            updates.gallery_urls = urls;
+            updates.cover_image_url = urls[0];
+          }
+        }
+
+        const res = await window.LuxeaDB.updateLaundryPartner(activePartner.id, updates);
+        if (window.showToast) {
+          window.showToast(res?.success ? '✅ Business profile, rates & media updated!' : `Update failed: ${res?.error || 'Try again'}`);
+        }
+        if (btn) { btn.disabled = false; btn.textContent = 'Save Business Profile & Rates'; }
+        hydrateWorkspaceData();
+      });
+
+      // Update Email
+      document.getElementById('wsUpdateEmailForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const client = window.LuxeaDB?.getClient?.();
+        const newEmail = document.getElementById('wsNewEmailInput').value.trim();
+        if (!client || !newEmail) return;
+        const { error } = await client.auth.updateUser({ email: newEmail });
+        if (window.showToast) {
+          window.showToast(error ? `❌ ${error.message}` : '✅ Confirmation link sent to your new email!');
+        }
+      });
+
+      // Update Password
+      document.getElementById('wsUpdatePasswordForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const client = window.LuxeaDB?.getClient?.();
+        const newPassword = document.getElementById('wsNewPasswordInput').value;
+        if (!client || newPassword.length < 8) return;
+        const { error } = await client.auth.updateUser({ password: newPassword });
+        if (window.showToast) {
+          window.showToast(error ? `❌ ${error.message}` : '✅ Password updated successfully!');
+        }
+        if (!error) document.getElementById('wsNewPasswordInput').value = '';
+      });
+
+      // Send Reset Link
+      document.getElementById('wsSendResetLinkBtn')?.addEventListener('click', async () => {
+        const client = window.LuxeaDB?.getClient?.();
+        const email = document.getElementById('wsCurrentEmail')?.textContent?.trim();
+        if (!client || !email || email === '—') return;
+        const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/laundry?partner=dashboard' });
+        if (window.showToast) {
+          window.showToast(error ? `❌ ${error.message}` : `✅ Password reset link sent to ${email}`);
+        }
+      });
+
+      // Enable 2FA (TOTP)
+      document.getElementById('wsEnable2faBtn')?.addEventListener('click', async () => {
+        const client = window.LuxeaDB?.getClient?.();
+        if (!client) return;
+        const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Luxea Partner Authenticator' });
+        if (error) {
+          if (window.showToast) window.showToast(`❌ 2FA setup error: ${error.message}`);
+          return;
+        }
+        enrolledFactorId = data.id;
+        const qrImg = document.getElementById('ws2faQrImg');
+        if (qrImg && data.totp?.qr_code) qrImg.src = data.totp.qr_code;
+        document.getElementById('ws2faEnrollBox')?.classList.remove('hidden');
+      });
+
+      // Verify 2FA
+      document.getElementById('wsVerify2faBtn')?.addEventListener('click', async () => {
+        const client = window.LuxeaDB?.getClient?.();
+        const code = document.getElementById('ws2faCodeInput')?.value?.trim();
+        if (!client || !enrolledFactorId || !code) return;
+        const { error } = await client.auth.mfa.challengeAndVerify({ factorId: enrolledFactorId, code });
+        if (error) {
+          if (window.showToast) window.showToast(`❌ Invalid code: ${error.message}`);
+          return;
+        }
+        document.getElementById('ws2faEnrollBox')?.classList.add('hidden');
+        if (window.showToast) window.showToast('✅ Two-Factor Authentication is now active!');
+        hydrateWorkspaceData();
+      });
+
+      // Disable 2FA
+      document.getElementById('wsDisable2faBtn')?.addEventListener('click', async () => {
+        const client = window.LuxeaDB?.getClient?.();
+        if (!client || !enrolledFactorId) return;
+        const { error } = await client.auth.mfa.unenroll({ factorId: enrolledFactorId });
+        if (window.showToast) {
+          window.showToast(error ? `❌ ${error.message}` : '2FA has been disabled.');
+        }
+        enrolledFactorId = null;
+        hydrateWorkspaceData();
+      });
+
+      setTimeout(hydrateWorkspaceData, 900);
     })();
   </script>
 </body>
