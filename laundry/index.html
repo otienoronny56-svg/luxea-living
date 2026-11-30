@@ -19,6 +19,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js?v=2.8.0"></script>
   <script src="/assets/js/supabase.js?v=2.8.0"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).get('partner') === 'dashboard') {
+      window.location.replace('/laundry/dashboard');
+    }
+  </script>
 </head>
 <body>
 
