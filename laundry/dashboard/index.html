@@ -3,256 +3,806 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laundry Partner Workspace | Luxea Living</title>
+  <title>Partner Workspace | Luxea Valet</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css">
-  <link rel="stylesheet" href="/assets/css/components.css?v=3.0.0">
-  <link rel="stylesheet" href="/assets/css/pages/laundry.css?v=3.0.0">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%234A342A'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='44' fill='%23F5F1EA'>L</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231C1410'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='44' fill='%23F5F1EA'>L</text></svg>">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js?v=3.0.0"></script>
   <script src="/assets/js/supabase.js?v=3.0.0"></script>
+  <style>
+    :root {
+      --bg-canvas: #F6F3EE;
+      --bg-surface: #FFFFFF;
+      --bg-rail: #18110E;
+      --bg-rail-hover: rgba(255, 255, 255, 0.07);
+      --bg-rail-active: rgba(196, 154, 108, 0.18);
+      --ink-primary: #1C1410;
+      --ink-secondary: #5C4B41;
+      --ink-muted: #8C7A6E;
+      --gold: #B28756;
+      --gold-bright: #D4AA7D;
+      --border: rgba(28, 20, 16, 0.09);
+      --border-strong: rgba(28, 20, 16, 0.15);
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --radius: 12px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* Auth Gate */
+    .auth-gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top right, #EFE6DA, var(--bg-canvas));
+    }
+    .auth-gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(28, 20, 16, 0.08);
+      text-align: center;
+    }
+
+    /* Full-Viewport Edge-to-Edge SaaS App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Left Docked Rail */
+    .app-rail {
+      background: var(--bg-rail);
+      color: #F6F3EE;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 40;
+    }
+    .rail-brand {
+      height: 60px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .rail-monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #18110E;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .rail-brand-text { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
+    .rail-brand-pill {
+      margin-left: auto;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+    }
+
+    .rail-partner-card {
+      margin: 14px 12px 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(196, 154, 108, 0.22);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .rail-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .rail-partner-meta { min-width: 0; }
+    .rail-partner-name {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rail-partner-ref {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.69rem;
+      color: var(--gold-bright);
+      margin-top: 2px;
+    }
+
+    .rail-section-label {
+      padding: 14px 18px 6px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(246, 243, 238, 0.42);
+    }
+    .rail-nav {
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .rail-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: rgba(246, 243, 238, 0.72);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .rail-item svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.85; }
+    .rail-item:hover { background: var(--bg-rail-hover); color: #FFFFFF; }
+    .rail-item.active {
+      background: var(--bg-rail-active);
+      color: #FFFFFF;
+      box-shadow: inset 2px 0 0 var(--gold-bright);
+    }
+    .rail-item.active svg { color: var(--gold-bright); opacity: 1; }
+    .rail-badge {
+      margin-left: auto;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .rail-footer {
+      padding: 12px 10px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rail-item.danger { color: #FCA5A5; }
+    .rail-item.danger:hover { background: rgba(220, 38, 38, 0.16); color: #FEE2E2; }
+
+    /* Right Workspace Area */
+    .app-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 100vh;
+    }
+    .topbar {
+      height: 60px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .mobile-menu-btn {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .topbar-title { font-size: 0.96rem; font-weight: 700; color: var(--ink-primary); }
+    .topbar-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .topbar-status::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+
+    /* Content Canvas — Zero Wasted Space */
+    .canvas {
+      padding: 24px 28px 40px;
+      width: 100%;
+      flex: 1;
+    }
+    .ws-panel { display: none; }
+    .ws-panel.active { display: block; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--ink-primary); color: #FFFFFF; }
+    .btn-primary:hover { background: #31231C; }
+    .btn-gold { background: var(--gold); color: #FFFFFF; }
+    .btn-gold:hover { background: #9C7244; }
+    .btn-outline { background: #FFFFFF; color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-outline:hover { background: #FAF7F2; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(220,38,38,0.2); }
+    .btn-danger:hover { background: #FECACA; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+
+    .field-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--ink-secondary); margin-bottom: 6px; }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .field-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(178, 135, 86, 0.14); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); }
+    .kpi-val { font-size: 1.75rem; font-weight: 800; color: var(--ink-primary); font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .kpi-sub { font-size: 0.74rem; color: var(--ink-secondary); }
+
+    /* Surface Cards & Split Grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .surface-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .surface-title { margin: 0; font-size: 0.96rem; font-weight: 800; color: var(--ink-primary); }
+    .surface-sub { margin: 2px 0 0; font-size: 0.78rem; color: var(--ink-muted); }
+    .surface-body { padding: 18px 20px; }
+
+    /* Filter Pills */
+    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--ink-primary); color: #FFFFFF; border-color: var(--ink-primary); }
+
+    /* Order Row */
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FCFBF9;
+      margin-bottom: 10px;
+    }
+    .order-row:last-child { margin-bottom: 0; }
+    .status-chip {
+      display: inline-flex;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .st-pending { background: var(--warn-bg); color: var(--warn); }
+    .st-active { background: #DBEAFE; color: #1D4ED8; }
+    .st-completed { background: var(--success-bg); color: var(--success); }
+    .st-cancelled { background: var(--danger-bg); color: var(--danger); }
+
+    .rate-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .rate-row:last-child { border-bottom: none; }
+
+    .toast-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .toast-bar.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .split-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .app-rail {
+        position: fixed;
+        left: -280px;
+        width: 260px;
+        transition: left 0.22s ease;
+      }
+      .app-rail.open { left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 0 16px; }
+      .canvas { padding: 18px 16px 32px; }
+    }
+    @media (max-width: 480px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <header class="lux-header">
-    <div class="container nav-container">
-      <a href="/" class="brand-logo"><span class="brand-monogram">L</span><span class="brand-name">Luxea</span></a>
-      <nav class="desktop-nav">
-        <a href="/stays" class="nav-link">Stays</a>
-        <a href="/hotels" class="nav-link">Hotels</a>
-        <a href="/host" class="nav-link">Host</a>
-        <a href="/laundry" class="nav-link">Laundry</a>
-        <a href="/laundry/dashboard" class="nav-link active">Partner Workspace</a>
+  <!-- Auth Gate -->
+  <div id="wsAuthGate" class="auth-gate-wrap hidden">
+    <div class="auth-gate-card">
+      <div class="rail-monogram" style="margin:0 auto 14px;width:44px;height:44px;font-size:1.5rem;">L</div>
+      <h1 style="font-family:var(--font-serif);font-size:1.9rem;margin:0 0 8px;">Partner Workspace</h1>
+      <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 22px;line-height:1.5;">Sign in with your approved Luxea Laundry Partner account to manage pickup requests, revenue, rates, and 2FA security.</p>
+      <form id="wsInlineLoginForm" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
+        <div>
+          <label class="field-label" for="wsLoginEmail">Partner Email</label>
+          <input type="email" id="wsLoginEmail" class="field-input" placeholder="partner@business.co.ke" required>
+        </div>
+        <div>
+          <label class="field-label" for="wsLoginPassword">Password</label>
+          <input type="password" id="wsLoginPassword" class="field-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Sign In to Workspace</button>
+      </form>
+      <div style="margin-top:16px;">
+        <a href="/laundry" style="font-size:0.8rem;color:var(--ink-muted);text-decoration:none;">← Return to Public Laundry Marketplace</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Viewport Edge-to-Edge SaaS App Shell -->
+  <div id="wsWorkspaceRoot" class="app-shell hidden">
+    <aside class="app-rail" id="appRail">
+      <a href="/laundry/dashboard" class="rail-brand">
+        <span class="rail-monogram">L</span>
+        <span class="rail-brand-text">Luxea</span>
+        <span class="rail-brand-pill">Valet</span>
+      </a>
+
+      <div class="rail-partner-card">
+        <div class="rail-avatar" id="partnerSidebarAvatar">SV</div>
+        <div class="rail-partner-meta">
+          <div class="rail-partner-name" id="partnerDisplayName">Loading...</div>
+          <div class="rail-partner-ref" id="partnerDisplayRef">LXL-2026</div>
+        </div>
+      </div>
+
+      <div class="rail-section-label">Operations</div>
+      <nav class="rail-nav">
+        <button type="button" class="rail-item active" data-ws-tab="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Overview</span>
+        </button>
+        <button type="button" class="rail-item" data-ws-tab="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+          <span>Orders &amp; Requests</span>
+          <span class="rail-badge hidden" id="navPendingBadge">0</span>
+        </button>
+        <button type="button" class="rail-item" data-ws-tab="revenue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Revenue &amp; Payouts</span>
+        </button>
+
+        <div class="rail-section-label" style="padding-left:8px;">Configuration</div>
+        <button type="button" class="rail-item" data-ws-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Profile, Rates &amp; Media</span>
+        </button>
+        <button type="button" class="rail-item" data-ws-tab="security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Security &amp; 2FA</span>
+        </button>
       </nav>
-      <div class="header-actions">
-        <div id="authHeaderContainer"></div>
+
+      <div class="rail-footer">
+        <a href="/laundry" class="rail-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Public Marketplace</span>
+        </a>
+        <button type="button" class="rail-item danger" id="wsSignOutBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span>Sign Out</span>
+        </button>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main class="laundry-page-container" style="margin-top: 24px;">
-    <!-- Auth Gate (shown if not signed in as an approved laundry partner) -->
-    <div id="wsAuthGate" class="laundry-card hidden" style="max-width:520px;margin:48px auto;text-align:center;padding:36px 28px;">
-      <div style="font-size:2.4rem;margin-bottom:10px;">🧺</div>
-      <h1 style="font-family:var(--font-serif);font-size:1.9rem;margin:0 0 8px;">Laundry Partner Workspace</h1>
-      <p style="font-size:0.9rem;color:var(--color-cocoa);margin:0 0 20px;">Sign in with your approved Luxea Laundry Partner account to manage pickup requests, revenue, rates, and 2FA security.</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" id="wsGateSignInBtn">Sign In to Workspace</button>
-        <a href="/laundry" class="btn btn-outline">← Back to Laundry Marketplace</a>
-      </div>
-    </div>
-
-    <!-- Main Full-Screen Partner Workspace -->
-    <div id="wsWorkspaceRoot" class="partner-workspace-shell hidden">
-      <aside class="partner-sidebar" aria-label="Partner Workspace Navigation">
-        <div class="partner-sidebar-brand">
-          <div class="partner-sidebar-avatar" id="partnerSidebarAvatar">🧺</div>
-          <div style="min-width:0;">
-            <strong id="partnerDisplayName" style="display:block;font-size:0.98rem;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Valet Service Partner</strong>
-            <span id="partnerDisplayRef" style="font-family:monospace;font-size:0.72rem;color:#E2C49A;letter-spacing:0.04em;">LXL-2026-ACTIVE</span>
-            <small id="partnerDisplayPhone" style="display:block;font-size:0.74rem;color:rgba(255,255,255,0.7);margin-top:2px;">0700 000 000</small>
-          </div>
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="topbar-title" id="topbarTitle">Overview</span>
+          <span class="topbar-status">Active Partner</span>
         </div>
-
-        <nav class="partner-nav-list">
-          <button type="button" class="partner-nav-item active" data-ws-tab="overview"><span>📊</span><span>Overview</span></button>
-          <button type="button" class="partner-nav-item" data-ws-tab="orders"><span>📦</span><span>Orders &amp; Requests</span><span class="partner-nav-badge" id="navPendingBadge" style="display:none;">0</span></button>
-          <button type="button" class="partner-nav-item" data-ws-tab="revenue"><span>💰</span><span>Revenue &amp; Payouts</span></button>
-          <button type="button" class="partner-nav-item" data-ws-tab="profile"><span>🏪</span><span>Profile, Rates &amp; Media</span></button>
-          <button type="button" class="partner-nav-item" data-ws-tab="security"><span>🔒</span><span>Security &amp; 2FA</span></button>
-        </nav>
-
-        <div class="partner-sidebar-footer">
-          <a href="/laundry" class="partner-nav-item" style="text-decoration:none;"><span>←</span><span>Public Marketplace</span></a>
-          <button type="button" class="partner-nav-item danger" id="wsSignOutBtn"><span>🚪</span><span>Sign Out</span></button>
+        <div class="topbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="topbarRefreshBtn">Refresh</button>
+          <button type="button" class="btn btn-primary btn-sm" data-ws-jump="orders">View Requests</button>
         </div>
-      </aside>
+      </header>
 
-      <div class="partner-workspace-main">
-        <!-- TAB 1: OVERVIEW -->
+      <main class="canvas">
+        <!-- OVERVIEW -->
         <section class="ws-panel active" id="wsPanelOverview">
-          <div class="ws-header">
-            <div>
-              <h1 style="margin:0;font-family:var(--font-serif);font-size:2rem;">Partner Operations Overview</h1>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Real-time snapshot of your incoming pickup requests, active washes, and earnings.</p>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Pending Requests</span>
+              <span class="kpi-val" id="statPendingOrders">0</span>
+              <span class="kpi-sub">Awaiting accept / deny</span>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-ws-jump="orders">Manage Orders →</button>
+            <div class="kpi-card">
+              <span class="kpi-label">Active Jobs</span>
+              <span class="kpi-val" id="statActiveOrders">0</span>
+              <span class="kpi-sub">Collected, washing or delivery</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Settled Revenue</span>
+              <span class="kpi-val" id="statTotalEarnings">KES 0</span>
+              <span class="kpi-sub">Completed valet orders</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Client Rating</span>
+              <span class="kpi-val" id="statPartnerRating">★ 5.0</span>
+              <span class="kpi-sub" id="statOrdersCount">Verified Luxea Valet</span>
+            </div>
           </div>
 
-          <div class="laundry-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));">
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="statPendingOrders">0</div><div class="laundry-stat-label">Pending Requests</div></div>
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="statActiveOrders">0</div><div class="laundry-stat-label">In Washing / Delivery</div></div>
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="statTotalEarnings">KES 0</div><div class="laundry-stat-label">Completed Revenue</div></div>
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="statPartnerRating">★ 5.0</div><div class="laundry-stat-label">Client Rating</div></div>
-          </div>
-
-          <div class="laundry-card" style="margin-top:20px;">
-            <h3 style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.35rem;">Quick Actions</h3>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
-              <button type="button" class="ws-quick-tile" data-ws-jump="orders"><strong>📦 Accept / Deny Requests</strong><small>Review incoming pickup jobs</small></button>
-              <button type="button" class="ws-quick-tile" data-ws-jump="profile"><strong>🖼️ Update Logo &amp; Rates</strong><small>Edit kg/duvet pricing &amp; photos</small></button>
-              <button type="button" class="ws-quick-tile" data-ws-jump="security"><strong>🔐 Security &amp; 2FA Setup</strong><small>Email, password &amp; authenticator</small></button>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 2: ORDERS & REQUESTS -->
-        <section class="ws-panel" id="wsPanelOrders">
-          <div class="ws-header">
-            <div>
-              <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Orders &amp; Pickup Requests</h2>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Accept or decline new requests and progress active jobs.</p>
-            </div>
-            <div class="ws-filter-pills">
-              <button type="button" class="ws-pill active" data-order-filter="all">All</button>
-              <button type="button" class="ws-pill" data-order-filter="pending">Pending</button>
-              <button type="button" class="ws-pill" data-order-filter="active">Active</button>
-              <button type="button" class="ws-pill" data-order-filter="completed">Completed</button>
-              <button type="button" class="ws-pill" data-order-filter="cancelled">Declined</button>
-            </div>
-          </div>
-          <div class="laundry-card">
-            <div id="wsOrdersList" class="laundry-orders-list">Loading orders...</div>
-          </div>
-        </section>
-
-        <!-- TAB 3: REVENUE & PAYOUTS -->
-        <section class="ws-panel" id="wsPanelRevenue">
-          <div class="ws-header">
-            <div>
-              <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Revenue &amp; M-Pesa Payouts</h2>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Track completed job earnings and payout settlement details.</p>
-            </div>
-          </div>
-          <div class="laundry-stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="revCompletedTotal">KES 0</div><div class="laundry-stat-label">Total Settled Revenue</div></div>
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="revPendingTotal">KES 0</div><div class="laundry-stat-label">In-Progress Pipeline</div></div>
-            <div class="laundry-stat-box"><div class="laundry-stat-num" id="revMpesaNumber" style="font-size:1.25rem;">—</div><div class="laundry-stat-label">M-Pesa Payout Account</div></div>
-          </div>
-          <div class="laundry-card" style="margin-top:20px;">
-            <h3 style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.3rem;">Completed Jobs Ledger</h3>
-            <div id="wsRevenueLedger" style="font-size:0.88rem;color:var(--color-cocoa);">No completed orders yet.</div>
-          </div>
-        </section>
-
-        <!-- TAB 4: PROFILE, RATES & MEDIA -->
-        <section class="ws-panel" id="wsPanelProfile">
-          <div class="ws-header">
-            <div>
-              <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Business Profile, Rates &amp; Media</h2>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Update your public listing details, pricing, brand logo, and client satisfaction gallery.</p>
-            </div>
-          </div>
-          <div class="laundry-card">
-            <form id="wsProfileForm" style="display:flex;flex-direction:column;gap:16px;">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-                <div class="form-group"><label class="form-label" for="wsBizName">Business Name</label><input type="text" id="wsBizName" class="form-control" required></div>
-                <div class="form-group"><label class="form-label" for="wsContactPerson">Contact Person</label><input type="text" id="wsContactPerson" class="form-control" required></div>
-                <div class="form-group"><label class="form-label" for="wsPhone">Dispatch Phone</label><input type="tel" id="wsPhone" class="form-control" required></div>
-                <div class="form-group"><label class="form-label" for="wsMpesa">M-Pesa Payout Number</label><input type="text" id="wsMpesa" class="form-control"></div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;">
-                <div class="form-group"><label class="form-label" for="wsPriceWash">Wash &amp; Fold (KES / kg)</label><input type="number" id="wsPriceWash" class="form-control" min="50" step="10"></div>
-                <div class="form-group"><label class="form-label" for="wsPriceLinen">Host Linen Set (KES)</label><input type="number" id="wsPriceLinen" class="form-control" min="200" step="50"></div>
-                <div class="form-group"><label class="form-label" for="wsPriceDry">Dry Clean Suit (KES)</label><input type="number" id="wsPriceDry" class="form-control" min="200" step="50"></div>
-              </div>
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
-                <div class="form-group"><label class="form-label" for="wsLogoUpload">Update Business Logo</label><input type="file" id="wsLogoUpload" class="form-control" accept="image/*"></div>
-                <div class="form-group"><label class="form-label" for="wsGalleryUpload">Upload Client Satisfaction Photos (up to 4)</label><input type="file" id="wsGalleryUpload" class="form-control" accept="image/*" multiple></div>
-              </div>
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.88rem;cursor:pointer;">
-                <input type="checkbox" id="wsExpressToggle"><strong>Offer Express Same-Day Service</strong>
-              </label>
-              <div><button type="submit" class="btn btn-primary" id="wsSaveProfileBtn">Save Business Profile &amp; Rates</button></div>
-            </form>
-          </div>
-        </section>
-
-        <!-- TAB 5: SECURITY & 2FA -->
-        <section class="ws-panel" id="wsPanelSecurity">
-          <div class="ws-header">
-            <div>
-              <h2 style="margin:0;font-family:var(--font-serif);font-size:1.85rem;">Account Security &amp; Settings</h2>
-              <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-cocoa);">Manage your login email, password, and Two-Factor Authentication (2FA).</p>
-            </div>
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
-            <div class="laundry-card">
-              <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">📧 Update Login Email</h3>
-              <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Current email: <strong id="wsCurrentEmail">—</strong></p>
-              <form id="wsUpdateEmailForm" style="display:flex;flex-direction:column;gap:12px;">
-                <input type="email" id="wsNewEmailInput" class="form-control" placeholder="Enter new email address" required>
-                <button type="submit" class="btn btn-primary btn-sm">Update Email</button>
-              </form>
-            </div>
-            <div class="laundry-card">
-              <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">🔑 Password Management</h3>
-              <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Set a new password directly or send a recovery link to your email.</p>
-              <form id="wsUpdatePasswordForm" style="display:flex;flex-direction:column;gap:12px;">
-                <input type="password" id="wsNewPasswordInput" class="form-control" placeholder="New password (min 8 characters)" minlength="8" required>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="wsSendResetLinkBtn">Email Reset Link</button>
-                </div>
-              </form>
-            </div>
-            <div class="laundry-card" style="grid-column:1 / -1;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div class="split-grid">
+            <div class="surface-card">
+              <div class="surface-head">
                 <div>
-                  <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.35rem;">🛡️ Two-Factor Authentication (2FA)</h3>
-                  <p style="font-size:0.84rem;color:var(--color-cocoa);margin:0;">Protect your partner workspace with an authenticator app (Google Authenticator, Authy, or 1Password).</p>
+                  <h2 class="surface-title">Incoming Pickup Requests</h2>
+                  <p class="surface-sub">Accept or decline new orders directly from your queue.</p>
                 </div>
-                <span id="ws2faStatusBadge" style="padding:5px 12px;border-radius:999px;font-size:0.76rem;font-weight:700;background:#FEF3C7;color:#92400E;">Checking 2FA...</span>
+                <button type="button" class="btn btn-outline btn-sm" data-ws-jump="orders">All Orders →</button>
               </div>
-              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+              <div class="surface-body" id="overviewRecentOrders">Loading requests...</div>
+            </div>
+
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Live Pricing &amp; Dispatch Profile</h2>
+                  <p class="surface-sub">Shown on your public Luxea listing.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-ws-jump="profile">Edit</button>
+              </div>
+              <div class="surface-body" id="overviewRatesSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORDERS & REQUESTS -->
+        <section class="ws-panel" id="wsPanelOrders">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Orders &amp; Pickup Requests</h2>
+                <p class="surface-sub">Filter by status, accept or deny requests, and advance active jobs.</p>
+              </div>
+              <div class="pill-group">
+                <button type="button" class="pill active" data-order-filter="all">All</button>
+                <button type="button" class="pill" data-order-filter="pending">Pending</button>
+                <button type="button" class="pill" data-order-filter="active">Active</button>
+                <button type="button" class="pill" data-order-filter="completed">Completed</button>
+                <button type="button" class="pill" data-order-filter="cancelled">Declined</button>
+              </div>
+            </div>
+            <div class="surface-body" id="wsOrdersList">Loading orders...</div>
+          </div>
+        </section>
+
+        <!-- REVENUE & PAYOUTS -->
+        <section class="ws-panel" id="wsPanelRevenue">
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="kpi-card">
+              <span class="kpi-label">Total Settled Revenue</span>
+              <span class="kpi-val" id="revCompletedTotal">KES 0</span>
+              <span class="kpi-sub">All completed orders</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">In-Progress Pipeline</span>
+              <span class="kpi-val" id="revPendingTotal">KES 0</span>
+              <span class="kpi-sub">Active jobs in progress</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">M-Pesa Payout Account</span>
+              <span class="kpi-val" id="revMpesaNumber" style="font-size:1.35rem;">—</span>
+              <span class="kpi-sub">Instant settlement number</span>
+            </div>
+          </div>
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Completed Jobs Ledger</h2>
+                <p class="surface-sub">Itemized history of completed valet orders.</p>
+              </div>
+            </div>
+            <div class="surface-body" id="wsRevenueLedger" style="color:var(--ink-muted);font-size:0.86rem;">No completed orders yet.</div>
+          </div>
+        </section>
+
+        <!-- PROFILE, RATES & MEDIA -->
+        <section class="ws-panel" id="wsPanelProfile">
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Business Profile, Rates &amp; Media</h2>
+                <p class="surface-sub">Changes sync immediately to your public Luxea Laundry Valet page.</p>
+              </div>
+            </div>
+            <div class="surface-body">
+              <form id="wsProfileForm" style="display:flex;flex-direction:column;gap:18px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+                  <div><label class="field-label" for="wsBizName">Business Name</label><input type="text" id="wsBizName" class="field-input" required></div>
+                  <div><label class="field-label" for="wsContactPerson">Contact Person</label><input type="text" id="wsContactPerson" class="field-input" required></div>
+                  <div><label class="field-label" for="wsPhone">Dispatch Phone</label><input type="tel" id="wsPhone" class="field-input" required></div>
+                  <div><label class="field-label" for="wsMpesa">M-Pesa Payout Number</label><input type="text" id="wsMpesa" class="field-input"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+                  <div><label class="field-label" for="wsPriceWash">Wash &amp; Fold (KES / kg)</label><input type="number" id="wsPriceWash" class="field-input" min="50" step="10"></div>
+                  <div><label class="field-label" for="wsPriceLinen">Host Linen Set (KES)</label><input type="number" id="wsPriceLinen" class="field-input" min="200" step="50"></div>
+                  <div><label class="field-label" for="wsPriceDry">Dry Clean Suit (KES)</label><input type="number" id="wsPriceDry" class="field-input" min="200" step="50"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+                  <div><label class="field-label" for="wsLogoUpload">Business Logo (PNG / JPG / WEBP)</label><input type="file" id="wsLogoUpload" class="field-input" accept="image/*"></div>
+                  <div><label class="field-label" for="wsGalleryUpload">Client Satisfaction &amp; Work Photos (up to 4)</label><input type="file" id="wsGalleryUpload" class="field-input" accept="image/*" multiple></div>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="wsExpressToggle"> Offer Express Same-Day Service (under 6 hours)
+                </label>
+                <div><button type="submit" class="btn btn-primary" id="wsSaveProfileBtn">Save Changes</button></div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY & 2FA -->
+        <section class="ws-panel" id="wsPanelSecurity">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-bottom:18px;">
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Login Email</h2>
+                  <p class="surface-sub">Current: <strong id="wsCurrentEmail" style="color:var(--ink-primary);">—</strong></p>
+                </div>
+              </div>
+              <div class="surface-body">
+                <form id="wsUpdateEmailForm" style="display:flex;flex-direction:column;gap:12px;">
+                  <input type="email" id="wsNewEmailInput" class="field-input" placeholder="Enter new email address" required>
+                  <div><button type="submit" class="btn btn-primary btn-sm">Update Email</button></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <div class="surface-head">
+                <div>
+                  <h2 class="surface-title">Password Management</h2>
+                  <p class="surface-sub">Update directly or email a recovery link.</p>
+                </div>
+              </div>
+              <div class="surface-body">
+                <form id="wsUpdatePasswordForm" style="display:flex;flex-direction:column;gap:12px;">
+                  <input type="password" id="wsNewPasswordInput" class="field-input" placeholder="New password (min 8 chars)" minlength="8" required>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                    <button type="button" class="btn btn-outline btn-sm" id="wsSendResetLinkBtn">Send Reset Link</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="surface-head">
+              <div>
+                <h2 class="surface-title">Two-Factor Authentication (2FA)</h2>
+                <p class="surface-sub">Require a 6-digit authenticator code (Google Authenticator, Authy, 1Password) when signing in.</p>
+              </div>
+              <span id="ws2faStatusBadge" class="status-chip st-pending">Checking...</span>
+            </div>
+            <div class="surface-body">
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary btn-sm" id="wsEnable2faBtn">Enable 2FA Authenticator</button>
-                <button type="button" class="btn btn-outline btn-sm hidden" id="wsDisable2faBtn" style="color:#DC2626;border-color:#FCA5A5;">Disable 2FA</button>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="wsDisable2faBtn">Disable 2FA</button>
               </div>
-              <div id="ws2faEnrollBox" class="hidden" style="margin-top:18px;padding:18px;background:#FDFBF7;border:1px solid rgba(178,135,86,0.25);border-radius:14px;">
-                <p style="font-size:0.84rem;margin:0 0 12px;font-weight:600;">1. Scan this QR code in your Authenticator app, then enter the 6-digit code below:</p>
+              <div id="ws2faEnrollBox" class="hidden" style="margin-top:18px;padding:18px;background:#FCFBF9;border:1px solid var(--border-strong);border-radius:12px;">
+                <p style="font-size:0.84rem;margin:0 0 12px;font-weight:700;">Scan this QR code in your Authenticator app, then enter the 6-digit code:</p>
                 <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap;">
-                  <img id="ws2faQrImg" src="" alt="2FA QR Code" style="width:160px;height:160px;border-radius:10px;background:#FFF;padding:6px;border:1px solid #E5E7EB;">
+                  <img id="ws2faQrImg" src="" alt="2FA QR Code" style="width:156px;height:156px;border-radius:10px;background:#FFF;padding:6px;border:1px solid var(--border-strong);">
                   <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:10px;">
-                    <input type="text" id="ws2faCodeInput" class="form-control" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric">
-                    <button type="button" class="btn btn-primary btn-sm" id="wsVerify2faBtn">Verify &amp; Activate 2FA</button>
+                    <input type="text" id="ws2faCodeInput" class="field-input" placeholder="000000" maxlength="6" inputmode="numeric">
+                    <div><button type="button" class="btn btn-gold btn-sm" id="wsVerify2faBtn">Verify &amp; Activate 2FA</button></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-      </div>
+      </main>
     </div>
-  </main>
+  </div>
 
-  <script src="/assets/js/main.js?v=3.0.0"></script>
-  <script type="module">
-    import { initAuthModal } from '/assets/js/modules/authModal.js?v=3.0.0';
-    initAuthModal();
-  </script>
+  <div id="wsToast" class="toast-bar"></div>
+
   <script>
     (async function () {
       const gate = document.getElementById('wsAuthGate');
       const root = document.getElementById('wsWorkspaceRoot');
+      const rail = document.getElementById('appRail');
+      const toastEl = document.getElementById('wsToast');
+      const topbarTitle = document.getElementById('topbarTitle');
       const ordersListEl = document.getElementById('wsOrdersList');
+      const overviewOrdersEl = document.getElementById('overviewRecentOrders');
+      const overviewRatesEl = document.getElementById('overviewRatesSummary');
+
       let activePartner = null;
       let allOrders = [];
       let activeOrderFilter = 'all';
       let enrolledFactorId = null;
 
-      document.getElementById('wsGateSignInBtn')?.addEventListener('click', () => {
-        if (typeof window.openAuthModal === 'function') window.openAuthModal('member', 'signin');
-      });
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 3400);
+      }
 
-      document.getElementById('wsSignOutBtn')?.addEventListener('click', async () => {
-        const client = window.LuxeaDB?.getClient?.();
-        if (client) await client.auth.signOut();
-        window.location.href = '/laundry';
-      });
+      document.getElementById('mobileMenuBtn')?.addEventListener('click', () => rail?.classList.toggle('open'));
 
+      const TAB_TITLES = {
+        overview: 'Overview',
+        orders: 'Orders & Pickup Requests',
+        revenue: 'Revenue & Payouts',
+        profile: 'Profile, Rates & Media',
+        security: 'Security & 2FA'
+      };
       const panels = {
         overview: document.getElementById('wsPanelOverview'),
         orders: document.getElementById('wsPanelOrders'),
@@ -264,9 +814,29 @@
       function switchTab(tab) {
         Object.entries(panels).forEach(([k, el]) => el?.classList.toggle('active', k === tab));
         document.querySelectorAll('[data-ws-tab]').forEach(b => b.classList.toggle('active', b.dataset.wsTab === tab));
+        if (topbarTitle) topbarTitle.textContent = TAB_TITLES[tab] || 'Workspace';
+        rail?.classList.remove('open');
       }
       document.querySelectorAll('[data-ws-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.wsTab)));
       document.querySelectorAll('[data-ws-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.wsJump)));
+
+      document.getElementById('wsInlineLoginForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const client = window.LuxeaDB?.getClient?.();
+        if (!client) return;
+        const { error } = await client.auth.signInWithPassword({
+          email: document.getElementById('wsLoginEmail').value.trim(),
+          password: document.getElementById('wsLoginPassword').value
+        });
+        if (error) { toast(error.message); return; }
+        boot();
+      });
+
+      document.getElementById('wsSignOutBtn')?.addEventListener('click', async () => {
+        await window.LuxeaDB?.getClient?.()?.auth.signOut();
+        window.location.href = '/laundry';
+      });
+      document.getElementById('topbarRefreshBtn')?.addEventListener('click', () => { loadOrders(); toast('Workspace refreshed'); });
 
       document.querySelectorAll('[data-order-filter]').forEach(pill => {
         pill.addEventListener('click', () => {
@@ -277,8 +847,45 @@
         });
       });
 
+      function orderCardHtml(o) {
+        const st = (o.status || 'pending').toLowerCase();
+        const stClass = st === 'pending' ? 'st-pending' : st === 'completed' ? 'st-completed' : (st === 'cancelled' || st === 'declined') ? 'st-cancelled' : 'st-active';
+        const price = Number(o.estimated_total_kes || o.total_kes || 0);
+        return `
+          <div class="order-row">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                <strong style="font-size:0.9rem;">${o.customer_name || 'Luxea Guest'}</strong>
+                <span class="status-chip ${stClass}">${st}</span>
+              </div>
+              <div style="font-size:0.78rem;color:var(--ink-secondary);">${o.service_type || 'Wash & Fold'} • ${o.pickup_address || o.neighborhood || 'Nairobi'} ${o.customer_phone ? '• ' + o.customer_phone : ''}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.92rem;font-variant-numeric:tabular-nums;margin-right:4px;">KES ${price.toLocaleString()}</strong>
+              ${st === 'pending' ? `
+                <button type="button" class="btn btn-primary btn-sm ws-order-action" data-id="${o.id}" data-status="collected">Accept</button>
+                <button type="button" class="btn btn-danger btn-sm ws-order-action" data-id="${o.id}" data-status="cancelled">Deny</button>
+              ` : st === 'collected' ? `
+                <button type="button" class="btn btn-gold btn-sm ws-order-action" data-id="${o.id}" data-status="washing">Start Washing</button>
+              ` : st === 'washing' ? `
+                <button type="button" class="btn btn-primary btn-sm ws-order-action" data-id="${o.id}" data-status="completed">Mark Completed</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function bindOrderActions(container) {
+        container?.querySelectorAll('.ws-order-action').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await window.LuxeaDB.getClient().from('lux_laundry_orders').update({ status: btn.dataset.status }).eq('id', btn.dataset.id);
+            toast(`Order updated to ${btn.dataset.status}`);
+            await loadOrders();
+          });
+        });
+      }
+
       function renderOrders() {
-        if (!ordersListEl) return;
         const filtered = allOrders.filter(o => {
           const s = (o.status || 'pending').toLowerCase();
           if (activeOrderFilter === 'all') return true;
@@ -289,47 +896,16 @@
           return true;
         });
 
-        if (filtered.length === 0) {
-          ordersListEl.innerHTML = `<div style="text-align:center;padding:36px 16px;color:#756256;">No orders in this category yet. New client pickup requests will appear here automatically.</div>`;
-          return;
-        }
+        ordersListEl.innerHTML = filtered.length === 0
+          ? `<div style="text-align:center;padding:36px 16px;color:var(--ink-muted);font-size:0.86rem;">No orders in this category yet. Incoming pickup requests will appear here automatically.</div>`
+          : filtered.map(orderCardHtml).join('');
+        bindOrderActions(ordersListEl);
 
-        ordersListEl.innerHTML = filtered.map(o => {
-          const st = (o.status || 'pending').toLowerCase();
-          const price = Number(o.estimated_total_kes || o.total_kes || 0);
-          return `
-            <div class="order-card" style="background:#FDFBF7;border:1px solid rgba(178,135,86,0.22);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
-              <div>
-                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                  <strong>${o.customer_name || 'Luxea Guest'}</strong>
-                  <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#EFE8DF;color:#4A342A;">${st}</span>
-                </div>
-                <div style="font-size:0.82rem;color:#604D42;">${o.service_type || 'Wash & Fold'} • ${o.pickup_address || o.neighborhood || 'Nairobi'} • ${o.customer_phone || ''}</div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:0.95rem;margin-right:6px;">KES ${price.toLocaleString()}</strong>
-                ${st === 'pending' ? `
-                  <button type="button" class="btn btn-primary btn-sm ws-order-action" data-id="${o.id}" data-status="collected">✓ Accept</button>
-                  <button type="button" class="btn btn-outline btn-sm ws-order-action" data-id="${o.id}" data-status="cancelled" style="color:#DC2626;border-color:#FCA5A5;">✕ Deny</button>
-                ` : st === 'collected' ? `
-                  <button type="button" class="btn btn-primary btn-sm ws-order-action" data-id="${o.id}" data-status="washing">Start Washing</button>
-                ` : st === 'washing' ? `
-                  <button type="button" class="btn btn-primary btn-sm ws-order-action" data-id="${o.id}" data-status="completed">Mark Completed</button>
-                ` : ''}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        ordersListEl.querySelectorAll('.ws-order-action').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const client = window.LuxeaDB?.getClient?.();
-            if (!client) return;
-            await client.from('lux_laundry_orders').update({ status: btn.dataset.status }).eq('id', btn.dataset.id);
-            if (window.showToast) window.showToast(`Order updated to ${btn.dataset.status}`);
-            await loadOrders();
-          });
-        });
+        const recent = allOrders.slice(0, 4);
+        overviewOrdersEl.innerHTML = recent.length === 0
+          ? `<div style="text-align:center;padding:32px 16px;color:var(--ink-muted);font-size:0.86rem;">Your queue is clear. New guest and host laundry requests will appear here in real time.</div>`
+          : recent.map(orderCardHtml).join('');
+        bindOrderActions(overviewOrdersEl);
       }
 
       async function loadOrders() {
@@ -337,6 +913,7 @@
         if (!client || !activePartner) return;
         const { data } = await client.from('lux_laundry_orders').select('*').eq('partner_id', activePartner.id).order('created_at', { ascending: false });
         allOrders = data || [];
+
         const pending = allOrders.filter(o => (o.status || 'pending') === 'pending');
         const active = allOrders.filter(o => ['accepted', 'collected', 'washing', 'out_for_delivery'].includes(o.status));
         const completed = allOrders.filter(o => o.status === 'completed');
@@ -348,18 +925,15 @@
         document.getElementById('statTotalEarnings').textContent = `KES ${revDone.toLocaleString()}`;
         document.getElementById('revCompletedTotal').textContent = `KES ${revDone.toLocaleString()}`;
         document.getElementById('revPendingTotal').textContent = `KES ${revPipe.toLocaleString()}`;
+
         const badge = document.getElementById('navPendingBadge');
-        if (badge) { badge.textContent = pending.length; badge.style.display = pending.length > 0 ? 'inline-block' : 'none'; }
+        if (badge) { badge.textContent = pending.length; badge.classList.toggle('hidden', pending.length === 0); }
 
         const ledger = document.getElementById('wsRevenueLedger');
-        if (ledger) {
-          ledger.innerHTML = completed.length === 0 ? 'No completed orders yet.' : completed.map(o => `
-            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(178,135,86,0.16);">
-              <span>${o.customer_name || 'Client'} — ${o.service_type || 'Laundry'}</span>
-              <strong>KES ${Number(o.estimated_total_kes || o.total_kes || 0).toLocaleString()}</strong>
-            </div>
-          `).join('');
-        }
+        ledger.innerHTML = completed.length === 0
+          ? 'No completed orders yet.'
+          : completed.map(o => `<div class="rate-row"><span>${o.customer_name || 'Client'} — ${o.service_type || 'Laundry'}</span><strong>KES ${Number(o.estimated_total_kes || o.total_kes || 0).toLocaleString()}</strong></div>`).join('');
+
         renderOrders();
       }
 
@@ -367,21 +941,30 @@
         if (!window.LuxeaDB?.getCurrentLaundryPartner) return;
         activePartner = await window.LuxeaDB.getCurrentLaundryPartner();
         if (!activePartner) {
-          gate?.classList.remove('hidden');
-          root?.classList.add('hidden');
+          gate.classList.remove('hidden');
+          root.classList.add('hidden');
           return;
         }
-        gate?.classList.add('hidden');
-        root?.classList.remove('hidden');
+        gate.classList.add('hidden');
+        root.classList.remove('hidden');
 
         document.getElementById('partnerDisplayName').textContent = activePartner.business_name;
         document.getElementById('partnerDisplayRef').textContent = activePartner.ref_id || 'VERIFIED';
-        document.getElementById('partnerDisplayPhone').textContent = activePartner.phone || '';
         document.getElementById('statPartnerRating').textContent = `★ ${activePartner.rating || '5.0'}`;
+        document.getElementById('statOrdersCount').textContent = `${activePartner.completed_orders_count || 0} completed orders`;
         document.getElementById('revMpesaNumber').textContent = activePartner.mpesa_number || activePartner.phone || 'Not set';
-        if (activePartner.logo_url) {
-          document.getElementById('partnerSidebarAvatar').innerHTML = `<img src="${activePartner.logo_url}" alt="Logo">`;
-        }
+
+        const av = document.getElementById('partnerSidebarAvatar');
+        if (activePartner.logo_url) av.innerHTML = `<img src="${activePartner.logo_url}" alt="Logo">`;
+        else av.textContent = (activePartner.business_name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+        overviewRatesEl.innerHTML = `
+          <div class="rate-row"><span>Wash &amp; Fold</span><strong>KES ${activePartner.price_wash_fold_per_kg || 250} / kg</strong></div>
+          <div class="rate-row"><span>Host Linen Turnover Set</span><strong>KES ${activePartner.price_linen_turnover_set || 1500}</strong></div>
+          <div class="rate-row"><span>Dry Clean Suit / Coat</span><strong>KES ${activePartner.price_dry_clean_suit || 900}</strong></div>
+          <div class="rate-row"><span>Express Turnaround</span><strong>${activePartner.express_available ? 'Enabled' : 'Standard'}</strong></div>
+          <div class="rate-row"><span>Dispatch Phone</span><strong>${activePartner.phone || '—'}</strong></div>
+        `;
 
         const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined && v !== null) el.value = v; };
         setVal('wsBizName', activePartner.business_name);
@@ -403,11 +986,11 @@
           const badge = document.getElementById('ws2faStatusBadge');
           if (verifiedTotp) {
             enrolledFactorId = verifiedTotp.id;
-            badge.textContent = '✓ 2FA Active'; badge.style.background = '#DCFCE7'; badge.style.color = '#166534';
-            document.getElementById('wsEnable2faBtn')?.classList.add('hidden');
-            document.getElementById('wsDisable2faBtn')?.classList.remove('hidden');
+            badge.textContent = 'Active'; badge.className = 'status-chip st-completed';
+            document.getElementById('wsEnable2faBtn').classList.add('hidden');
+            document.getElementById('wsDisable2faBtn').classList.remove('hidden');
           } else {
-            badge.textContent = 'Not Enabled'; badge.style.background = '#FEF3C7'; badge.style.color = '#92400E';
+            badge.textContent = 'Not Enabled'; badge.className = 'status-chip st-pending';
           }
         } catch (e) {}
 
@@ -444,43 +1027,42 @@
           if (urls.length) { updates.gallery_urls = urls; updates.cover_image_url = urls[0]; }
         }
         const res = await window.LuxeaDB.updateLaundryPartner(activePartner.id, updates);
-        if (window.showToast) window.showToast(res?.success ? '✅ Profile & rates saved!' : 'Update failed');
+        toast(res?.success ? 'Profile, rates & media saved' : 'Update failed');
         boot();
       });
 
       document.getElementById('wsUpdateEmailForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { error } = await window.LuxeaDB.getClient().auth.updateUser({ email: document.getElementById('wsNewEmailInput').value.trim() });
-        if (window.showToast) window.showToast(error ? `❌ ${error.message}` : '✅ Confirmation link sent to new email!');
+        toast(error ? error.message : 'Confirmation link sent to new email');
       });
       document.getElementById('wsUpdatePasswordForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const { error } = await window.LuxeaDB.getClient().auth.updateUser({ password: document.getElementById('wsNewPasswordInput').value });
-        if (window.showToast) window.showToast(error ? `❌ ${error.message}` : '✅ Password updated!');
+        toast(error ? error.message : 'Password updated');
       });
       document.getElementById('wsSendResetLinkBtn')?.addEventListener('click', async () => {
         const email = document.getElementById('wsCurrentEmail').textContent.trim();
         const { error } = await window.LuxeaDB.getClient().auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/laundry/dashboard' });
-        if (window.showToast) window.showToast(error ? `❌ ${error.message}` : `✅ Reset link sent to ${email}`);
+        toast(error ? error.message : `Reset link sent to ${email}`);
       });
       document.getElementById('wsEnable2faBtn')?.addEventListener('click', async () => {
         const { data, error } = await window.LuxeaDB.getClient().auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Luxea Partner Authenticator' });
-        if (error) { if (window.showToast) window.showToast(`❌ ${error.message}`); return; }
+        if (error) { toast(error.message); return; }
         enrolledFactorId = data.id;
         document.getElementById('ws2faQrImg').src = data.totp.qr_code;
         document.getElementById('ws2faEnrollBox').classList.remove('hidden');
       });
       document.getElementById('wsVerify2faBtn')?.addEventListener('click', async () => {
-        const code = document.getElementById('ws2faCodeInput').value.trim();
-        const { error } = await window.LuxeaDB.getClient().auth.mfa.challengeAndVerify({ factorId: enrolledFactorId, code });
-        if (error) { if (window.showToast) window.showToast(`❌ ${error.message}`); return; }
+        const { error } = await window.LuxeaDB.getClient().auth.mfa.challengeAndVerify({ factorId: enrolledFactorId, code: document.getElementById('ws2faCodeInput').value.trim() });
+        if (error) { toast(error.message); return; }
         document.getElementById('ws2faEnrollBox').classList.add('hidden');
-        if (window.showToast) window.showToast('✅ 2FA is now active!');
+        toast('Two-Factor Authentication activated');
         boot();
       });
       document.getElementById('wsDisable2faBtn')?.addEventListener('click', async () => {
         const { error } = await window.LuxeaDB.getClient().auth.mfa.unenroll({ factorId: enrolledFactorId });
-        if (window.showToast) window.showToast(error ? `❌ ${error.message}` : '2FA disabled.');
+        toast(error ? error.message : '2FA disabled');
         enrolledFactorId = null;
         boot();
       });
