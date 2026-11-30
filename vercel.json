@@ -63,6 +63,8 @@
     { "source": "/faqs/", "destination": "/faqs/index.html" },
     { "source": "/trips", "destination": "/trips/index.html" },
     { "source": "/trips/", "destination": "/trips/index.html" },
+    { "source": "/laundry/dashboard", "destination": "/laundry/dashboard/index.html" },
+    { "source": "/laundry/dashboard/", "destination": "/laundry/dashboard/index.html" },
     { "source": "/laundry", "destination": "/laundry/index.html" },
     { "source": "/laundry/", "destination": "/laundry/index.html" },
     { "source": "/waitlist", "destination": "/waitlist/index.html" },

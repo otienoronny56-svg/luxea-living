@@ -207,7 +207,7 @@ export function updateHeaderAuthState() {
                 <span>Register Another Property</span>
               </a>
             ` : isLaundryPartner ? `
-              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+              <a href="/laundry/dashboard" class="dropdown-link active-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
                 <span>Laundry Partner Dashboard</span>
               </a>
@@ -231,7 +231,7 @@ export function updateHeaderAuthState() {
                 <span>Host with Luxea</span>
               </a>
             ` : isLaundryPartner ? `
-              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+              <a href="/laundry/dashboard" class="dropdown-link active-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
                 <span>Laundry Partner Dashboard</span>
               </a>
@@ -270,7 +270,7 @@ export function updateHeaderAuthState() {
           const slot = authContainer.querySelector('#luxDynamicLaundrySlot');
           if (slot) {
             slot.innerHTML = `
-              <a href="/laundry?partner=dashboard" class="dropdown-link active-link">
+              <a href="/laundry/dashboard" class="dropdown-link active-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
                 <span>Laundry Partner Dashboard</span>
               </a>
