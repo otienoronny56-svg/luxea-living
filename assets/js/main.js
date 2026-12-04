@@ -144,3 +144,19 @@ document.addEventListener('DOMContentLoaded', () => {
   gtag('js', new Date());
   gtag('config', 'G-L2L9W3NPKW');
 })();
+
+// Global Google Analytics 4 (Luxea Living — G-SVN9QYDSJM)
+(function initLuxeaGA4() {
+  if (window.location.pathname.startsWith('/admin') || window.location.pathname.includes('/dashboard')) return;
+  if (window.__luxeaGA4Loaded) return;
+  window.__luxeaGA4Loaded = true;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-SVN9QYDSJM');
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-SVN9QYDSJM';
+  document.head.appendChild(s);
+})();
