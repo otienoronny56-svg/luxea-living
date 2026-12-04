@@ -1401,7 +1401,9 @@
 
       // Check URL parameters for tab/mode or active host session
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('tab') === 'manage' || urlParams.get('mode') === 'manage') {
+      if (urlParams.get('type') === 'hotel') {
+        showView('register');
+      } else if (urlParams.get('tab') === 'manage' || urlParams.get('mode') === 'manage') {
         showView('manage');
       } else {
         const u = JSON.parse(localStorage.getItem('luxea_user_session') || '{}');
