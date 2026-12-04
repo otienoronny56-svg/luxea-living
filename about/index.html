@@ -4,26 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>About Us | Luxea Living</title>
+  <meta name="description" content="Learn about Luxea Living Kenya — our story, the hospitality trust and operational problems we solve, how the platform works, and our safety standards.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css?v=4.4.0">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.5.0">
   <link rel="stylesheet" href="/assets/css/components.css?v=3.0.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%234A342A'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='44' fill='%23F5F1EA'>L</text></svg>">
   <style>
     body { background: #F9F6F0; color: #241812; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .about-wrap { max-width: 1140px; margin: 24px auto 40px; padding: 0 20px; }
-    .about-hero { position: relative; border-radius: 20px; overflow: hidden; height: 340px; margin-bottom: 28px; }
+    .about-wrap { max-width: min(1240px, 94vw); margin: 24px auto 40px; padding: 0 16px; }
+    .about-hero { position: relative; border-radius: 22px; overflow: hidden; height: 340px; margin-bottom: 34px; }
     .about-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-hero-cap { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(24,16,12,0.82) 0%, transparent 70%); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; color: #FFFFFF; }
+    .about-hero-cap { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(24,16,12,0.86) 0%, rgba(24,16,12,0.2) 70%); display: flex; flex-direction: column; justify-content: flex-end; padding: 32px; color: #FFFFFF; }
+    .about-eyebrow { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #E2C49A; margin-bottom: 6px; display: block; }
+    .about-story-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; margin-bottom: 40px; align-items: stretch; }
+    .about-story-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .about-story-card p { margin: 0; font-size: 0.92rem; color: #604D42; line-height: 1.65; }
+    .about-stats-panel { background: #241812; color: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .about-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(226,196,154,0.2); border-radius: 14px; padding: 16px; }
+    .about-stat strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.85rem; color: #E2C49A; line-height: 1.1; }
+    .about-stat span { font-size: 0.78rem; color: rgba(255,255,255,0.8); display: block; margin-top: 4px; }
+    .about-section { margin-top: 42px; }
+    .about-sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.65rem, 2.6vw, 2.25rem); margin: 0 0 14px; color: #241812; }
+    .problems-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .problem-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .problem-tag { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #8C6436; }
+    .problem-card h3 { margin: 0; font-size: 1.05rem; color: #241812; }
+    .problem-card p { margin: 0; font-size: 0.85rem; color: #604D42; line-height: 1.55; }
     .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .pillar-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 16px; overflow: hidden; }
     .pillar-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
     .pillar-card div { padding: 16px 18px; }
     .pillar-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
     .pillar-card p { margin: 0; font-size: 0.84rem; color: #604D42; }
-    .about-section { margin-top: 40px; }
-    .about-sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.65rem, 2.6vw, 2.2rem); margin: 0 0 14px; color: #241812; }
     .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .how-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 16px; padding: 20px; }
     .how-step { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8C6436; margin-bottom: 6px; }
@@ -33,6 +47,10 @@
     .safety-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(226,196,154,0.2); border-radius: 14px; padding: 16px; }
     .safety-item strong { display: block; font-size: 0.92rem; color: #E2C49A; margin-bottom: 4px; }
     .safety-item span { font-size: 0.82rem; color: rgba(255,255,255,0.84); line-height: 1.5; display: block; }
+    @media (max-width: 820px) {
+      .about-story-grid { grid-template-columns: 1fr; }
+      .about-hero { height: 260px; }
+    }
   </style>
 </head>
 <body>
@@ -40,15 +58,15 @@
     <div class="container nav-container">
       <a href="/" class="brand-logo"><span class="brand-monogram">L</span><span class="brand-name">Luxea</span></a>
       <nav class="desktop-nav">
-        <a href="/stays" class="nav-link">Stays</a>
-        <a href="/hotels" class="nav-link">Hotels</a>
-        <a href="/host" class="nav-link">Host</a>
-        <a href="/laundry" class="nav-link">Laundry</a>
-        <a href="/about" class="nav-link active">About</a>
-        <a href="/faqs" class="nav-link">FAQs</a>
+        <a href="/stays/" class="nav-link">Stays</a>
+        <a href="/hotels/" class="nav-link">Hotels</a>
+        <a href="/host/" class="nav-link">Host</a>
+        <a href="/laundry/" class="nav-link">Laundry</a>
+        <a href="/about/" class="nav-link active">About</a>
+        <a href="/faqs/" class="nav-link">FAQs</a>
       </nav>
       <div class="header-actions">
-        <a href="/stays" class="btn btn-primary btn-sm">Explore Stays</a>
+        <a href="/stays/" class="btn btn-primary btn-sm">Explore Stays</a>
       </div>
     </div>
   </header>
@@ -57,43 +75,67 @@
     <section class="about-hero">
       <img src="/assets/images/hotels/nairobi_skyline.webp" alt="Nairobi Kenya">
       <div class="about-hero-cap">
-        <h1 style="font-family:'Cormorant Garamond',serif; font-size:2.4rem; margin:0 0 6px;">Stays, Hotels &amp; Care in Kenya.</h1>
-        <p style="margin:0; font-size:0.95rem; color:#EFE8DF;">Verified homes, top hotels, and doorstep laundry in one place.</p>
+        <span class="about-eyebrow">BUILT IN KENYA • FOR DISCERNING GUESTS &amp; PARTNERS</span>
+        <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.85rem,3vw,2.6rem); margin:0 0 6px;">Raising the Standard of Kenyan Hospitality.</h1>
+        <p style="margin:0; font-size:0.95rem; color:#EFE8DF; max-width:660px;">Luxea Living connects verified luxury residences, 5-star partner hotels, and same-day doorstep laundry &amp; linen care into one trusted platform.</p>
       </div>
     </section>
 
-    <section class="pillar-grid">
-      <article class="pillar-card">
-        <img src="/assets/images/stays/westlands_loft_1.webp" alt="Curated Homes" loading="lazy">
-        <div>
-          <h3>Verified Homes</h3>
-          <p>Real photos, inspected spaces, clear KSh rates.</p>
+    <section class="about-story-grid">
+      <div class="about-story-card">
+        <span class="about-eyebrow" style="color:#8C6436; margin:0;">WHO WE ARE</span>
+        <h2 class="about-sec-title" style="margin:0;">One Trusted Ecosystem for Stays, Hotels &amp; Care</h2>
+        <p>
+          Finding a luxury residence or boutique hotel in Kenya shouldn't feel like a gamble. Too often, travellers book a listing online only to discover recycled stock photos, double-booked dates, or zero support after check-in — while hosts and hotels struggle with fragmented calendars and unreliable linen turnover.
+        </p>
+        <p>
+          <strong>Luxea Living</strong> was built to fix that from the ground up. Every home, hotel suite, and laundry valet on our platform is verified in person, backed by multi-angle same-space photography, and powered by dedicated partner workspaces with transparent Kenyan Shilling (KSh) pricing.
+        </p>
+      </div>
+      <div class="about-stats-panel">
+        <div class="about-stat">
+          <strong>Up to 12</strong>
+          <span>Verified room angles required per listing</span>
         </div>
-      </article>
+        <div class="about-stat">
+          <strong>3 Pillars</strong>
+          <span>Stays, 5-Star Hotels &amp; Laundry Valet</span>
+        </div>
+        <div class="about-stat">
+          <strong>5 Regions</strong>
+          <span>Nairobi, Diani, Mombasa, Naivasha, Nanyuki</span>
+        </div>
+        <div class="about-stat">
+          <strong>24/7</strong>
+          <span>Direct WhatsApp Concierge (+254 745 806 488)</span>
+        </div>
+      </div>
+    </section>
 
-      <article class="pillar-card">
-        <img src="/assets/images/hotels/jw_marriott_day.webp" alt="Partner Hotels" loading="lazy">
-        <div>
-          <h3>Partner Hotels</h3>
-          <p>Compare suites and book rooms directly.</p>
-        </div>
-      </article>
-
-      <article class="pillar-card">
-        <img src="/assets/images/laundry/kenyan_valet_bedmaking.webp" alt="Housekeeping & Laundry" loading="lazy">
-        <div>
-          <h3>Linen &amp; Laundry Care</h3>
-          <p>Automatic room turnover and guest valet pickup.</p>
-        </div>
-      </article>
-
-      <article class="pillar-card">
-        <img src="/assets/images/hotels/guest_morning.webp" alt="Guest Experience" loading="lazy">
-        <div>
-          <h3>Host Tools</h3>
-          <p>Calendars, M-Pesa tracking, and zero double-bookings.</p>
-        </div>
-      </article>
+    <section class="about-section">
+      <h2 class="about-sec-title">The Problems We Solve</h2>
+      <div class="problems-grid">
+        <article class="problem-card">
+          <span class="problem-tag">Problem 01 • Listing Fraud</span>
+          <h3>No More Bait-and-Switch Photos</h3>
+          <p>We eliminate recycled stock photos and mismatched room galleries. Every property must show multiple angles of the exact same physical space — bedroom, bath, living area, and view.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-tag">Problem 02 • Double Bookings</span>
+          <h3>Real-Time Availability &amp; Sync</h3>
+          <p>Hosts and hotel front desks manage live room inventory and date blocks inside isolated partner workspaces, preventing overbooking conflicts.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-tag">Problem 03 • Fragmented Care</span>
+          <h3>Integrated Doorstep Laundry &amp; Turnover</h3>
+          <p>Guests and hosts can book vetted local valets for same-day garment pressing, duvet sanitization, and crisp hotel-grade linen turnover in one place.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-tag">Problem 04 • Opaque Pricing</span>
+          <h3>Transparent KSh &amp; Automated Payouts</h3>
+          <p>Clear Kenyan Shilling rates with optional USD/EUR/GBP display, paired with structured M-Pesa and bank settlement tracking for partners.</p>
+        </article>
+      </div>
     </section>
 
     <section id="how-it-works" class="about-section">
@@ -121,15 +163,15 @@
       <h2 class="about-sec-title">Safety, Verification &amp; Standards</h2>
       <div class="safety-box">
         <div class="safety-item">
-          <strong>✓ Physical &amp; Multi-Angle Audit</strong>
+          <strong>Physical &amp; Multi-Angle Audit</strong>
           <span>Zero stock-photo fraud. Every partner listing is verified across bedroom, bath, living, and exterior angles before going live.</span>
         </div>
         <div class="safety-item">
-          <strong>✓ Partner KYC &amp; Role Isolation</strong>
+          <strong>Partner KYC &amp; Role Isolation</strong>
           <span>Hosts, hotels, and laundry valets complete ID/business verification and operate inside strict, isolated partner workspaces.</span>
         </div>
         <div class="safety-item">
-          <strong>✓ Protected Payouts &amp; Data Privacy</strong>
+          <strong>Protected Payouts &amp; Data Privacy</strong>
           <span>Sensitive M-Pesa and bank settlement details are access-controlled, encrypted in transit, and handled under Kenyan data protection standards.</span>
         </div>
       </div>
@@ -145,10 +187,10 @@
     <a href="/host/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Host</span></a>
   </nav>
 
-  <script src="/assets/js/main.js?v=3.0.0"></script>
+  <script src="/assets/js/main.js?v=4.5.0"></script>
   <script type="module">
     import { initCurrency } from '/assets/js/modules/currency.js?v=3.0.0';
-    import { initFooter } from '/assets/js/modules/footer.js?v=3.0.0';
+    import { initFooter } from '/assets/js/modules/footer.js?v=4.5.0';
     document.addEventListener('DOMContentLoaded', () => {
       initCurrency();
       initFooter();

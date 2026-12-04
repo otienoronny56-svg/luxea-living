@@ -385,3 +385,123 @@ html, body {
     font-size: 0.62rem;
   }
 }
+
+
+/* ==========================================================================
+   MOBILE HAMBURGER BUTTON & SLIDE-OVER LUXURY DRAWER
+   ========================================================================== */
+.lux-mobile-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(178, 135, 86, 0.35);
+  color: var(--color-espresso);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lux-mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 16, 12, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 220;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.lux-mobile-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lux-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(310px, 84vw);
+  background: #FAF8F5;
+  z-index: 230;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: -12px 0 36px rgba(24, 16, 12, 0.18);
+  overflow-y: auto;
+}
+
+.lux-mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.lux-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(178, 135, 86, 0.2);
+}
+
+.lux-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(178, 135, 86, 0.28);
+  color: var(--color-espresso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lux-drawer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.lux-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid rgba(178, 135, 86, 0.16);
+}
+
+.lux-drawer-link.active {
+  background: #241812;
+  color: #FFFFFF;
+  border-color: #241812;
+}
+
+.lux-drawer-foot {
+  padding-top: 14px;
+  border-top: 1px solid rgba(178, 135, 86, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .lux-mobile-menu-btn {
+    display: inline-flex;
+  }
+}
