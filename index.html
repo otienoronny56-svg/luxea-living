@@ -71,21 +71,27 @@
     <!-- 1B. 3-PILLAR QUICK-JUMP BAR (Stays, Hotels, Laundry & Valet) -->
     <nav class="lux-pillar-jump-bar" aria-label="Core Services">
       <a href="/stays/" class="lux-pillar-jump-pill">
-        <span class="lux-pj-icon">🏡</span>
+        <span class="lux-pj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
         <div>
           <strong>Luxury Stays</strong>
           <small>Villas, Penthouses &amp; BnBs</small>
         </div>
       </a>
       <a href="/hotels/" class="lux-pillar-jump-pill">
-        <span class="lux-pj-icon">🏨</span>
+        <span class="lux-pj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg>
+        </span>
         <div>
           <strong>5-Star Hotels</strong>
           <small>Suites &amp; Direct Booking</small>
         </div>
       </a>
       <a href="/laundry/" class="lux-pillar-jump-pill">
-        <span class="lux-pj-icon">🧺</span>
+        <span class="lux-pj-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2"/><path d="M15 6h2"/></svg>
+        </span>
         <div>
           <strong>Laundry &amp; Valet</strong>
           <small>Same-Day Pickup &amp; Linen Care</small>
@@ -235,7 +241,8 @@
     .lux-pillar-jump-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: -4px 0 24px; }
     .lux-pillar-jump-pill { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #FFFFFF; border: 1px solid rgba(178,135,86,0.24); border-radius: 16px; text-decoration: none; color: #241812; box-shadow: 0 4px 14px rgba(36,24,18,0.04); transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
     .lux-pillar-jump-pill:hover { transform: translateY(-2px); border-color: #B28756; box-shadow: 0 8px 22px rgba(36,24,18,0.08); }
-    .lux-pj-icon { width: 40px; height: 40px; border-radius: 12px; background: #F9F6F0; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; }
+    .lux-pj-icon { width: 40px; height: 40px; border-radius: 12px; background: #F9F6F0; color: #8C6436; border: 1px solid rgba(178,135,86,0.22); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.2s ease, color 0.2s ease; }
+    .lux-pillar-jump-pill:hover .lux-pj-icon { background: #241812; color: #E2C49A; border-color: #241812; }
     .lux-pillar-jump-pill strong { display: block; font-size: 0.9rem; font-weight: 700; color: #241812; line-height: 1.2; }
     .lux-pillar-jump-pill small { display: block; font-size: 0.74rem; color: #756256; margin-top: 2px; }
     @media (max-width: 720px) {
