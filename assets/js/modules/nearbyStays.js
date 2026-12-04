@@ -6,7 +6,7 @@
  * 3. Geolocation: Live proximity detection & immediate banner dismissal
  */
 
-import { LUXEA_STAYS } from './staysData.js?v=2.4.0';
+import { LUXEA_STAYS } from './staysData.js?v=4.0.0';
 
 // Calculate Haversine distance in km
 function calculateDistance(lat1, lon1, lat2, lon2) {

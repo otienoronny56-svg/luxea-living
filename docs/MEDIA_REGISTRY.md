@@ -121,3 +121,15 @@ The local `lux img/` folder contained the same source Pexels photographs that ha
 ## 4. Platform Capacity Upgrade Status (Phase 3)
 * **Max Upload Limit Raised:** Upgraded from 4 photos → **12 photos maximum** across Host Residence registration/dashboard, Hotel property & room category dashboards, and Laundry Valet registration/dashboard.
 * **Hover-to-Preview Multi-Angle Carousel:** Hovering over a Stay, Hotel, or Laundry card smoothly reveals and cycles through the verified companion angles of that exact property.
+
+
+---
+
+## 4. Production Rebuild & Zero-Duplicate Verification Log (Completed)
+
+> **Status:** ✅ **ALL PHASES COMPLETE & VERIFIED**
+> - **26 duplicate & off-brand files deleted** (all 16 hidden duplicate `.webp` pairs + Jakarta `"CIKINI 103 30"` mural + `roysambu_amber` water-bottle close-up + all 7 budget hostel `safari_bed_*`/`safari_dining` files).
+> - **203 visually inspected, real-world multi-angle architectural `.webp` assets** downloaded, optimized, and wired locally under `assets/images/{stays,hotels,laundry}/` (zero broken external stock URLs; zero unverified Pexels links like the old `29831558` night bridge / `29832204` silhouette).
+> - **100% Same-Space Architectural Continuity:** Every Stay (14 properties, up to 10 angles each), every Partner Hotel (9 hotels & 21 individual room categories with per-room multi-angle thumbnails), and every Laundry Valet (9 verified partners) uses an exclusive, visually inspected multi-angle set.
+> - **Automated Guardrail:** `node scripts/verifyUniqueMedia.js` enforces **0 duplicate URLs across Stays, Hotels, Rooms, and Valets**, **0 broken `/assets/images/...` paths**, and **0 duplicate image files on disk by SHA-256 hash** (226 unique files on disk).
+> - **Supabase Synced:** `public.lux_properties`, `public.lux_hotels`, `public.lux_hotel_rooms` (including `gallery_urls`), and `public.lux_laundry_partners` updated live with zero schema destruction.

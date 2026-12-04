@@ -1,6 +1,7 @@
 /**
  * LUXEA LIVING — STAYS DATA MODULE (staysData.js)
- * Curated luxury stays catalog
+ * Curated luxury stays catalog — every property has a verified, same-space multi-angle gallery
+ * (up to 12 photos per residence, zero duplicate photos across any stay, hotel, or valet).
  */
 
 export const LUXEA_STAYS = [
@@ -20,13 +21,19 @@ export const LUXEA_STAYS = [
     kesPrice: 15600,
     rating: '★ 4.96 (42)',
     specs: '2 Beds • 2 Baths • 1,600 sqft',
-    image: '/assets/images/stays/nordic_bed.webp',
+    image: '/assets/images/stays/ruaka_nordic_1.webp',
     images: [
-      '/assets/images/stays/nordic_bed.webp',
-      'https://images.pexels.com/photos/4933154/pexels-photo-4933154.jpeg?auto=compress&cs=tinysrgb&w=900'
+      '/assets/images/stays/ruaka_nordic_1.webp',
+      '/assets/images/stays/ruaka_nordic_2.webp',
+      '/assets/images/stays/ruaka_nordic_3.webp',
+      '/assets/images/stays/ruaka_nordic_4.webp',
+      '/assets/images/stays/ruaka_nordic_5.webp',
+      '/assets/images/stays/ruaka_nordic_6.webp',
+      '/assets/images/stays/ruaka_nordic_7.webp',
+      '/assets/images/stays/ruaka_nordic_8.webp'
     ],
-    description: 'A minimalist Nordic-inspired penthouse in Ruaka with seamless access to Two Rivers and Westlands. Panoramic sunset views, private rooftop terrace, high-speed fiber WiFi, and bespoke modern furnishings.',
-    amenities: ['Rooftop Terrace', 'High-Speed Fiber', 'Smart TV 65"', 'Secure Covered Parking', 'Gym Access', '24/7 Security']
+    description: 'A minimalist Nordic-inspired penthouse in Ruaka with seamless access to Two Rivers and Westlands. Panoramic skyline windows, walnut breakfast bar, sunlit living lounge, rooftop fitness studio, high-speed fiber WiFi, and bespoke modern furnishings.',
+    amenities: ['Panoramic Skyline View', 'High-Speed Fiber', 'Smart TV 65"', 'Secure Covered Parking', 'Skyline Gym Access', '24/7 Security']
   },
   {
     id: 'ruaka-2',
@@ -47,11 +54,10 @@ export const LUXEA_STAYS = [
     images: [
       '/assets/images/stays/ruaka_studio_1.webp',
       '/assets/images/stays/ruaka_studio_2.webp',
-      '/assets/images/stays/ruaka_studio_3.webp',
-      '/assets/images/stays/ruaka_studio_kitchen.webp'
+      '/assets/images/stays/ruaka_studio_3.webp'
     ],
-    description: 'A chic, sun-drenched apartment in Ruaka with private balcony, high-speed WiFi, modern kitchenette, smart Netflix TV, and 24/7 security. Perfect for staycations or business travel.',
-    amenities: ['High-Speed WiFi', 'Smart 50" 4K TV', 'Balcony View', 'Fully Equipped Kitchen', 'Free Parking', 'Elevator']
+    description: 'A boutique vaulted-beam sanctuary in Ruaka featuring a dark walnut lattice headboard, arched dressing mirror, woven rattan bedside pendants, high-speed WiFi, smart Netflix TV, and 24/7 security.',
+    amenities: ['High-Speed WiFi', 'Smart 50" 4K TV', 'Balcony View', 'Modern Kitchenette', 'Free Parking', 'Elevator']
   },
   {
     id: 'westlands-1',
@@ -68,15 +74,20 @@ export const LUXEA_STAYS = [
     kesPrice: 62400,
     rating: '★ 4.98 (38)',
     specs: '3 Beds • 3.5 Baths • 3,800 sqft',
-    image: '/assets/images/stays/westlands_loft_1.webp',
+    image: '/assets/images/stays/westlands_sky_1.webp',
     images: [
-      '/assets/images/stays/westlands_loft_1.webp',
-      '/assets/images/stays/westlands_loft_2.webp',
-      '/assets/images/stays/westlands_loft_bath.webp',
-      '/assets/images/stays/westlands_sunset_aerial.webp'
+      '/assets/images/stays/westlands_sky_1.webp',
+      '/assets/images/stays/westlands_sky_2.webp',
+      '/assets/images/stays/westlands_sky_3.webp',
+      '/assets/images/stays/westlands_sky_4.webp',
+      '/assets/images/stays/westlands_sky_5.webp',
+      '/assets/images/stays/westlands_sky_6.webp',
+      '/assets/images/stays/westlands_sky_7.webp',
+      '/assets/images/stays/westlands_sky_8.webp',
+      '/assets/images/stays/westlands_sky_9.webp'
     ],
-    description: 'Perched high above Nairobi with dual-aspect skyline vistas. Features soaring double-height ceilings, bespoke camel leather accents, curated contemporary African art, marble kitchen island, and high-speed executive boardroom setup.',
-    amenities: ['Sky Terrace & Fire Pit', 'Ultra High-Speed Fiber', 'Heated Rooftop Pool', 'Concierge & Chauffeur Staging', 'Biometric Access', 'Full Acoustic Glazing']
+    description: 'Perched high above Westlands with dual-aspect skyline vistas. Features soaring double-height ceilings, private timber sky terrace, glass-walled dining gallery, walnut-and-marble island kitchen, emerald velvet salon, and floating marble master bath.',
+    amenities: ['Private Sky Terrace', 'Ultra High-Speed Fiber', 'Panoramic City Views', 'Concierge & Chauffeur Staging', 'Biometric Access', 'Full Acoustic Glazing']
   },
   {
     id: 'westlands-2',
@@ -93,13 +104,17 @@ export const LUXEA_STAYS = [
     kesPrice: 19500,
     rating: '★ 4.97 (45)',
     specs: '1 Bed • 1 Bath • 1,100 sqft',
-    image: '/assets/images/hotels/sarit_exec_room.webp',
+    image: '/assets/images/stays/sarit_afro_1.webp',
     images: [
-      '/assets/images/hotels/sarit_exec_room.webp',
-      '/assets/images/hotels/urban_hotel_suite.webp'
+      '/assets/images/stays/sarit_afro_1.webp',
+      '/assets/images/stays/sarit_afro_2.webp',
+      '/assets/images/stays/sarit_afro_3.webp',
+      '/assets/images/stays/sarit_afro_4.webp',
+      '/assets/images/stays/sarit_afro_5.webp',
+      '/assets/images/stays/sarit_afro_6.webp'
     ],
-    description: 'Luxury boutique hotel suite with 24/7 concierge, room service, executive work lounge, marble rainfall shower, and complimentary artisan breakfast.',
-    amenities: ['24/7 Concierge', 'Complimentary Breakfast', 'High-Speed Fiber', 'Marble Bath', 'Valet Parking', 'Fitness Center']
+    description: 'Afro-contemporary luxury boutique hotel suite celebrating modern African portraiture, woven rattan pendant lighting, private chandelier champagne dining lounge, 24/7 concierge, and complimentary artisan breakfast.',
+    amenities: ['24/7 Concierge', 'Complimentary Breakfast', 'Private Dining Lounge', 'High-Speed Fiber', 'Valet Parking', 'Fitness Center']
   },
 
   // 2. ROYSAMBU & THIKA ROAD
@@ -118,13 +133,18 @@ export const LUXEA_STAYS = [
     kesPrice: 9750,
     rating: '★ 4.91 (56)',
     specs: '1 Bed • 1 Bath • 850 sqft',
-    image: '/assets/images/stays/nairobi_apts_2.webp',
+    image: '/assets/images/stays/mirema_modern_1.webp',
     images: [
-      '/assets/images/stays/nairobi_apts_2.webp',
-      '/assets/images/stays/mirema_loft_bed.webp'
+      '/assets/images/stays/mirema_modern_1.webp',
+      '/assets/images/stays/mirema_modern_2.webp',
+      '/assets/images/stays/mirema_modern_3.webp',
+      '/assets/images/stays/mirema_modern_4.webp',
+      '/assets/images/stays/mirema_modern_5.webp',
+      '/assets/images/stays/mirema_modern_6.webp',
+      '/assets/images/stays/mirema_modern_7.webp'
     ],
-    description: 'Chic, sunlit modern executive suite with warm mustard and cream tones, plush velvet lounging, high-speed streaming setup, and dedicated workstation near Garden City & TRM.',
-    amenities: ['High-Speed WiFi', 'Dedicated Workspace', 'Smart 55" OLED TV', 'Balcony Sunset View', 'Full Kitchen', 'Elevator & Security']
+    description: 'Sunlit modern designer loft near Garden City & TRM featuring warm oak built-ins, slate-teal bedroom accents, backlit round-mirror lounge, bright dining nook, and ultra-fast streaming WiFi.',
+    amenities: ['High-Speed WiFi', 'Dedicated Workspace', 'Smart 55" OLED TV', 'Bright Dining Nook', 'Full Kitchen', 'Elevator & Security']
   },
   {
     id: 'roysambu-2',
@@ -141,13 +161,18 @@ export const LUXEA_STAYS = [
     kesPrice: 11050,
     rating: '★ 4.88 (31)',
     specs: '1 Bed • 1 Bath • 920 sqft',
-    image: '/assets/images/stays/roysambu_amber.webp',
+    image: '/assets/images/stays/roysambu_glow_1.webp',
     images: [
-      '/assets/images/stays/roysambu_amber.webp',
-      '/assets/images/stays/nairobi_apts_1.webp'
+      '/assets/images/stays/roysambu_glow_1.webp',
+      '/assets/images/stays/roysambu_glow_2.webp',
+      '/assets/images/stays/roysambu_glow_3.webp',
+      '/assets/images/stays/roysambu_glow_4.webp',
+      '/assets/images/stays/roysambu_glow_5.webp',
+      '/assets/images/stays/roysambu_glow_6.webp',
+      '/assets/images/stays/roysambu_glow_7.webp'
     ],
-    description: 'Warm ambient lighting, bespoke timber bar, plush memory foam queen bedding, and tranquil acoustic glass insulation offering a serene escape right by Nairobi’s vibrant hub.',
-    amenities: ['Artisan Coffee Station', 'Fast Fiber WiFi', 'Smart Security Access', 'Free Resident Parking', 'Housekeeping']
+    description: 'Warm amber-velvet executive lounge, dedicated work desk, sleek matte-black stone kitchenette bar, sculpted backlit wave bedroom wall, and acoustic glass insulation along the Thika Road corridor.',
+    amenities: ['Executive Work Desk', 'Stone Kitchenette Bar', 'Fast Fiber WiFi', 'Smart Security Access', 'Free Resident Parking', 'Housekeeping']
   },
 
   // 3. MOMBASA & DIANI COAST
@@ -169,9 +194,11 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/diani_villa_living.webp',
     images: [
       '/assets/images/stays/diani_villa_living.webp',
-      '/assets/images/stays/diani_villa_bed.webp'
+      '/assets/images/stays/diani_oasis_pool.webp',
+      '/assets/images/stays/diani_oasis_beach.webp',
+      '/assets/images/stays/diani_oasis_palms.webp'
     ],
-    description: 'An oceanfront sanctuary framed by swaying palms and azure waters. Features expansive living pavilions, travertine sun terraces, private ocean-view infinity pool, dedicated butler, and resident private chef preparing coastal Swahili-fusion gourmet dining.',
+    description: 'An oceanfront Swahili sanctuary framed by swaying coconut palms and turquoise Indian Ocean waters. Features open timber-beam living pavilions, woven rattan lighting, private lagoon pool, direct white-sand beach access, and resident private chef.',
     amenities: ['Private Beach Access', 'Infinity Pool', 'Starlink 250Mbps WiFi', 'Private Chef & Butler', '24/7 Gated Security', 'Backup Solar & Generator', 'Air Conditioning']
   },
   {
@@ -189,14 +216,18 @@ export const LUXEA_STAYS = [
     kesPrice: 24700,
     rating: '★ 5.0 (29)',
     specs: '2 Beds • 2 Baths • 1,750 sqft',
-    image: '/assets/images/stays/nyali_suite_1.webp',
+    image: '/assets/images/stays/nyali_azure_1.webp',
     images: [
-      '/assets/images/stays/nyali_suite_1.webp',
-      '/assets/images/stays/nyali_suite_2.webp',
-      '/assets/images/stays/nyali_suite_3.webp'
+      '/assets/images/stays/nyali_azure_1.webp',
+      '/assets/images/stays/nyali_azure_2.webp',
+      '/assets/images/stays/nyali_azure_3.webp',
+      '/assets/images/stays/nyali_azure_4.webp',
+      '/assets/images/stays/nyali_azure_5.webp',
+      '/assets/images/stays/nyali_azure_6.webp',
+      '/assets/images/stays/nyali_azure_7.webp'
     ],
-    description: 'Direct views of the Indian Ocean, private sea-facing balcony, coastal boho aesthetic with custom Swahili carved wood, and swimming pool access.',
-    amenities: ['Direct Beach Walkway', 'Swimming Pool', 'Air Conditioning', 'High-Speed Fiber', 'Sea-View Balcony', 'Secure Estate']
+    description: 'Bright coastal luxury apartment in Nyali styled in calming azure-turquoise upholstery and warm natural birch timber, complete with sunlit open-plan living lounge, breakfast bar kitchen, and rapid beach access.',
+    amenities: ['Direct Beach Walkway', 'Swimming Pool', 'Air Conditioning', 'High-Speed Fiber', 'Full Coastal Kitchen', 'Secure Estate']
   },
 
   // 4. KAREN & KITISURU
@@ -215,14 +246,21 @@ export const LUXEA_STAYS = [
     kesPrice: 50700,
     rating: '★ 4.95 (34)',
     specs: '3 Beds • 3 Baths • 3,200 sqft',
-    image: '/assets/images/stays/safari_bed_1.webp',
+    image: '/assets/images/stays/karen_botanica_1.webp',
     images: [
-      '/assets/images/stays/safari_bed_1.webp',
-      '/assets/images/stays/safari_dining.webp',
-      '/assets/images/stays/safari_bed_2.webp'
+      '/assets/images/stays/karen_botanica_1.webp',
+      '/assets/images/stays/karen_botanica_2.webp',
+      '/assets/images/stays/karen_botanica_3.webp',
+      '/assets/images/stays/karen_botanica_4.webp',
+      '/assets/images/stays/karen_botanica_5.webp',
+      '/assets/images/stays/karen_botanica_6.webp',
+      '/assets/images/stays/karen_botanica_7.webp',
+      '/assets/images/stays/karen_botanica_8.webp',
+      '/assets/images/stays/karen_botanica_9.webp',
+      '/assets/images/stays/karen_botanica_10.webp'
     ],
-    description: 'Nestled amidst the serene indigenous forest of Karen. An architectural residence highlighting natural timber, floor-to-ceiling glass pavilions, organic herb gardens, and an evening fire pit courtyard designed for intimate gatherings.',
-    amenities: ['Private Forest Courtyard', 'Outdoor Fire Pit', 'Wood-burning Fireplace', 'Chef Kitchen', 'Dedicated Workspace', 'Tesla/EV Charging', 'Housekeeping']
+    description: 'Nestled amidst the lush gardens of Karen. An architectural timber-and-glass residence featuring a glass-walled garden veranda pavilion, private heated indoor lap pool, exposed-beam master suites, and sunlit forest-view dining.',
+    amenities: ['Private Forest Garden', 'Heated Indoor Pool', 'Glass Garden Veranda', 'Chef Kitchen', 'Dedicated Workspace', 'EV Charging', 'Housekeeping']
   },
   {
     id: 'kitisuru-1',
@@ -239,14 +277,19 @@ export const LUXEA_STAYS = [
     kesPrice: 28600,
     rating: '★ 5.0 (18)',
     specs: '1 Bed • 1 Bath • 1,150 sqft',
-    image: '/assets/images/stays/kitisuru_bed.webp',
+    image: '/assets/images/stays/kitisuru_olive_1.webp',
     images: [
-      '/assets/images/stays/kitisuru_bed.webp',
-      '/assets/images/stays/kitisuru_morning_robe.webp',
-      '/assets/images/hotels/guest_morning.webp'
+      '/assets/images/stays/kitisuru_olive_1.webp',
+      '/assets/images/stays/kitisuru_olive_2.webp',
+      '/assets/images/stays/kitisuru_olive_3.webp',
+      '/assets/images/stays/kitisuru_olive_4.webp',
+      '/assets/images/stays/kitisuru_olive_5.webp',
+      '/assets/images/stays/kitisuru_olive_6.webp',
+      '/assets/images/stays/kitisuru_olive_7.webp',
+      '/assets/images/stays/kitisuru_olive_8.webp'
     ],
-    description: 'A serene boutique sanctuary tailored for romantic escapes and discerning executive stays. Fitted with natural organic linen bedding, brass fittings, private terrace overlooking coffee orchards, and an artisan coffee station.',
-    amenities: ['Private Garden Balcony', 'Smart 65" OLED TV', 'Artisan Coffee Bar', 'High-Speed WiFi', 'Secure Parking', 'Premium Toiletries']
+    description: 'A serene Kitisuru boutique sanctuary tailored for romantic escapes and executive stays. Fitted with an oatmeal tufted king suite, glass-partitioned travertine soaking bathtub, warm-oak kitchen island, and artisan coffee bar.',
+    amenities: ['Deep Soaking Bathtub', 'Glass En-Suite Bath', 'Warm Oak Kitchen', 'Smart 65" OLED TV', 'Artisan Coffee Bar', 'High-Speed WiFi']
   },
 
   // 5. NAIVASHA & RIFT VALLEY
@@ -265,15 +308,19 @@ export const LUXEA_STAYS = [
     kesPrice: 45500,
     rating: '★ 4.97 (22)',
     specs: '3 Beds • 3 Baths • 2,900 sqft',
-    image: '/assets/images/stays/safari_bed_3.webp',
+    image: '/assets/images/stays/naivasha_rift_1.webp',
     images: [
-      '/assets/images/stays/safari_bed_3.webp',
-      '/assets/images/stays/safari_bed_4.webp',
-      '/assets/images/stays/safari_bed_5.webp',
-      '/assets/images/stays/safari_bed_6.webp'
+      '/assets/images/stays/naivasha_rift_1.webp',
+      '/assets/images/stays/naivasha_rift_2.webp',
+      '/assets/images/stays/naivasha_rift_3.webp',
+      '/assets/images/stays/naivasha_rift_4.webp',
+      '/assets/images/stays/naivasha_rift_5.webp',
+      '/assets/images/stays/naivasha_rift_6.webp',
+      '/assets/images/stays/naivasha_rift_7.webp',
+      '/assets/images/stays/naivasha_rift_8.webp'
     ],
-    description: 'A magnificent stone and timber safari villa facing Lake Naivasha. Features resident zebras grazing on the lawn, wrap-around sunset deck, private plunge pool, and wood-burning stone hearth.',
-    amenities: ['Lake View Deck', 'Private Plunge Pool', 'Wood Fireplace', 'Chef on Demand', 'Game Viewing', 'Starlink WiFi']
+    description: 'A panoramic corner-glass hillside villa overlooking the Great Rift Valley escarpment near Lake Naivasha. Features floor-to-ceiling valley views from every suite, glass-railed sunset terrace, grand double-height living hall, and stone soaking bathtub.',
+    amenities: ['Panoramic Rift Valley Balcony', 'Stone Soaking Tub', 'Double-Height Lounge', 'Chef on Demand', 'Nature Trails', 'Starlink WiFi']
   },
 
   // 6. ADDITIONAL DIVERSE STAYS (AIRBNBS, VILLAS & HOTELS)
@@ -292,13 +339,19 @@ export const LUXEA_STAYS = [
     kesPrice: 12350,
     rating: '★ 4.94 (48)',
     specs: '1 Bed • 1 Bath • 880 sqft',
-    image: '/assets/images/stays/rhapta_bed.webp',
+    image: '/assets/images/stays/rhapta_glass_1.webp',
     images: [
-      '/assets/images/stays/rhapta_bed.webp',
-      '/assets/images/stays/kilimani_aerial.webp'
+      '/assets/images/stays/rhapta_glass_1.webp',
+      '/assets/images/stays/rhapta_glass_2.webp',
+      '/assets/images/stays/rhapta_glass_3.webp',
+      '/assets/images/stays/rhapta_glass_4.webp',
+      '/assets/images/stays/rhapta_glass_5.webp',
+      '/assets/images/stays/rhapta_glass_6.webp',
+      '/assets/images/stays/rhapta_glass_7.webp',
+      '/assets/images/stays/rhapta_glass_8.webp'
     ],
-    description: 'A curated modern Airbnb with industrial black glass partitions, custom acacia dining counter, high-speed Starlink WiFi, washer/dryer, and heated swimming pool.',
-    amenities: ['High-Speed WiFi', 'Heated Pool', 'Washer & Dryer', 'Full Kitchen', 'Dedicated Workspace', 'Gym']
+    description: 'A curated modern Rhapta Road loft with architectural glass partitions separating the slate-and-gold bedroom from the living salon, mustard velvet dining counter, and gold-veined marble rain shower.',
+    amenities: ['Architectural Glass Partition', 'High-Speed WiFi', 'Marble Rain Shower', 'Full Designer Kitchen', 'Dedicated Workspace', 'Heated Pool']
   },
   {
     id: 'mombasa-2',
@@ -315,14 +368,18 @@ export const LUXEA_STAYS = [
     kesPrice: 75400,
     rating: '★ 4.99 (36)',
     specs: '4 Beds • 4 Baths • 4,800 sqft',
-    image: '/assets/images/stays/vipingo_suite_1.webp',
+    image: '/assets/images/stays/vipingo_cliff_1.webp',
     images: [
-      '/assets/images/stays/vipingo_suite_1.webp',
-      '/assets/images/stays/vipingo_suite_2.webp',
-      '/assets/images/stays/kilifi_coastal_bed.webp'
+      '/assets/images/stays/vipingo_cliff_1.webp',
+      '/assets/images/stays/vipingo_cliff_2.webp',
+      '/assets/images/stays/vipingo_cliff_3.webp',
+      '/assets/images/stays/vipingo_cliff_4.webp',
+      '/assets/images/stays/vipingo_cliff_5.webp',
+      '/assets/images/stays/vipingo_cliff_6.webp',
+      '/assets/images/stays/vipingo_cliff_7.webp'
     ],
-    description: 'Perched above pristine coral cliffs with private stairs down to turquoise waters. Private infinity edge pool, open-air coral stone dining loggia, and resident chef.',
-    amenities: ['Cliffside Infinity Pool', 'Private Beach Stairs', 'Private Chef', 'Air Conditioning', 'Generator Backup', 'Starlink']
+    description: 'Perched above pristine coral cliffs overlooking the turquoise Indian Ocean. Features a cliffside infinity pool, open-air sea-breeze veranda, waterfront white dining pavilion, palm walkways, and resident chef.',
+    amenities: ['Cliffside Infinity Pool', 'Waterfront Dining Gazebo', 'Private Beach Walkway', 'Private Chef', 'Air Conditioning', 'Starlink']
   },
   {
     id: 'karen-2',
@@ -339,13 +396,18 @@ export const LUXEA_STAYS = [
     kesPrice: 33800,
     rating: '★ 4.98 (29)',
     specs: '1 Bed • 1 Bath • 1,200 sqft',
-    image: '/assets/images/stays/karen_cottage_bed.webp',
+    image: '/assets/images/stays/karen_pavilion_1.webp',
     images: [
-      '/assets/images/stays/karen_cottage_bed.webp',
-      '/assets/images/stays/karen_cottage_dining.webp'
+      '/assets/images/stays/karen_pavilion_1.webp',
+      '/assets/images/stays/karen_pavilion_2.webp',
+      '/assets/images/stays/karen_pavilion_3.webp',
+      '/assets/images/stays/karen_pavilion_4.webp',
+      '/assets/images/stays/karen_pavilion_5.webp',
+      '/assets/images/stays/karen_pavilion_6.webp',
+      '/assets/images/stays/karen_pavilion_7.webp'
     ],
-    description: 'Classic colonial luxury meets contemporary bespoke service. Butler service, clawfoot soaking tub, afternoon tea terrace, and serene views of the Ngong Hills.',
-    amenities: ['Butler Service', 'Ngong Hills View', 'Clawfoot Soaking Tub', 'Complimentary Breakfast', 'Fine Dining Lounge', 'High-Speed WiFi']
+    description: 'Classic Karen estate luxury set across manicured green lawns with a private garden swimming pool, sunlit French-door master suite, parquet drawing room, built-in Carrara marble soaking tub, and breakfast conservatory.',
+    amenities: ['Private Garden Pool', 'Carrara Marble Soaking Tub', 'Breakfast Conservatory', 'Butler Service', 'Fine Dining Lounge', 'High-Speed WiFi']
   }
 ];
 

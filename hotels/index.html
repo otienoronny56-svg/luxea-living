@@ -146,18 +146,58 @@
         image: '/assets/images/hotels/jw_marriott_day.webp',
         gallery: [
           '/assets/images/hotels/jw_marriott_night.webp',
-          '/assets/images/hotels/urban_hotel_suite.webp',
-          '/assets/images/stays/westlands_loft_bath.webp',
-          '/assets/images/hotels/guest_morning.webp'
+          '/assets/images/hotels/jwm_deluxe_1.webp',
+          '/assets/images/hotels/jwm_exec_1.webp',
+          '/assets/images/hotels/jwm_deluxe_bath.webp',
+          '/assets/images/hotels/jwm_pres_bed1.webp',
+          '/assets/images/hotels/jwm_pres_lounge.webp',
+          '/assets/images/hotels/jwm_pres_bath1.webp',
+          '/assets/images/hotels/jwm_exec_dining.webp'
         ],
         rating: '★ 4.98',
         reviewsCount: 142,
-        description: 'Iconic 5-star skyscraper hotel in the heart of Westlands featuring panoramic skyline suites, rooftop fine dining, luxury spa, and 24-hour executive concierge.',
+        description: 'Iconic 5-star skyscraper hotel in the heart of Westlands featuring panoramic skyline suites, Nero Marquina marble baths, rooftop fine dining, luxury spa, and 24-hour executive concierge.',
         amenities: ['Infinity Pool', 'Executive Lounge', 'Full-Service Spa', 'Airport Chauffeur', 'High-Speed Fiber'],
         rooms: [
-          { name: 'Deluxe King Room', kes: 34500, specs: '1 King • 42 m² • Breakfast Included', image: '/assets/images/hotels/urban_hotel_suite.webp' },
-          { name: 'Executive Skyline Suite', kes: 54000, specs: 'Lounge Access • 68 m² • Breakfast', image: '/assets/images/stays/westlands_loft_1.webp' },
-          { name: 'Presidential Suite', kes: 145000, specs: '2 Beds • 140 m² • Private Butler', image: '/assets/images/hotels/jw_marriott_night.webp' }
+          {
+            name: 'Deluxe King Room',
+            kes: 34500,
+            specs: '1 King • 42 m² • Breakfast Included',
+            image: '/assets/images/hotels/jwm_deluxe_1.webp',
+            gallery: [
+              '/assets/images/hotels/jwm_deluxe_1.webp',
+              '/assets/images/hotels/jwm_deluxe_2.webp',
+              '/assets/images/hotels/jwm_deluxe_bath.webp',
+              '/assets/images/hotels/jwm_deluxe_shower.webp'
+            ]
+          },
+          {
+            name: 'Executive Skyline Suite',
+            kes: 54000,
+            specs: 'Lounge Access • 68 m² • Breakfast',
+            image: '/assets/images/hotels/jwm_exec_1.webp',
+            gallery: [
+              '/assets/images/hotels/jwm_exec_1.webp',
+              '/assets/images/hotels/jwm_exec_2.webp',
+              '/assets/images/hotels/jwm_exec_dining.webp',
+              '/assets/images/hotels/jwm_exec_bed.webp',
+              '/assets/images/hotels/jwm_exec_bath.webp'
+            ]
+          },
+          {
+            name: 'Presidential Suite',
+            kes: 145000,
+            specs: '2 Beds • 140 m² • Private Butler',
+            image: '/assets/images/hotels/jwm_pres_bed1.webp',
+            gallery: [
+              '/assets/images/hotels/jwm_pres_bed1.webp',
+              '/assets/images/hotels/jwm_pres_bed2.webp',
+              '/assets/images/hotels/jwm_pres_lounge.webp',
+              '/assets/images/hotels/jwm_pres_bar.webp',
+              '/assets/images/hotels/jwm_pres_bath1.webp',
+              '/assets/images/hotels/jwm_pres_bath2.webp'
+            ]
+          }
         ]
       },
       {
@@ -166,39 +206,98 @@
         area: 'Westlands, Nairobi',
         image: '/assets/images/hotels/movenpick_night.webp',
         gallery: [
-          '/assets/images/hotels/urban_hotel_suite.webp',
-          '/assets/images/stays/nairobi_apts_1.webp',
-          '/assets/images/stays/westlands_loft_bath.webp',
-          '/assets/images/hotels/nairobi_skyline.webp'
+          '/assets/images/stays/westlands_loft_1.webp',
+          '/assets/images/hotels/mov_res_1.webp',
+          '/assets/images/hotels/mov_exec_1.webp',
+          '/assets/images/hotels/mov_exec_4.webp',
+          '/assets/images/hotels/mov_res_3.webp',
+          '/assets/images/hotels/mov_exec_5.webp'
         ],
         rating: '★ 4.94',
         reviewsCount: 98,
         description: 'Swiss hospitality meets contemporary Nairobi living with a signature revolving restaurant, heated outdoor pool, and full-service extended-stay residences.',
         amenities: ['Heated Pool', 'Revolving Restaurant', 'Fitness Studio', 'Valet Parking', 'Room Service'],
         rooms: [
-          { name: 'Superior Room', kes: 24500, specs: '1 Queen • Pool & Gym Access', image: '/assets/images/stays/nordic_bed.webp' },
-          { name: '1-Bedroom Residence', kes: 36000, specs: 'Full Kitchen • Private Balcony', image: '/assets/images/stays/nairobi_apts_1.webp' },
-          { name: 'Executive Suite', kes: 48000, specs: 'Panoramic City View • Lounge', image: '/assets/images/stays/westlands_loft_2.webp' }
+          {
+            name: 'Superior Room',
+            kes: 24500,
+            specs: '1 King • Pool & Gym Access',
+            image: '/assets/images/stays/westlands_loft_1.webp',
+            gallery: [
+              '/assets/images/stays/westlands_loft_1.webp',
+              '/assets/images/stays/westlands_loft_2.webp'
+            ]
+          },
+          {
+            name: '1-Bedroom Residence',
+            kes: 36000,
+            specs: 'Full Kitchen • Separate Living Salon',
+            image: '/assets/images/hotels/mov_res_1.webp',
+            gallery: [
+              '/assets/images/hotels/mov_res_1.webp',
+              '/assets/images/hotels/mov_res_2.webp',
+              '/assets/images/hotels/mov_res_3.webp',
+              '/assets/images/hotels/mov_res_4.webp',
+              '/assets/images/hotels/mov_res_5.webp'
+            ]
+          },
+          {
+            name: 'Executive Suite',
+            kes: 48000,
+            specs: 'Panoramic Bay Windows • Carrara Soaking Tub',
+            image: '/assets/images/hotels/mov_exec_1.webp',
+            gallery: [
+              '/assets/images/hotels/mov_exec_1.webp',
+              '/assets/images/hotels/mov_exec_2.webp',
+              '/assets/images/hotels/mov_exec_3.webp',
+              '/assets/images/hotels/mov_exec_4.webp',
+              '/assets/images/hotels/mov_exec_5.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-sarit-exec',
         name: 'The Sarit Executive Hotel',
         area: 'Parklands / Westlands, Nairobi',
-        image: '/assets/images/hotels/urban_hotel_suite.webp',
+        image: '/assets/images/hotels/sheraton_tower.webp',
         gallery: [
-          '/assets/images/stays/ruaka_studio_1.webp',
-          '/assets/images/stays/nairobi_apts_2.webp',
-          '/assets/images/hotels/guest_morning.webp',
-          '/assets/images/hotels/sheraton_tower.webp'
+          '/assets/images/hotels/sarit_htl_studio1.webp',
+          '/assets/images/hotels/sarit_htl_suite1.webp',
+          '/assets/images/hotels/sarit_htl_suite2.webp',
+          '/assets/images/hotels/sarit_htl_studio3.webp',
+          '/assets/images/hotels/sarit_htl_suite4.webp'
         ],
         rating: '★ 4.95',
         reviewsCount: 64,
-        description: 'Boutique business-class hotel tailored for executives and diplomatic guests, steps from Sarit Centre with soundproof workspaces and bespoke breakfast.',
+        description: 'Boutique business-class hotel tailored for executives and diplomatic guests, steps from Sarit Centre with fluted-oak living suites, quiet workspaces, and bespoke breakfast.',
         amenities: ['Business Center', 'Artisan Breakfast', 'Valet Parking', 'Express Laundry', '24/7 Security'],
         rooms: [
-          { name: 'Executive Studio', kes: 19500, specs: 'Work Desk • Breakfast Included', image: '/assets/images/stays/ruaka_studio_1.webp' },
-          { name: 'Corner City Suite', kes: 29000, specs: 'Separate Living Area • Valet', image: '/assets/images/stays/nairobi_apts_2.webp' }
+          {
+            name: 'Executive Studio',
+            kes: 19500,
+            specs: 'Work Vanity • Breakfast Included',
+            image: '/assets/images/hotels/sarit_htl_studio1.webp',
+            gallery: [
+              '/assets/images/hotels/sarit_htl_studio1.webp',
+              '/assets/images/hotels/sarit_htl_studio2.webp',
+              '/assets/images/hotels/sarit_htl_studio3.webp',
+              '/assets/images/hotels/sarit_htl_studio4.webp'
+            ]
+          },
+          {
+            name: 'Corner City Suite',
+            kes: 29000,
+            specs: 'Separate Living Salon • Marble Dining',
+            image: '/assets/images/hotels/sarit_htl_suite1.webp',
+            gallery: [
+              '/assets/images/hotels/sarit_htl_suite1.webp',
+              '/assets/images/hotels/sarit_htl_suite2.webp',
+              '/assets/images/hotels/sarit_htl_suite3.webp',
+              '/assets/images/hotels/sarit_htl_suite4.webp',
+              '/assets/images/hotels/sarit_htl_suite5.webp'
+            ]
+          }
         ]
       },
       {
@@ -207,119 +306,267 @@
         area: 'Karen, Nairobi',
         image: '/assets/images/hotels/karen_boutique_suite.jpg',
         gallery: [
-          'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/hem_hills_1.webp',
+          '/assets/images/hotels/hem_pres_1.webp',
+          '/assets/images/hotels/hem_bath_clawfoot.webp',
+          '/assets/images/hotels/hem_pres_pool.webp',
+          '/assets/images/hotels/hem_hills_bath.webp',
+          '/assets/images/hotels/hem_pres_2.webp'
         ],
         rating: '★ 4.99',
         reviewsCount: 118,
-        description: 'Plantation-style boutique sanctuary overlooking the Ngong Hills with personal butler service, vaulted suites, fine brasserie dining, and tranquil gardens.',
-        amenities: ['Personal Butler', 'Heated Pool', 'Luxury Spa', 'Ngong Hills Views', 'Fine Dining'],
+        description: 'Plantation-style boutique sanctuary overlooking the Ngong Hills with personal butler service, vaulted mahogany suites, clawfoot soaking tubs, grand spiral salons, and fine brasserie dining.',
+        amenities: ['Personal Butler', 'Heated Lap Pool', 'Luxury Spa', 'Ngong Hills Views', 'Fine Dining'],
         rooms: [
-          { name: 'Deluxe Garden Suite', kes: 52000, specs: '80 m² • Private Terrace • Butler', image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Executive Hills Suite', kes: 68000, specs: '95 m² • Ngong Hills View • Breakfast', image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Blixen Presidential Suite', kes: 165000, specs: '240 m² • Dining Salon • Chauffeur', image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Deluxe Garden Suite',
+            kes: 52000,
+            specs: '80 m² • Ngong Hills Veranda • Clawfoot Tub',
+            image: '/assets/images/hotels/karen_boutique_suite.jpg',
+            gallery: [
+              '/assets/images/hotels/karen_boutique_suite.jpg',
+              '/assets/images/hotels/hem_bath_clawfoot.webp'
+            ]
+          },
+          {
+            name: 'Executive Hills Suite',
+            kes: 68000,
+            specs: '95 m² • Bay Windows • Spa Jetted Bath',
+            image: '/assets/images/hotels/hem_hills_1.webp',
+            gallery: [
+              '/assets/images/hotels/hem_hills_1.webp',
+              '/assets/images/hotels/hem_hills_2.webp',
+              '/assets/images/hotels/hem_hills_3.webp',
+              '/assets/images/hotels/hem_hills_bath.webp'
+            ]
+          },
+          {
+            name: 'Blixen Presidential Suite',
+            kes: 165000,
+            specs: '240 m² • Grand Salon • Heated Indoor Pool',
+            image: '/assets/images/hotels/hem_pres_1.webp',
+            gallery: [
+              '/assets/images/hotels/hem_pres_1.webp',
+              '/assets/images/hotels/hem_pres_2.webp',
+              '/assets/images/hotels/hem_pres_3.webp',
+              '/assets/images/hotels/hem_pres_pool.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-kempinski-nairobi',
         name: 'Villa Rosa Kempinski',
         area: 'Westlands, Nairobi',
-        image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80',
+        image: '/assets/images/hotels/kempinski_pool.webp',
         gallery: [
-          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/kempinski_lobby.webp',
+          '/assets/images/hotels/kempinski_atrium.webp',
+          '/assets/images/hotels/kempinski_king1.webp',
+          '/assets/images/hotels/kempinski_suite1.webp',
+          '/assets/images/hotels/kempinski_king2.webp',
+          '/assets/images/hotels/kempinski_suite2.webp'
         ],
         rating: '★ 4.96',
         reviewsCount: 164,
-        description: 'European luxury meets Kenyan warmth on Chiromo Road, renowned for its Italian fine dining, grand ballroom, and serene Kempinski The Spa.',
-        amenities: ['Kempinski Spa', 'Outdoor Pool', 'Italian Fine Dining', 'Executive Club', 'Helipad Access'],
+        description: 'European luxury meets Kenyan warmth on Chiromo Road, renowned for its palm-lined pool deck, grand marble atrium, Italian fine dining, and serene Kempinski The Spa.',
+        amenities: ['Kempinski Spa', 'Palm-Lined Pool', 'Italian Fine Dining', 'Executive Club', 'Helipad Access'],
         rooms: [
-          { name: 'Superior King Room', kes: 32000, specs: '38 m² • City View • Breakfast', image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Executive Balcony Suite', kes: 49500, specs: '64 m² • Club Lounge Access', image: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Superior King Room',
+            kes: 32000,
+            specs: '38 m² • City View • Breakfast',
+            image: '/assets/images/hotels/kempinski_king1.webp',
+            gallery: [
+              '/assets/images/hotels/kempinski_king1.webp',
+              '/assets/images/hotels/kempinski_king2.webp',
+              '/assets/images/hotels/kempinski_king3.webp'
+            ]
+          },
+          {
+            name: 'Executive Balcony Suite',
+            kes: 49500,
+            specs: '64 m² • Separate Parlour • Club Lounge',
+            image: '/assets/images/hotels/kempinski_suite1.webp',
+            gallery: [
+              '/assets/images/hotels/kempinski_suite1.webp',
+              '/assets/images/hotels/kempinski_suite2.webp',
+              '/assets/images/hotels/kempinski_lobby.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-sankara-westlands',
         name: 'Sankara Nairobi, Autograph Collection',
         area: 'Westlands, Nairobi',
-        image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=1000&q=80',
+        image: '/assets/images/hotels/sankara_cover.webp',
         gallery: [
-          'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/sankara_sup1.webp',
+          '/assets/images/hotels/sankara_club2.webp',
+          '/assets/images/hotels/sankara_club3.webp',
+          '/assets/images/hotels/sankara_club4.webp',
+          '/assets/images/hotels/sankara_club1.webp',
+          '/assets/images/hotels/sankara_sup3.webp'
         ],
         rating: '★ 4.93',
         reviewsCount: 112,
-        description: 'Contemporary art-filled luxury hotel featuring Nairobi’s celebrated rooftop pool deck, champagne bar, and award-winning steakhouse.',
+        description: 'Contemporary art-filled luxury hotel in Westlands featuring walnut-and-Carrara marble suites, sculptural soaking tubs, champagne bar, and award-winning steakhouse.',
         amenities: ['Rooftop Pool', 'Champagne Bar', 'Art Gallery', '24h Gym', 'Concierge'],
         rooms: [
-          { name: 'Superior Contemporary Room', kes: 27500, specs: '1 King • Rain Shower • Breakfast', image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Club Junior Suite', kes: 44000, specs: '56 m² • Club Lounge • Soaking Tub', image: 'https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Superior Contemporary Room',
+            kes: 27500,
+            specs: '1 King • Carrara Rain Shower • Breakfast',
+            image: '/assets/images/hotels/sankara_sup1.webp',
+            gallery: [
+              '/assets/images/hotels/sankara_sup1.webp',
+              '/assets/images/hotels/sankara_sup2.webp',
+              '/assets/images/hotels/sankara_sup3.webp'
+            ]
+          },
+          {
+            name: 'Club Junior Suite',
+            kes: 44000,
+            specs: '56 m² • Fireplace Lounge • Sculptural Soaking Tub',
+            image: '/assets/images/hotels/sankara_club1.webp',
+            gallery: [
+              '/assets/images/hotels/sankara_club1.webp',
+              '/assets/images/hotels/sankara_club2.webp',
+              '/assets/images/hotels/sankara_club3.webp',
+              '/assets/images/hotels/sankara_club4.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-swahili-beach-diani',
         name: 'Swahili Beach Resort',
         area: 'Diani Beach, Kwale',
-        image: 'https://images.pexels.com/photos/29831558/pexels-photo-29831558.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: '/assets/images/hotels/swahili_pool_ocean.webp',
         gallery: [
-          'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1573052905904-34ad8c27f0cc?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/swahili_aerial.webp',
+          '/assets/images/hotels/swahili_ocean1.webp',
+          '/assets/images/hotels/swahili_pent1.webp',
+          '/assets/images/hotels/swahili_pent_bath.webp',
+          '/assets/images/hotels/swahili_ocean2.webp',
+          '/assets/images/hotels/swahili_pent_bed.webp'
         ],
         rating: '★ 4.97',
         reviewsCount: 151,
-        description: 'Iconic 5-star coastal resort blending Swahili, Arab, and Indian architectural heritage with cascading infinity pools directly onto Diani’s white sands.',
-        amenities: ['Private Beach', 'Cascading Pools', 'Oceanfront Spa', 'Water Sports', 'Seafood Grill'],
+        description: 'Iconic 5-star coastal resort blending Swahili architectural elegance with ocean-view infinity pools, turquoise marble suites, and direct access onto Diani’s white sands.',
+        amenities: ['Private Beach', 'Oceanfront Pool', 'Coastal Spa', 'Water Sports', 'Seafood Grill'],
         rooms: [
-          { name: 'Superior Ocean View Room', kes: 38000, specs: 'Private Veranda • Half Board', image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Swahili Penthouse Suite', kes: 74000, specs: 'Panoramic Indian Ocean • Butler', image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Superior Ocean View Room',
+            kes: 38000,
+            specs: 'Turquoise Marble Bath • Half Board',
+            image: '/assets/images/hotels/swahili_ocean1.webp',
+            gallery: [
+              '/assets/images/hotels/swahili_ocean1.webp',
+              '/assets/images/hotels/swahili_ocean2.webp',
+              '/assets/images/hotels/swahili_ocean3.webp',
+              '/assets/images/hotels/swahili_ocean_bath.webp'
+            ]
+          },
+          {
+            name: 'Swahili Penthouse Suite',
+            kes: 74000,
+            specs: 'Panoramic Living Salon • Soaking Tub • Butler',
+            image: '/assets/images/hotels/swahili_pent1.webp',
+            gallery: [
+              '/assets/images/hotels/swahili_pent1.webp',
+              '/assets/images/hotels/swahili_pent2.webp',
+              '/assets/images/hotels/swahili_pent_bath.webp',
+              '/assets/images/hotels/swahili_pent_bed.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-enashipai-naivasha',
         name: 'Enashipai Resort & Spa',
         area: 'Lake Naivasha, Rift Valley',
-        image: 'https://images.pexels.com/photos/29832204/pexels-photo-29832204.jpeg?auto=compress&cs=tinysrgb&w=1000',
+        image: '/assets/images/hotels/enashipai_garden.webp',
         gallery: [
-          'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/enashipai_lounge1.webp',
+          '/assets/images/hotels/enashipai_spa1.webp',
+          '/assets/images/stays/kitisuru_bed.webp',
+          '/assets/images/stays/westlands_loft_bath.webp',
+          '/assets/images/hotels/enashipai_lounge2.webp',
+          '/assets/images/hotels/enashipai_spa2.webp'
         ],
         rating: '★ 4.92',
         reviewsCount: 89,
-        description: 'Lush lakeside sanctuary on the shores of Lake Naivasha with the award-winning Siyara Spa, private cottages, and boat excursions.',
+        description: 'Lush lakeside sanctuary on the shores of Lake Naivasha with the award-winning Siyara Spa, sunlit forest-glass dining pavilions, freestanding soaking tubs, and private cottages.',
         amenities: ['Lakefront Access', 'Siyara Spa', 'Heated Pool', 'Private Cottages', 'Kids Club'],
         rooms: [
-          { name: 'Fountain Executive Room', kes: 26500, specs: 'Garden Patio • Breakfast', image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=800&q=80' },
-          { name: 'Lakeside Villa Suite', kes: 46000, specs: '2 Beds • Fireplace • Lake View', image: 'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Fountain Executive Room',
+            kes: 26500,
+            specs: 'Garden Patio • Spa Soaking Bath • Breakfast',
+            image: '/assets/images/stays/kitisuru_bed.webp',
+            gallery: [
+              '/assets/images/stays/kitisuru_bed.webp',
+              '/assets/images/hotels/enashipai_spa1.webp',
+              '/assets/images/hotels/enashipai_spa2.webp'
+            ]
+          },
+          {
+            name: 'Lakeside Villa Suite',
+            kes: 46000,
+            specs: '2 Beds • Timber Duplex • Forest Dining',
+            image: '/assets/images/hotels/enashipai_lounge1.webp',
+            gallery: [
+              '/assets/images/hotels/enashipai_lounge1.webp',
+              '/assets/images/hotels/enashipai_lounge2.webp',
+              '/assets/images/hotels/enashipai_lounge3.webp',
+              '/assets/images/stays/westlands_loft_bath.webp'
+            ]
+          }
         ]
       },
       {
         id: 'hotel-fairmont-mt-kenya',
         name: 'Fairmont Mount Kenya Safari Club',
         area: 'Nanyuki, Laikipia',
-        image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80',
+        image: '/assets/images/hotels/fairmont_lounge.webp',
         gallery: [
-          'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80',
-          'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80'
+          '/assets/images/hotels/fairmont_library.webp',
+          '/assets/images/hotels/fairmont_dining.webp',
+          '/assets/images/hotels/fairmont_suite1.webp',
+          '/assets/images/hotels/fairmont_cottage1.webp',
+          '/assets/images/hotels/fairmont_suite2.webp',
+          '/assets/images/hotels/fairmont_cottage3.webp'
         ],
         rating: '★ 4.98',
         reviewsCount: 136,
-        description: 'Legendary highland retreat set across 100 acres of landscaped gardens at the foot of snow-capped Mount Kenya with horseback safaris and private cottages.',
+        description: 'Legendary highland retreat set across 100 acres of landscaped gardens at the foot of Mount Kenya with botanical safari lounges, heritage dining salons, and wood-burning fireplace cottages.',
         amenities: ['Mount Kenya Views', 'Horseback Riding', 'Golf Course', 'Fireplace Lounges', 'Helipad'],
         rooms: [
-          { name: 'Deluxe Safari Suite', kes: 49000, specs: 'Wood-Burning Fireplace • Full Board', image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80' },
-          { name: 'William Holden Cottage', kes: 92000, specs: '2 Bedrooms • Private Lawn • Butler', image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80' }
+          {
+            name: 'Deluxe Safari Suite',
+            kes: 49000,
+            specs: 'Heritage Chandelier Suite • Full Board',
+            image: '/assets/images/hotels/fairmont_suite1.webp',
+            gallery: [
+              '/assets/images/hotels/fairmont_suite1.webp',
+              '/assets/images/hotels/fairmont_suite2.webp',
+              '/assets/images/hotels/fairmont_lounge.webp'
+            ]
+          },
+          {
+            name: 'William Holden Cottage',
+            kes: 92000,
+            specs: '2 Bedrooms • Wood Fireplace • Private Butler',
+            image: '/assets/images/hotels/fairmont_cottage1.webp',
+            gallery: [
+              '/assets/images/hotels/fairmont_cottage1.webp',
+              '/assets/images/hotels/fairmont_cottage2.webp',
+              '/assets/images/hotels/fairmont_cottage3.webp',
+              '/assets/images/hotels/fairmont_library.webp'
+            ]
+          }
         ]
       }
     ];
@@ -340,7 +587,7 @@
             id: p.id,
             name: p.name,
             area: [p.area, p.city].filter(Boolean).join(', '),
-            image: p.cover_image_url || '/assets/images/hotels/urban_hotel_suite.webp',
+            image: p.cover_image_url || '/assets/images/hotels/jwm_deluxe_1.webp',
             rating: `★ ${p.rating || '5.0'}`,
             rooms: [{ name: 'Standard Suite', kes: Number(p.price_per_night_kes) || 19500, specs: `${p.bedrooms || 1} Bed • ${p.bathrooms || 1} Bath` }]
           }));

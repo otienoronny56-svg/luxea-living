@@ -20,7 +20,13 @@ export const DEFAULT_LAUNDRY_PROVIDERS = [
     price_dry_clean_suit: 900,
     express_available: true,
     turnaround: 'Same-day 4-6 hrs',
-    tagline: 'Premium garment care, steam pressing & executive suit dry cleaning with doorstep collection.'
+    tagline: 'Premium garment care, steam pressing & executive suit dry cleaning with doorstep collection.',
+    cover_image_url: '/assets/images/laundry/westlands_dryclean_atelier.jpg',
+    gallery_urls: [
+      '/assets/images/laundry/westlands_dryclean_atelier.jpg',
+      '/assets/images/laundry/spotless_suits.webp',
+      '/assets/images/laundry/spotless_care.webp'
+    ]
   },
   {
     id: 'prov-linencraft',
@@ -36,7 +42,13 @@ export const DEFAULT_LAUNDRY_PROVIDERS = [
     price_dry_clean_suit: 850,
     express_available: true,
     turnaround: 'Rapid turnover for Airbnb hosts',
-    tagline: 'Specialized bed sheets, duvet & bath towel laundering with hotel-grade crisp folding.'
+    tagline: 'Specialized bed sheets, duvet & bath towel laundering with hotel-grade crisp folding.',
+    cover_image_url: '/assets/images/laundry/kenyan_valet_bedmaking.webp',
+    gallery_urls: [
+      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
+      '/assets/images/laundry/linencraft_towels.webp',
+      '/assets/images/laundry/linencraft_fold.webp'
+    ]
   },
   {
     id: 'prov-freshbreeze',
@@ -52,7 +64,13 @@ export const DEFAULT_LAUNDRY_PROVIDERS = [
     price_dry_clean_suit: 800,
     express_available: true,
     turnaround: 'Next-day or 6-hr express',
-    tagline: 'Eco-friendly hypoallergenic detergents, gentle cycle care, ideal for long stay guests.'
+    tagline: 'Eco-friendly hypoallergenic detergents, gentle cycle care, ideal for long stay guests.',
+    cover_image_url: '/assets/images/laundry/freshbreeze_steam.webp',
+    gallery_urls: [
+      '/assets/images/laundry/freshbreeze_steam.webp',
+      '/assets/images/laundry/freshbreeze_eco.webp',
+      '/assets/images/laundry/freshbreeze_rack.webp'
+    ]
   },
   {
     id: 'prov-safari',
@@ -68,7 +86,13 @@ export const DEFAULT_LAUNDRY_PROVIDERS = [
     price_dry_clean_suit: 850,
     express_available: true,
     turnaround: 'Fast doorstep bike courier pickup',
-    tagline: 'Prompt doorstep collection & delivery with live SMS updates and express turnaround.'
+    tagline: 'Prompt doorstep collection & delivery with live SMS updates and express turnaround.',
+    cover_image_url: '/assets/images/laundry/safari_washers.webp',
+    gallery_urls: [
+      '/assets/images/laundry/safari_washers.webp',
+      '/assets/images/laundry/safari_drum.webp',
+      '/assets/images/laundry/safari_dryers.webp'
+    ]
   },
   {
     id: 'prov-karen-prestige',
@@ -84,7 +108,13 @@ export const DEFAULT_LAUNDRY_PROVIDERS = [
     price_dry_clean_suit: 950,
     express_available: true,
     turnaround: 'Same-day concierge pickup',
-    tagline: 'Luxury villa & holiday home valet laundry. White-glove handling of fine linens & delicate fabrics.'
+    tagline: 'Luxury villa & holiday home valet laundry. White-glove handling of fine linens & delicate fabrics.',
+    cover_image_url: '/assets/images/laundry/prestige_shelves.webp',
+    gallery_urls: [
+      '/assets/images/laundry/prestige_shelves.webp',
+      '/assets/images/laundry/prestige_linen.webp',
+      '/assets/images/laundry/prestige_spa.webp'
+    ]
   }
 ];
 
@@ -232,28 +262,32 @@ export function initLaundryManager() {
     }
 
     const FALLBACK_COVERS = [
-      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
       '/assets/images/laundry/westlands_dryclean_atelier.jpg',
-      'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80'
+      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
+      '/assets/images/laundry/freshbreeze_steam.webp',
+      '/assets/images/laundry/safari_washers.webp',
+      '/assets/images/laundry/prestige_shelves.webp',
+      '/assets/images/laundry/coastbreeze_stack.webp',
+      '/assets/images/laundry/purefold_cart.webp',
+      '/assets/images/laundry/runda_rack.webp',
+      '/assets/images/laundry/velvetpress_facility.webp'
     ];
     const FALLBACK_GALLERY = [
-      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
       '/assets/images/laundry/westlands_dryclean_atelier.jpg',
-      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80'
+      '/assets/images/laundry/spotless_suits.webp',
+      '/assets/images/laundry/spotless_care.webp'
     ];
 
     providersContainer.innerHTML = filtered.map((provider, idx) => {
       const areasHtml = (provider.coverage_areas || []).map(a => `<span class="provider-area-tag">${a}</span>`).join('');
-      const coverUrl = provider.cover_image_url || FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
+      const gallery = (Array.isArray(provider.gallery_urls) && provider.gallery_urls.length > 0)
+        ? provider.gallery_urls.slice(0, 12)
+        : FALLBACK_GALLERY;
+      const coverUrl = provider.cover_image_url || gallery[0] || FALLBACK_COVERS[idx % FALLBACK_COVERS.length];
       const initials = (provider.business_name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       const logoHtml = provider.logo_url
         ? `<img src="${provider.logo_url}" alt="${provider.business_name} logo" loading="lazy">`
         : `<span>${initials}</span>`;
-      const gallery = (Array.isArray(provider.gallery_urls) && provider.gallery_urls.length > 0)
-        ? provider.gallery_urls.slice(0, 12)
-        : FALLBACK_GALLERY;
 
       return `
         <div class="provider-card" data-provider-id="${provider.id}">
@@ -296,12 +330,12 @@ export function initLaundryManager() {
       const p = filtered[idx];
       if (!p || !detailPane) return;
 
-      const coverUrl = p.cover_image_url || FALLBACK_COVERS[Math.max(0, idx) % FALLBACK_COVERS.length];
+      const gallery = (Array.isArray(p.gallery_urls) && p.gallery_urls.length > 0) ? p.gallery_urls.slice(0, 12) : FALLBACK_GALLERY;
+      const coverUrl = p.cover_image_url || gallery[0] || FALLBACK_COVERS[Math.max(0, idx) % FALLBACK_COVERS.length];
       const initials = (p.business_name || 'LP').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       const logoHtml = p.logo_url
         ? `<img src="${p.logo_url}" alt="${p.business_name} logo" style="width:100%;height:100%;object-fit:cover;">`
         : `<span>${initials}</span>`;
-      const gallery = (Array.isArray(p.gallery_urls) && p.gallery_urls.length > 0) ? p.gallery_urls : FALLBACK_GALLERY;
 
       const washKg = Number(p.price_wash_fold_per_kg) || 250;
       const drySuit = Number(p.price_dry_clean_suit) || 900;
@@ -414,6 +448,21 @@ export function initLaundryManager() {
 
     providersContainer.querySelectorAll('.provider-card').forEach(card => {
       card.style.cursor = 'pointer';
+      const prov = filtered.find(x => x.id === card.dataset.providerId);
+      const imgEl = card.querySelector('.provider-cover img');
+      const g = (prov && Array.isArray(prov.gallery_urls) && prov.gallery_urls.length > 1) ? prov.gallery_urls : [];
+      const baseSrc = imgEl?.getAttribute('src');
+      const altSrc = g.find(u => u && u !== baseSrc);
+      if (imgEl && altSrc) {
+        let hoverT = null;
+        card.addEventListener('mouseenter', () => {
+          hoverT = setTimeout(() => { imgEl.src = altSrc; }, 180);
+        });
+        card.addEventListener('mouseleave', () => {
+          clearTimeout(hoverT);
+          imgEl.src = baseSrc;
+        });
+      }
       card.addEventListener('click', (e) => {
         if (e.target.closest('button, a')) return;
         openProviderDetail(card.dataset.providerId);

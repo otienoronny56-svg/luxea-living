@@ -824,7 +824,7 @@
         grid.innerHTML = hotelRooms.map(rm => `
           <div class="room-tier-card">
             <div class="room-tier-media">
-              <img src="${esc(rm.image_url || activeHotel.cover_image_url || '/assets/images/hotels/urban_hotel_suite.webp')}" alt="${esc(rm.name)}">
+              <img src="${esc(rm.image_url || activeHotel.cover_image_url || '/assets/images/hotels/jwm_deluxe_1.webp')}" alt="${esc(rm.name)}">
             </div>
             <div class="room-tier-body">
               <div>
@@ -970,7 +970,7 @@
       document.getElementById('newRoomForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const client = window.LuxeaDB.getClient();
-        let imgUrl = activeHotel.cover_image_url || '/assets/images/hotels/urban_hotel_suite.webp';
+        let imgUrl = activeHotel.cover_image_url || '/assets/images/hotels/jwm_deluxe_1.webp';
         const roomGallery = [];
         const files = Array.from(document.getElementById('rmPhoto')?.files || []).slice(0, 12);
         for (const file of files) {
