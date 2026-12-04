@@ -245,7 +245,7 @@ export function initLaundryManager() {
     if (filtered.length === 0) {
       providersContainer.innerHTML = `
         <div style="grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #FFF; border-radius: var(--radius-lg); border: 1px solid var(--color-khaki-light);">
-          <div style="font-size: 2.2rem; margin-bottom: 8px;">🧺</div>
+          <div style="font-size: 2.2rem; margin-bottom: 8px;"></div>
           <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-espresso); margin-bottom: 6px;">No laundry providers found for "${activeLocFilter}"</h3>
           <p style="font-size: 0.85rem; color: var(--color-cocoa); max-width: 440px; margin: 0 auto 16px;">
             We are actively expanding verified partners into this zone. You can request a central valet pickup and our concierge will assign the closest dispatch.
@@ -296,7 +296,7 @@ export function initLaundryManager() {
             <div class="provider-cover-overlay"></div>
             <div class="provider-logo-badge" title="${provider.business_name}">${logoHtml}</div>
             <div class="provider-rating-pill">
-              <span>★ ${provider.rating || '5.0'}</span>
+              <span>${provider.rating || '5.0'}</span>
               <small style="opacity: 0.8;">(${provider.completed_orders_count || 12})</small>
             </div>
           </div>
@@ -305,7 +305,7 @@ export function initLaundryManager() {
             <div>
               <h3 class="provider-title" style="font-size: 1.18rem; margin: 0 0 4px;">${provider.business_name}</h3>
               <div style="font-size: 0.78rem; color: #756256; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                📍 ${(provider.coverage_areas || ['Nairobi']).slice(0, 3).join(' • ')}
+                ${(provider.coverage_areas || ['Nairobi']).slice(0, 3).join(' • ')}
               </div>
             </div>
 
@@ -347,14 +347,14 @@ export function initLaundryManager() {
       const carpetSmall = Math.round(washKg * 5);
 
       const serviceMenu = [
-        { icon: '🧺', name: 'Wash, Dry & Fold', unit: 'per kg', kes: washKg, note: 'Everyday wear, sorted by color & fabric' },
-        { icon: '🛏️', name: 'Duvet Cleaning (Single / Double)', unit: 'per duvet', kes: duvetSingle, note: 'Deep sanitization & hypoallergenic rinse' },
-        { icon: '👑', name: 'Duvet Cleaning (Queen / King)', unit: 'per duvet', kes: duvetKing, note: 'High-capacity drum wash & fluff dry' },
-        { icon: '🧣', name: 'Heavy Blankets & Throws', unit: 'per blanket', kes: blanketHeavy, note: 'Soft-finish wool & fleece care' },
-        { icon: '🪟', name: 'Curtains & Blackout Drapes', unit: 'per panel', kes: curtainPanel, note: 'Steam-pressed, hook-safe handling' },
-        { icon: '👔', name: 'Dry Cleaning (Suit / Gown / Coat)', unit: 'per piece', kes: drySuit, note: 'Eco-solvent spotting & hanger delivery' },
-        { icon: '🏡', name: 'Host Linen Turnover Set', unit: 'per bed set', kes: linenSet, note: 'Crisp hotel-grade sheets, duvet cover & towels' },
-        { icon: '🧶', name: 'Area Rugs & Carpets', unit: 'per rug', kes: carpetSmall, note: 'Deep extraction & odor neutralization' }
+        { icon: '', name: 'Wash, Dry & Fold', unit: 'per kg', kes: washKg, note: 'Everyday wear, sorted by color & fabric' },
+        { icon: '', name: 'Duvet Cleaning (Single / Double)', unit: 'per duvet', kes: duvetSingle, note: 'Deep sanitization & hypoallergenic rinse' },
+        { icon: '', name: 'Duvet Cleaning (Queen / King)', unit: 'per duvet', kes: duvetKing, note: 'High-capacity drum wash & fluff dry' },
+        { icon: '', name: 'Heavy Blankets & Throws', unit: 'per blanket', kes: blanketHeavy, note: 'Soft-finish wool & fleece care' },
+        { icon: '', name: 'Curtains & Blackout Drapes', unit: 'per panel', kes: curtainPanel, note: 'Steam-pressed, hook-safe handling' },
+        { icon: '', name: 'Dry Cleaning (Suit / Gown / Coat)', unit: 'per piece', kes: drySuit, note: 'Eco-solvent spotting & hanger delivery' },
+        { icon: '', name: 'Host Linen Turnover Set', unit: 'per bed set', kes: linenSet, note: 'Crisp hotel-grade sheets, duvet cover & towels' },
+        { icon: '', name: 'Area Rugs & Carpets', unit: 'per rug', kes: carpetSmall, note: 'Deep extraction & odor neutralization' }
       ];
 
       detailPane.innerHTML = `
@@ -369,7 +369,7 @@ export function initLaundryManager() {
             <div style="position:absolute;bottom:16px;left:16px;display:flex;align-items:center;gap:12px;">
               <div style="width:56px;height:56px;border-radius:14px;background:#FFF;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;color:#241812;box-shadow:0 6px 16px rgba(0,0,0,0.25);">${logoHtml}</div>
               <div style="color:#FFF;">
-                <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#F5E6D3;">✦ VERIFIED LUXEA VALET</div>
+                <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#F5E6D3;">VERIFIED LUXEA VALET</div>
                 <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;margin:2px 0 0;color:#FFF;">${p.business_name}</h2>
               </div>
             </div>
@@ -378,21 +378,21 @@ export function initLaundryManager() {
           <div style="background:#FFF;border:1px solid rgba(178,135,86,0.22);border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-                <span style="font-weight:800;color:#B28756;font-size:1rem;">★ ${p.rating || '5.0'} <small style="font-weight:500;color:#604D42;">(${p.completed_orders_count || 12} completed orders)</small></span>
-                ${p.express_available ? '<span style="font-size:0.74rem;font-weight:700;color:#166534;background:#DCFCE7;padding:4px 10px;border-radius:999px;">⚡ Express Available</span>' : ''}
+                <span style="font-weight:800;color:#B28756;font-size:1rem;">${p.rating || '5.0'} <small style="font-weight:500;color:#604D42;">(${p.completed_orders_count || 12} completed orders)</small></span>
+                ${p.express_available ? '<span style="font-size:0.74rem;font-weight:700;color:#166534;background:#DCFCE7;padding:4px 10px;border-radius:999px;">Express Available</span>' : ''}
               </div>
               <p style="font-size:0.9rem;color:#604D42;margin:0 0 12px;line-height:1.55;">${p.tagline || 'Specialized in spotless fabric care, duvets, curtains, and hotel-grade host linen turnovers with doorstep pickup.'}</p>
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
                 ${(p.coverage_areas || []).map(a => `<span class="provider-area-tag">${a}</span>`).join('')}
               </div>
-              <div style="font-size:0.74rem;font-weight:700;color:#8C6436;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">✦ Client Satisfaction &amp; Quality Gallery</div>
+              <div style="font-size:0.74rem;font-weight:700;color:#8C6436;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Client Satisfaction &amp; Quality Gallery</div>
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">
                 ${gallery.slice(0, 12).map(img => `<img src="${img}" alt="Client work showcase" style="width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(178,135,86,0.2);">`).join('')}
               </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn btn-primary btn-sm" id="detailBookProviderBtn" style="flex:1;justify-content:center;padding:11px 16px;">Book Pickup with ${p.business_name} →</button>
-              <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="padding:11px 16px;">📞 Call</a>
+              <a href="tel:${p.phone}" class="btn btn-outline btn-sm" style="padding:11px 16px;">Call</a>
             </div>
           </div>
         </div>
@@ -508,7 +508,7 @@ export function initLaundryManager() {
     if (allOrders.length === 0) {
       myOrdersContainer.innerHTML = `
         <div style="text-align: center; padding: 48px 20px; color: var(--color-cocoa); background: #FFF; border-radius: var(--radius-lg); border: 1px solid var(--color-khaki-light);">
-          <div style="font-size: 2.2rem; margin-bottom: 8px;">📦</div>
+          <div style="font-size: 2.2rem; margin-bottom: 8px;"></div>
           <h3 style="font-family: var(--font-serif); font-size: 1.3rem; color: var(--color-espresso); margin-bottom: 4px;">No active orders yet</h3>
           <p style="font-size: 0.85rem; margin-bottom: 16px;">Pick a laundry partner from the marketplace and request a doorstep pickup.</p>
           <button class="btn btn-primary btn-sm" id="emptyBookNowBtn">Browse Providers &amp; Book</button>
@@ -530,7 +530,7 @@ export function initLaundryManager() {
             <div>
               <span class="order-id-badge">${order.order_number || 'ORD-LX-XXXX'}</span>
               <span style="font-size: 0.78rem; color: var(--color-cocoa); margin-left: 8px;">
-                • ${order.order_type === 'host_turnover' ? '🏡 Host Linen Turnover' : '✨ Guest Valet'}
+                • ${order.order_type === 'host_turnover' ? 'Host Linen Turnover' : 'Guest Valet'}
               </span>
             </div>
             <span class="order-status-pill status-${order.status || 'requested'}">${statusLabel}</span>
@@ -539,27 +539,27 @@ export function initLaundryManager() {
           <!-- Stepper Visualization for Guests -->
           <div class="order-tracking-steps">
             <div class="track-step-item ${stepIndex >= 1 ? (stepIndex > 1 ? 'done' : 'active') : ''}">
-              <div class="track-step-circle">${stepIndex > 1 ? '✓' : '1'}</div>
+              <div class="track-step-circle">${stepIndex > 1 ? '' : '1'}</div>
               <span class="track-step-label">Placed</span>
             </div>
             <div class="track-step-item ${stepIndex >= 2 ? (stepIndex > 2 ? 'done' : 'active') : ''}">
-              <div class="track-step-circle">${stepIndex > 2 ? '✓' : '2'}</div>
+              <div class="track-step-circle">${stepIndex > 2 ? '' : '2'}</div>
               <span class="track-step-label">Accepted</span>
             </div>
             <div class="track-step-item ${stepIndex >= 3 ? (stepIndex > 3 ? 'done' : 'active') : ''}">
-              <div class="track-step-circle">${stepIndex > 3 ? '✓' : '3'}</div>
+              <div class="track-step-circle">${stepIndex > 3 ? '' : '3'}</div>
               <span class="track-step-label">Picked Up</span>
             </div>
             <div class="track-step-item ${stepIndex >= 4 ? (stepIndex > 4 ? 'done' : 'active') : ''}">
-              <div class="track-step-circle">${stepIndex > 4 ? '✓' : '4'}</div>
+              <div class="track-step-circle">${stepIndex > 4 ? '' : '4'}</div>
               <span class="track-step-label">Washing</span>
             </div>
             <div class="track-step-item ${stepIndex >= 5 ? (stepIndex > 5 ? 'done' : 'active') : ''}">
-              <div class="track-step-circle">${stepIndex > 5 ? '✓' : '5'}</div>
+              <div class="track-step-circle">${stepIndex > 5 ? '' : '5'}</div>
               <span class="track-step-label">Out for Delivery</span>
             </div>
             <div class="track-step-item ${stepIndex >= 6 ? 'done' : ''}">
-              <div class="track-step-circle">${stepIndex >= 6 ? '✓' : '6'}</div>
+              <div class="track-step-circle">${stepIndex >= 6 ? '' : '6'}</div>
               <span class="track-step-label">Delivered</span>
             </div>
           </div>
@@ -572,7 +572,7 @@ export function initLaundryManager() {
             </div>
             <div class="order-detail-item">
               <strong>Pickup Scheduled</strong>
-              <span>📅 ${order.pickup_date || 'Today'}</span>
+              <span>${order.pickup_date || 'Today'}</span>
               <small style="color: var(--color-cocoa); display: block;">⏰ ${order.pickup_time_slot || '10:00 AM - 12:00 PM'}</small>
             </div>
             <div class="order-detail-item">
@@ -589,7 +589,7 @@ export function initLaundryManager() {
 
           ${order.special_instructions ? `
             <div style="background: var(--color-linen-light); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--color-espresso); margin-top: 10px;">
-              💬 <em>"${order.special_instructions}"</em>
+              <em>"${order.special_instructions}"</em>
             </div>
           ` : ''}
         </div>
@@ -676,7 +676,7 @@ export function initLaundryManager() {
       }
 
       if (window.showToast) {
-        window.showToast(`✅ Pickup requested! Assigned to ${selectedProviderForOrder ? selectedProviderForOrder.business_name : 'Valet Concierge'}.`);
+        window.showToast(`Pickup requested! Assigned to ${selectedProviderForOrder ? selectedProviderForOrder.business_name : 'Valet Concierge'}.`);
       }
       closeOrderModal();
       orderForm.reset();
@@ -743,7 +743,7 @@ export function initLaundryManager() {
     if (orders.length === 0) {
       ordersContainer.innerHTML = `
         <div style="text-align: center; padding: 40px 20px; color: var(--color-cocoa); background: var(--color-linen-light); border-radius: var(--radius-md);">
-          <div style="font-size: 2rem; margin-bottom: 8px;">🧺</div>
+          <div style="font-size: 2rem; margin-bottom: 8px;"></div>
           <p style="font-weight: 600; color: var(--color-espresso); margin-bottom: 4px;">No client orders currently in queue</p>
           <p style="font-size: 0.82rem; margin-bottom: 16px;">Orders placed by guests or hosts in your coverage areas will appear here.</p>
         </div>
@@ -760,7 +760,7 @@ export function initLaundryManager() {
           <div class="order-top-row">
             <div>
               <span class="order-id-badge">${order.order_number || 'ORD-LX-XXXX'}</span>
-              <span style="font-size: 0.78rem; color: var(--color-cocoa); margin-left: 8px;">• ${order.order_type === 'host_turnover' ? '🏡 Host Linen Turnover' : '✨ Guest Valet'}</span>
+              <span style="font-size: 0.78rem; color: var(--color-cocoa); margin-left: 8px;">• ${order.order_type === 'host_turnover' ? 'Host Linen Turnover' : 'Guest Valet'}</span>
             </div>
             <span class="order-status-pill status-${order.status || 'requested'}">${statusLabel}</span>
           </div>
@@ -778,7 +778,7 @@ export function initLaundryManager() {
             </div>
             <div class="order-detail-item">
               <strong>Pickup Slot</strong>
-              <span>📅 ${order.pickup_date || 'Today'}</span>
+              <span>${order.pickup_date || 'Today'}</span>
               <small style="color: var(--color-cocoa); display: block;">⏰ ${order.pickup_time_slot || '10:00 AM - 12:00 PM'}</small>
             </div>
             <div class="order-detail-item">
@@ -790,7 +790,7 @@ export function initLaundryManager() {
 
           ${order.special_instructions ? `
             <div style="background: var(--color-linen-light); padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.8rem; color: var(--color-espresso);">
-              💬 <em>"${order.special_instructions}"</em>
+              <em>"${order.special_instructions}"</em>
             </div>
           ` : ''}
 
@@ -807,7 +807,7 @@ export function initLaundryManager() {
                 </button>
               ` : `
                 <span style="font-size: 0.82rem; color: #166534; font-weight: 600; display: flex; align-items: center; gap: 4px;">
-                  ✅ Completed &amp; Paid
+                  Completed &amp; Paid
                 </span>
               `}
             </div>
@@ -855,11 +855,11 @@ export function initLaundryManager() {
 
   function getNextAction(status) {
     switch (status) {
-      case 'requested': return { label: 'Accept Job ✓', status: 'accepted' };
-      case 'accepted': return { label: 'Confirm Picked Up 🛵', status: 'picked_up' };
-      case 'picked_up': return { label: 'Start Washing & Ironing 🧺', status: 'in_process' };
-      case 'in_process': return { label: 'Out for Delivery 🚚', status: 'out_for_delivery' };
-      case 'out_for_delivery': return { label: 'Mark Delivered ✓', status: 'delivered' };
+      case 'requested': return { label: 'Accept Job ', status: 'accepted' };
+      case 'accepted': return { label: 'Confirm Picked Up ', status: 'picked_up' };
+      case 'picked_up': return { label: 'Start Washing & Ironing ', status: 'in_process' };
+      case 'in_process': return { label: 'Out for Delivery ', status: 'out_for_delivery' };
+      case 'out_for_delivery': return { label: 'Mark Delivered ', status: 'delivered' };
       default: return null;
     }
   }
@@ -923,7 +923,7 @@ export function initLaundryManager() {
         localStorage.setItem('luxea_laundry_session', JSON.stringify(partnerSession));
       }
 
-      if (window.showToast) window.showToast(`✅ Welcome, ${partnerData.businessName}! Partner Dashboard is live.`);
+      if (window.showToast) window.showToast(`Welcome, ${partnerData.businessName}! Partner Dashboard is live.`);
       if (partnerTabBtn) partnerTabBtn.style.display = 'block';
       switchView('dashboard');
     } catch (err) {

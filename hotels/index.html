@@ -124,9 +124,9 @@
       <div class="lux-layout-bar">
         <div class="lux-layout-meta" id="hotelsCountLabel">Curated Partner Hotels</div>
         <div class="lux-layout-switcher" role="group" aria-label="Choose grid layout">
-          <button type="button" class="lux-layout-btn active" data-layout="bento">✦ Bento</button>
+          <button type="button" class="lux-layout-btn active" data-layout="bento">Bento</button>
           <button type="button" class="lux-layout-btn" data-layout="grid">⊞ Grid</button>
-          <button type="button" class="lux-layout-btn" data-layout="list">☰ Showcase</button>
+          <button type="button" class="lux-layout-btn" data-layout="list">Showcase</button>
         </div>
       </div>
       <div id="hotelsGrid" class="layout-bento"></div>
@@ -180,7 +180,7 @@
           '/assets/images/hotels/jwm_pres_bath1.webp',
           '/assets/images/hotels/jwm_exec_dining.webp'
         ],
-        rating: '★ 4.98',
+        rating: '4.98',
         reviewsCount: 142,
         description: 'Iconic 5-star skyscraper hotel in the heart of Westlands featuring panoramic skyline suites, Nero Marquina marble baths, rooftop fine dining, luxury spa, and 24-hour executive concierge.',
         amenities: ['Infinity Pool', 'Executive Lounge', 'Full-Service Spa', 'Airport Chauffeur', 'High-Speed Fiber'],
@@ -239,7 +239,7 @@
           '/assets/images/hotels/mov_res_3.webp',
           '/assets/images/hotels/mov_exec_5.webp'
         ],
-        rating: '★ 4.94',
+        rating: '4.94',
         reviewsCount: 98,
         description: 'Swiss hospitality meets contemporary Nairobi living with a signature revolving restaurant, heated outdoor pool, and full-service extended-stay residences.',
         amenities: ['Heated Pool', 'Revolving Restaurant', 'Fitness Studio', 'Valet Parking', 'Room Service'],
@@ -294,7 +294,7 @@
           '/assets/images/hotels/sarit_htl_studio3.webp',
           '/assets/images/hotels/sarit_htl_suite4.webp'
         ],
-        rating: '★ 4.95',
+        rating: '4.95',
         reviewsCount: 64,
         description: 'Boutique business-class hotel tailored for executives and diplomatic guests, steps from Sarit Centre with fluted-oak living suites, quiet workspaces, and bespoke breakfast.',
         amenities: ['Business Center', 'Artisan Breakfast', 'Valet Parking', 'Express Laundry', '24/7 Security'],
@@ -339,7 +339,7 @@
           '/assets/images/hotels/hem_hills_bath.webp',
           '/assets/images/hotels/hem_pres_2.webp'
         ],
-        rating: '★ 4.99',
+        rating: '4.99',
         reviewsCount: 118,
         description: 'Plantation-style boutique sanctuary overlooking the Ngong Hills with personal butler service, vaulted mahogany suites, clawfoot soaking tubs, grand spiral salons, and fine brasserie dining.',
         amenities: ['Personal Butler', 'Heated Lap Pool', 'Luxury Spa', 'Ngong Hills Views', 'Fine Dining'],
@@ -393,7 +393,7 @@
           '/assets/images/hotels/kempinski_king2.webp',
           '/assets/images/hotels/kempinski_suite2.webp'
         ],
-        rating: '★ 4.96',
+        rating: '4.96',
         reviewsCount: 164,
         description: 'European luxury meets Kenyan warmth on Chiromo Road, renowned for its palm-lined pool deck, grand marble atrium, Italian fine dining, and serene Kempinski The Spa.',
         amenities: ['Kempinski Spa', 'Palm-Lined Pool', 'Italian Fine Dining', 'Executive Club', 'Helipad Access'],
@@ -435,7 +435,7 @@
           '/assets/images/hotels/sankara_club1.webp',
           '/assets/images/hotels/sankara_sup3.webp'
         ],
-        rating: '★ 4.93',
+        rating: '4.93',
         reviewsCount: 112,
         description: 'Contemporary art-filled luxury hotel in Westlands featuring walnut-and-Carrara marble suites, sculptural soaking tubs, champagne bar, and award-winning steakhouse.',
         amenities: ['Rooftop Pool', 'Champagne Bar', 'Art Gallery', '24h Gym', 'Concierge'],
@@ -478,7 +478,7 @@
           '/assets/images/hotels/swahili_ocean2.webp',
           '/assets/images/hotels/swahili_pent_bed.webp'
         ],
-        rating: '★ 4.97',
+        rating: '4.97',
         reviewsCount: 151,
         description: 'Iconic 5-star coastal resort blending Swahili architectural elegance with ocean-view infinity pools, turquoise marble suites, and direct access onto Diani’s white sands.',
         amenities: ['Private Beach', 'Oceanfront Pool', 'Coastal Spa', 'Water Sports', 'Seafood Grill'],
@@ -522,7 +522,7 @@
           '/assets/images/hotels/enashipai_lounge2.webp',
           '/assets/images/hotels/enashipai_spa2.webp'
         ],
-        rating: '★ 4.92',
+        rating: '4.92',
         reviewsCount: 89,
         description: 'Lush lakeside sanctuary on the shores of Lake Naivasha with the award-winning Siyara Spa, sunlit forest-glass dining pavilions, freestanding soaking tubs, and private cottages.',
         amenities: ['Lakefront Access', 'Siyara Spa', 'Heated Pool', 'Private Cottages', 'Kids Club'],
@@ -565,7 +565,7 @@
           '/assets/images/hotels/fairmont_suite2.webp',
           '/assets/images/hotels/fairmont_cottage3.webp'
         ],
-        rating: '★ 4.98',
+        rating: '4.98',
         reviewsCount: 136,
         description: 'Legendary highland retreat set across 100 acres of landscaped gardens at the foot of Mount Kenya with botanical safari lounges, heritage dining salons, and wood-burning fireplace cottages.',
         amenities: ['Mount Kenya Views', 'Horseback Riding', 'Golf Course', 'Fireplace Lounges', 'Helipad'],
@@ -614,7 +614,7 @@
             name: p.name,
             area: [p.area, p.city].filter(Boolean).join(', '),
             image: p.cover_image_url || '/assets/images/hotels/jwm_deluxe_1.webp',
-            rating: `★ ${p.rating || '5.0'}`,
+            rating: `${p.rating || '5.0'}`,
             rooms: [{ name: 'Standard Suite', kes: Number(p.price_per_night_kes) || 19500, specs: `${p.bedrooms || 1} Bed • ${p.bathrooms || 1} Bath` }]
           }));
       }
@@ -630,7 +630,7 @@
           area: dh.area || dh.city || 'Nairobi',
           image: dh.cover_image_url || '/assets/images/hotels/jw_marriott_day.webp',
           gallery: Array.isArray(dh.gallery_urls) && dh.gallery_urls.length ? dh.gallery_urls : [dh.cover_image_url || '/assets/images/hotels/jw_marriott_night.webp'],
-          rating: `★ ${dh.rating || '4.98'}`,
+          rating: `${dh.rating || '4.98'}`,
           reviewsCount: dh.reviews_count || 48,
           description: dh.description,
           amenities: Array.isArray(dh.amenities) ? dh.amenities : ['Verified Partner', 'Direct Concierge'],
@@ -714,11 +714,11 @@
 
           <div class="hotel-detail-header">
             <div>
-              <div style="font-size:0.76rem; font-weight:700; color:#8C6436; text-transform:uppercase; letter-spacing:0.08em;">✦ VERIFIED LUXEA PARTNER HOTEL • ${h.area}</div>
+              <div style="font-size:0.76rem; font-weight:700; color:#8C6436; text-transform:uppercase; letter-spacing:0.08em;">VERIFIED LUXEA PARTNER HOTEL • ${h.area}</div>
               <h1 style="font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,3vw,2.7rem); margin:6px 0 8px;">${h.name}</h1>
               <p style="margin:0; max-width:720px; font-size:0.94rem; color:#604D42; line-height:1.6;">${h.description || 'Verified luxury hotel partner with curated suites and direct concierge reservation.'}</p>
               <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
-                ${(h.amenities || ['Verified Partner', 'Direct Concierge']).map(a => `<span style="padding:5px 12px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(178,135,86,0.28); font-size:0.76rem; font-weight:600; color:#4A342A;">✓ ${a}</span>`).join('')}
+                ${(h.amenities || ['Verified Partner', 'Direct Concierge']).map(a => `<span style="padding:5px 12px; border-radius:999px; background:#FFFFFF; border:1px solid rgba(178,135,86,0.28); font-size:0.76rem; font-weight:600; color:#4A342A;">${a}</span>`).join('')}
               </div>
             </div>
             <div style="text-align:right; background:#FFFFFF; padding:16px 20px; border-radius:16px; border:1px solid rgba(178,135,86,0.24);">
@@ -815,7 +815,7 @@
               <div id="hrModalHotel" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#8C6436;">HOTEL</div>
               <h3 id="hrModalRoom" style="margin:3px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:#241812;">Suite</h3>
             </div>
-            <button type="button" id="hrCloseBtn" style="background:#F9F6F0;border:1px solid rgba(178,135,86,0.25);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>
+            <button type="button" id="hrCloseBtn" style="background:#F9F6F0;border:1px solid rgba(178,135,86,0.25);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;"></button>
           </div>
           <form id="hrBookingForm" style="display:flex;flex-direction:column;gap:12px;">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">

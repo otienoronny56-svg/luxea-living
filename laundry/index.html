@@ -46,7 +46,7 @@
 
       <div class="header-actions">
         <button type="button" class="btn btn-outline btn-sm" id="openCreateOrderBtn">
-          <span>🧺 Request Pickup</span>
+          <span>Request Pickup</span>
         </button>
       </div>
     </div>
@@ -58,7 +58,7 @@
     <div class="laundry-hero-banner">
       <div class="laundry-hero-info">
         <span style="display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-camel-light); font-weight: 700; margin-bottom: 6px;">
-          ✦ LUXEA CONCIERGE VALET SERVICES
+          LUXEA CONCIERGE VALET SERVICES
         </span>
         <h1>Valet Laundry &amp; Linen Care</h1>
         <p>
@@ -74,12 +74,12 @@
 
     <!-- Mode Switcher Tabs (For Customers & Guests) -->
     <div class="laundry-mode-nav">
-      <button type="button" class="laundry-mode-tab active" data-mode="browse">🧺 Browse Providers</button>
+      <button type="button" class="laundry-mode-tab active" data-mode="browse">Browse Providers</button>
       <button type="button" class="laundry-mode-tab" data-mode="my_orders">
-        📦 Track My Orders <span id="myOrdersCountBadge" class="filter-badge-count" style="display: none; margin-left: 4px;">0</span>
+        Track My Orders <span id="myOrdersCountBadge" class="filter-badge-count" style="display: none; margin-left: 4px;">0</span>
       </button>
       <button type="button" class="laundry-mode-tab" id="partnerPortalTabBtn" data-mode="dashboard" style="display: none;">
-        💼 Partner Workspace
+        Partner Workspace
       </button>
     </div>
 
@@ -95,7 +95,7 @@
             type="text" 
             id="providerSearchInput" 
             class="form-control" 
-            placeholder="🔍 Search providers by name or neighborhood (e.g. Westlands, Kilimani, Ruaka)..."
+            placeholder="Search providers by name or neighborhood (e.g. Westlands, Kilimani, Ruaka)..."
             style="flex: 1; min-width: 260px;"
           >
         </div>
@@ -117,9 +117,9 @@
       <div class="lux-layout-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
         <span style="font-size:0.84rem; color:#604D42; font-weight:600;">Verified Fabric Care &amp; Linen Valets</span>
         <div class="lux-layout-switcher" role="group" aria-label="Choose laundry layout">
-          <button type="button" class="lux-layout-btn active" data-laundry-layout="bento">✦ Bento</button>
+          <button type="button" class="lux-layout-btn active" data-laundry-layout="bento">Bento</button>
           <button type="button" class="lux-layout-btn" data-laundry-layout="grid">⊞ Grid</button>
-          <button type="button" class="lux-layout-btn" data-laundry-layout="list">☰ Showcase</button>
+          <button type="button" class="lux-layout-btn" data-laundry-layout="list">Showcase</button>
         </div>
       </div>
 
@@ -143,14 +143,14 @@
           </select>
           <select id="lfKind" class="form-control">
             <option value="review">⭐ Positive / Review</option>
-            <option value="complaint">⚠️ Report Issue</option>
+            <option value="complaint">Report Issue</option>
           </select>
           <select id="lfRating" class="form-control">
-            <option value="5">★★★★★ (5)</option>
-            <option value="4">★★★★ (4)</option>
-            <option value="3">★★★ (3)</option>
-            <option value="2">★★ (2)</option>
-            <option value="1">★ (1)</option>
+            <option value="5">(5)</option>
+            <option value="4">(4)</option>
+            <option value="3">(3)</option>
+            <option value="2">(2)</option>
+            <option value="1">(1)</option>
           </select>
           <input type="text" id="lfName" class="form-control" placeholder="Your name *" required>
           <input type="text" id="lfComment" class="form-control" placeholder="Comment or issue *" required style="grid-column: 1 / -1;">
@@ -191,7 +191,7 @@
         <!-- Left Sidebar Navigation -->
         <aside class="partner-sidebar" aria-label="Partner Workspace Navigation">
           <div class="partner-sidebar-brand">
-            <div class="partner-sidebar-avatar" id="partnerSidebarAvatar">🧺</div>
+            <div class="partner-sidebar-avatar" id="partnerSidebarAvatar"></div>
             <div style="min-width:0;">
               <strong id="partnerDisplayName" style="display:block;font-size:0.98rem;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Valet Service Partner</strong>
               <span id="partnerDisplayRef" style="font-family:monospace;font-size:0.72rem;color:#E2C49A;letter-spacing:0.04em;">LXL-2026-ACTIVE</span>
@@ -201,20 +201,20 @@
 
           <nav class="partner-nav-list">
             <button type="button" class="partner-nav-item active" data-ws-tab="overview">
-              <span>📊</span><span>Overview</span>
+              <span></span><span>Overview</span>
             </button>
             <button type="button" class="partner-nav-item" data-ws-tab="orders">
-              <span>📦</span><span>Orders &amp; Requests</span>
+              <span></span><span>Orders &amp; Requests</span>
               <span class="partner-nav-badge" id="navPendingBadge" style="display:none;">0</span>
             </button>
             <button type="button" class="partner-nav-item" data-ws-tab="revenue">
-              <span>💰</span><span>Revenue &amp; Payouts</span>
+              <span></span><span>Revenue &amp; Payouts</span>
             </button>
             <button type="button" class="partner-nav-item" data-ws-tab="profile">
-              <span>🏪</span><span>Profile, Rates &amp; Media</span>
+              <span></span><span>Profile, Rates &amp; Media</span>
             </button>
             <button type="button" class="partner-nav-item" data-ws-tab="security">
-              <span>🔒</span><span>Security &amp; 2FA</span>
+              <span></span><span>Security &amp; 2FA</span>
             </button>
           </nav>
 
@@ -223,7 +223,7 @@
               <span>←</span><span>Customer View</span>
             </button>
             <button type="button" class="partner-nav-item danger" id="logoutLaundryBtn">
-              <span>🚪</span><span>Sign Out</span>
+              <span></span><span>Sign Out</span>
             </button>
           </div>
         </aside>
@@ -255,7 +255,7 @@
                 <div class="laundry-stat-label">Completed Revenue</div>
               </div>
               <div class="laundry-stat-box">
-                <div class="laundry-stat-num" id="statPartnerRating">★ 5.0</div>
+                <div class="laundry-stat-num" id="statPartnerRating">5.0</div>
                 <div class="laundry-stat-label">Client Rating</div>
               </div>
             </div>
@@ -264,15 +264,15 @@
               <h3 style="margin:0 0 12px;font-family:var(--font-serif);font-size:1.35rem;">Quick Actions</h3>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
                 <button type="button" class="ws-quick-tile" data-ws-jump="orders">
-                  <strong>📦 Accept / Deny Requests</strong>
+                  <strong>Accept / Deny Requests</strong>
                   <small>Review incoming pickup jobs</small>
                 </button>
                 <button type="button" class="ws-quick-tile" data-ws-jump="profile">
-                  <strong>🖼️ Update Logo &amp; Rates</strong>
+                  <strong>Update Logo &amp; Rates</strong>
                   <small>Edit kg/duvet pricing &amp; photos</small>
                 </button>
                 <button type="button" class="ws-quick-tile" data-ws-jump="security">
-                  <strong>🔐 Security &amp; 2FA Setup</strong>
+                  <strong>Security &amp; 2FA Setup</strong>
                   <small>Email, password &amp; authenticator</small>
                 </button>
               </div>
@@ -412,7 +412,7 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;">
               <!-- Update Email -->
               <div class="laundry-card">
-                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">📧 Update Login Email</h3>
+                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">Update Login Email</h3>
                 <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Current email: <strong id="wsCurrentEmail">—</strong></p>
                 <form id="wsUpdateEmailForm" style="display:flex;flex-direction:column;gap:12px;">
                   <input type="email" id="wsNewEmailInput" class="form-control" placeholder="Enter new email address" required>
@@ -422,7 +422,7 @@
 
               <!-- Change / Reset Password -->
               <div class="laundry-card">
-                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">🔑 Password Management</h3>
+                <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.3rem;">Password Management</h3>
                 <p style="font-size:0.82rem;color:var(--color-cocoa);margin:0 0 14px;">Set a new password directly or send a recovery link to your email.</p>
                 <form id="wsUpdatePasswordForm" style="display:flex;flex-direction:column;gap:12px;">
                   <input type="password" id="wsNewPasswordInput" class="form-control" placeholder="New password (min 8 characters)" minlength="8" required>
@@ -437,7 +437,7 @@
               <div class="laundry-card" style="grid-column:1 / -1;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
                   <div>
-                    <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.35rem;">🛡️ Two-Factor Authentication (2FA)</h3>
+                    <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.35rem;">Two-Factor Authentication (2FA)</h3>
                     <p style="font-size:0.84rem;color:var(--color-cocoa);margin:0;">Protect your partner workspace with an authenticator app (Google Authenticator, Authy, or 1Password).</p>
                   </div>
                   <span id="ws2faStatusBadge" style="padding:5px 12px;border-radius:999px;font-size:0.76rem;font-weight:700;background:#FEF3C7;color:#92400E;">Checking 2FA...</span>
@@ -472,7 +472,7 @@
     <div id="laundryRegisterView" class="hidden">
       <div class="laundry-card">
         <div style="display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--color-camel-dark); background: var(--color-linen); padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;">
-          ✦ PARTNER ONBOARDING (INVITATION ACCESS)
+          PARTNER ONBOARDING (INVITATION ACCESS)
         </div>
         <h2>Register as a Laundry Service Provider</h2>
         <p class="card-sub">
@@ -609,7 +609,7 @@
         
         <!-- Pre-selected provider banner (if clicked 'Book with this partner') -->
         <div id="modalAssignedProviderNote" class="hidden" style="background: var(--color-linen-light); padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 0.85rem; color: var(--color-espresso); border: 1px solid var(--color-khaki-light); display: flex; align-items: center; gap: 8px;">
-          <span>🧺 Selected Provider:</span>
+          <span>Selected Provider:</span>
           <strong id="modalAssignedProviderName" style="color: var(--color-camel-dark);">Spotless Valet</strong>
         </div>
 
@@ -628,8 +628,8 @@
           <div class="form-group">
             <label class="form-label" for="ordType">Order Type *</label>
             <select id="ordType" class="form-control" required>
-              <option value="guest_valet">✨ Guest Valet (Personal clothes)</option>
-              <option value="host_turnover">🏡 Host Turnover (Bed linens &amp; towels)</option>
+              <option value="guest_valet">Guest Valet (Personal clothes)</option>
+              <option value="host_turnover">Host Turnover (Bed linens &amp; towels)</option>
             </select>
           </div>
           <div class="form-group">
@@ -921,7 +921,7 @@
             const revMpesa = document.getElementById('revMpesaNumber');
             if (revMpesa) revMpesa.textContent = activePartner.mpesa_number || activePartner.phone || 'Not set';
             const ratingEl = document.getElementById('statPartnerRating');
-            if (ratingEl) ratingEl.textContent = `★ ${activePartner.rating || '5.0'}`;
+            if (ratingEl) ratingEl.textContent = `${activePartner.rating || '5.0'}`;
             const av = document.getElementById('partnerSidebarAvatar');
             if (av && activePartner.logo_url) {
               av.innerHTML = `<img src="${activePartner.logo_url}" alt="Logo">`;
@@ -947,7 +947,7 @@
           const disableBtn = document.getElementById('wsDisable2faBtn');
           if (verifiedTotp) {
             enrolledFactorId = verifiedTotp.id;
-            if (badge) { badge.textContent = '✓ 2FA Active'; badge.style.background = '#DCFCE7'; badge.style.color = '#166534'; }
+            if (badge) { badge.textContent = '2FA Active'; badge.style.background = '#DCFCE7'; badge.style.color = '#166534'; }
             enableBtn?.classList.add('hidden');
             disableBtn?.classList.remove('hidden');
           } else {
@@ -1006,7 +1006,7 @@
 
         const res = await window.LuxeaDB.updateLaundryPartner(activePartner.id, updates);
         if (window.showToast) {
-          window.showToast(res?.success ? '✅ Business profile, rates & media updated!' : `Update failed: ${res?.error || 'Try again'}`);
+          window.showToast(res?.success ? 'Business profile, rates & media updated!' : `Update failed: ${res?.error || 'Try again'}`);
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Save Business Profile & Rates'; }
         hydrateWorkspaceData();
@@ -1020,7 +1020,7 @@
         if (!client || !newEmail) return;
         const { error } = await client.auth.updateUser({ email: newEmail });
         if (window.showToast) {
-          window.showToast(error ? `❌ ${error.message}` : '✅ Confirmation link sent to your new email!');
+          window.showToast(error ? `${error.message}` : 'Confirmation link sent to your new email!');
         }
       });
 
@@ -1032,7 +1032,7 @@
         if (!client || newPassword.length < 8) return;
         const { error } = await client.auth.updateUser({ password: newPassword });
         if (window.showToast) {
-          window.showToast(error ? `❌ ${error.message}` : '✅ Password updated successfully!');
+          window.showToast(error ? `${error.message}` : 'Password updated successfully!');
         }
         if (!error) document.getElementById('wsNewPasswordInput').value = '';
       });
@@ -1044,7 +1044,7 @@
         if (!client || !email || email === '—') return;
         const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + '/laundry?partner=dashboard' });
         if (window.showToast) {
-          window.showToast(error ? `❌ ${error.message}` : `✅ Password reset link sent to ${email}`);
+          window.showToast(error ? `${error.message}` : `Password reset link sent to ${email}`);
         }
       });
 
@@ -1054,7 +1054,7 @@
         if (!client) return;
         const { data, error } = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Luxea Partner Authenticator' });
         if (error) {
-          if (window.showToast) window.showToast(`❌ 2FA setup error: ${error.message}`);
+          if (window.showToast) window.showToast(`2FA setup error: ${error.message}`);
           return;
         }
         enrolledFactorId = data.id;
@@ -1070,11 +1070,11 @@
         if (!client || !enrolledFactorId || !code) return;
         const { error } = await client.auth.mfa.challengeAndVerify({ factorId: enrolledFactorId, code });
         if (error) {
-          if (window.showToast) window.showToast(`❌ Invalid code: ${error.message}`);
+          if (window.showToast) window.showToast(`Invalid code: ${error.message}`);
           return;
         }
         document.getElementById('ws2faEnrollBox')?.classList.add('hidden');
-        if (window.showToast) window.showToast('✅ Two-Factor Authentication is now active!');
+        if (window.showToast) window.showToast('Two-Factor Authentication is now active!');
         hydrateWorkspaceData();
       });
 
@@ -1084,7 +1084,7 @@
         if (!client || !enrolledFactorId) return;
         const { error } = await client.auth.mfa.unenroll({ factorId: enrolledFactorId });
         if (window.showToast) {
-          window.showToast(error ? `❌ ${error.message}` : '2FA has been disabled.');
+          window.showToast(error ? `${error.message}` : '2FA has been disabled.');
         }
         enrolledFactorId = null;
         hydrateWorkspaceData();

@@ -119,7 +119,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
       permBanner.id = 'locationPermBanner';
       permBanner.innerHTML = `
         <div class="perm-banner-left">
-          <span class="perm-icon">📍</span>
+          <span class="perm-icon"></span>
           <div>
             <strong class="perm-title">Find luxury stays near you</strong>
             <p class="perm-desc">Enable location to discover boutique hotels, villas &amp; airbnbs nearest to your current spot.</p>
@@ -211,7 +211,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
     if (!renderedAny && (!userCoords || activeLocationFilter !== 'near_me')) {
       container.innerHTML += `
         <div class="empty-filter-state">
-          <div style="font-size: 2rem; margin-bottom: 8px;">🏡</div>
+          <div style="font-size: 2rem; margin-bottom: 8px;"></div>
           <p style="font-size: 1rem; font-weight: 600; color: var(--color-espresso); margin-bottom: 6px;">No stays found for this combination</p>
           <p style="font-size: 0.82rem; color: var(--color-cocoa); margin-bottom: 16px;">Try clearing filters or exploring all locations across Kenya.</p>
           <button class="btn btn-primary btn-sm" id="resetFiltersBtn">Reset All Filters</button>
@@ -293,7 +293,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
           <a href="/stays/?id=${item.id}" class="shelf-hero-main-wrap">
             <img src="${gallery[0]}" alt="${item.name}" class="shelf-hero-main-img" loading="lazy">
             <span class="guest-favorite-badge ${isAvail ? '' : 'badge-unavailable'}">
-              ${isAvail ? `✦ ${item.propertyTypeName || 'Verified Residence'} • ${gallery.length} Angles` : '🚫 Dates Blocked'}
+              ${isAvail ? `${item.propertyTypeName || 'Verified Residence'} • ${gallery.length} Angles` : 'Dates Blocked'}
             </span>
           </a>
           ${thumbAngles.length > 1 ? `
@@ -308,18 +308,18 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
         </div>
         <div class="shelf-hero-info-col">
           <div>
-            <div class="shelf-hero-eyebrow">✦ SIGNATURE ESCAPE • ${item.city}</div>
+            <div class="shelf-hero-eyebrow">SIGNATURE ESCAPE • ${item.city}</div>
             <h3 class="shelf-hero-title">${item.name}</h3>
             <div class="shelf-hero-specs">${item.specs || `${item.propertyTypeName} • ${item.city}`} &nbsp;•&nbsp; ${item.rating}</div>
           </div>
           <p class="shelf-hero-desc">${item.description || 'Verified luxury residence with curated multi-angle photography and direct Luxea concierge support.'}</p>
           <div class="shelf-hero-amenities">
-            ${amenities.map(a => `<span class="shelf-hero-amenity-pill">✓ ${a}</span>`).join('')}
+            ${amenities.map(a => `<span class="shelf-hero-amenity-pill">${a}</span>`).join('')}
           </div>
           <div class="shelf-hero-footer">
             <div>
               <div class="shelf-hero-price price-num" data-usd="${item.usdPrice}" data-kes="${item.kesPrice}">KSh ${(item.kesPrice).toLocaleString()} <small>/ night</small></div>
-              ${item.distanceKm !== undefined && userCoords ? `<div class="shelf-dist-pill">📍 ${item.distanceKm.toFixed(1)} km from you</div>` : ''}
+              ${item.distanceKm !== undefined && userCoords ? `<div class="shelf-dist-pill">${item.distanceKm.toFixed(1)} km from you</div>` : ''}
             </div>
             <div class="shelf-hero-cta-group">
               <a href="/stays/?id=${item.id}" class="btn btn-primary btn-sm">Explore &amp; Reserve &rarr;</a>
@@ -369,7 +369,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
             </div>
           ` : ''}
           <span class="guest-favorite-badge ${isAvail ? '' : 'badge-unavailable'}">
-            ${isAvail ? (item.propertyTypeName || 'Verified') : '🚫 Dates Blocked'}
+            ${isAvail ? (item.propertyTypeName || 'Verified') : 'Dates Blocked'}
           </span>
           <button class="shelf-heart-btn" aria-label="Save to wishlist" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('active')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -382,7 +382,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
             <span class="shelf-price price-num" data-usd="${item.usdPrice}" data-kes="${item.kesPrice}">KSh ${(item.kesPrice).toLocaleString()}<small> / night</small></span>
             <span class="shelf-rating">${item.rating.split(' ')[0]} ${item.rating.split(' ')[1]}</span>
           </div>
-          ${item.distanceKm !== undefined && userCoords ? `<div class="shelf-dist-pill">📍 ${item.distanceKm.toFixed(1)} km from you</div>` : ''}
+          ${item.distanceKm !== undefined && userCoords ? `<div class="shelf-dist-pill">${item.distanceKm.toFixed(1)} km from you</div>` : ''}
         </div>
       `;
 
@@ -474,7 +474,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
         ? {
             tag: 'LOCAL VALET PARTNER • ROYSAMBU',
             name: 'Safari Sparkle Express Laundromat',
-            meta: 'From KSh 220/kg • ★ 4.9 • Doorstep Pickup',
+            meta: 'From KSh 220/kg • 4.9 • Doorstep Pickup',
             img: '/assets/images/laundry/safari_washers.webp',
             href: '/laundry/',
             cta: 'Book Roysambu Pickup →'
@@ -483,7 +483,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
           ? {
               tag: '5-STAR COASTAL PARTNER • DIANI',
               name: 'Swahili Beach Resort',
-              meta: 'From KSh 38,000/night • ★ 4.97 • Oceanfront',
+              meta: 'From KSh 38,000/night • 4.97 • Oceanfront',
               img: '/assets/images/hotels/swahili_pool_ocean.webp',
               href: '/hotels/?hotel=hotel-swahili-beach-diani',
               cta: 'Explore Swahili Beach →'
@@ -492,7 +492,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
             ? {
                 tag: 'LOCAL VALET PARTNER • KAREN',
                 name: 'Prestige Fabric & Villa Valet',
-                meta: 'From KSh 280/kg • ★ 5.0 • White-Glove Care',
+                meta: 'From KSh 280/kg • 5.0 • White-Glove Care',
                 img: '/assets/images/laundry/prestige_shelves.webp',
                 href: '/laundry/',
                 cta: 'Book Karen Valet →'
@@ -500,7 +500,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
             : {
                 tag: '5-STAR PARTNER • WESTLANDS',
                 name: 'JW Marriott Hotel Nairobi',
-                meta: 'From KSh 34,500/night • ★ 4.98 • 3 Suite Tiers',
+                meta: 'From KSh 34,500/night • 4.98 • 3 Suite Tiers',
                 img: '/assets/images/hotels/jw_marriott_day.webp',
                 href: '/hotels/?hotel=hotel-jw-marriott',
                 cta: 'View Hotel Suites →'
@@ -532,7 +532,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
                 <span>Avg. nightly rate</span>
               </div>
               <div class="shelf-ctx-metric">
-                <strong>★ ${avgRating}</strong>
+                <strong>${avgRating}</strong>
                 <span>Verified guest rating</span>
               </div>
               <div class="shelf-ctx-metric">
@@ -553,7 +553,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
         <!-- Slide 1: Local Cross-Pillar Partner Spotlight -->
         <div class="shelf-ctx-slide" data-slide-idx="1">
           <div>
-            <div class="shelf-context-eyebrow">✦ ${localSpotlight.tag}</div>
+            <div class="shelf-context-eyebrow">${localSpotlight.tag}</div>
             <h3 class="shelf-context-title">Pair Your Stay Locally</h3>
             <div class="shelf-ctx-partner-row">
               <img src="${localSpotlight.img}" alt="${localSpotlight.name}" class="shelf-ctx-partner-thumb" loading="lazy">
@@ -572,7 +572,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
         <!-- Slide 2: Live Dynamic Host Earnings Estimator -->
         <div class="shelf-ctx-slide" data-slide-idx="2">
           <div>
-            <div class="shelf-context-eyebrow">✦ LIVE HOST EARNINGS • ${areaName.toUpperCase()}</div>
+            <div class="shelf-context-eyebrow">LIVE HOST EARNINGS • ${areaName.toUpperCase()}</div>
             <h3 class="shelf-context-title">~KSh ${estMonthlyKes.toLocaleString()} / mo</h3>
             <p class="shelf-context-desc">
               Estimated monthly payout for a verified home in ${areaName} at 60% occupancy (based on today's KSh ${avgKes.toLocaleString()}/night average) with automated M-Pesa settlements.
@@ -713,7 +713,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
 
   // Supabase Realtime: Re-render landing sections when host toggles availability
   window.addEventListener('luxea:property_updated', () => {
-    console.log('⚡ NearbyStays Realtime refresh triggered');
+    console.log('NearbyStays Realtime refresh triggered');
     renderAllSections();
   });
 }
