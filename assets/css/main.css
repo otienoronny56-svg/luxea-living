@@ -341,6 +341,32 @@ html, body {
   .desktop-nav {
     display: none;
   }
+  .nav-container {
+    height: 58px;
+    gap: 8px;
+  }
+  .brand-monogram {
+    width: 32px;
+    height: 32px;
+    font-size: 1.15rem;
+  }
+  .brand-name {
+    font-size: 1.25rem;
+  }
+  .header-actions {
+    gap: 8px;
+    min-width: 0;
+  }
+  /* Hide redundant top-bar primary CTA on mobile so currency & auth pills never clip off-screen */
+  .header-actions > a.btn,
+  .header-actions > #openCreateOrderBtn {
+    display: none !important;
+  }
+  .header-actions .currency-toggle,
+  .header-actions select {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
   .mobile-bottom-nav {
     display: flex;
   }

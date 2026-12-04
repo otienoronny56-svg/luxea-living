@@ -629,6 +629,10 @@
   position: absolute;
   top: 10px;
   left: 10px;
+  max-width: calc(100% - 54px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(4px);
   padding: 4px 10px;
@@ -1149,27 +1153,169 @@
     gap: 22px;
   }
 
-  /* 5+ items: Airbnb-style single-row horizontal rail (zero orphan rows!) */
+  /* 5+ items on Laptops/Desktops: ZERO horizontal scrolling! Pure Balanced 12-Col Bento Grid */
   .shelf-cards-scroll.shelf-mode-rail {
-    display: flex;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
     gap: 22px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    padding-bottom: 8px;
+    overflow: visible;
+    padding-bottom: 0;
   }
   .shelf-cards-scroll.shelf-mode-rail .shelf-card {
-    flex: 0 0 calc((100% - 66px) / 4.18);
-    width: auto;
-    scroll-snap-align: start;
+    flex: none;
+    width: 100%;
+    grid-column: span 3;
   }
-  .shelf-cards-scroll.shelf-mode-rail .shelf-card-thumb {
-    height: 225px;
+  /* 5-item Bento (e.g. Ruaka & Westlands): Row 1 = 6+3+3 (12), Row 2 = 6+6 (12) -> ZERO orphans! */
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(1) { grid-column: span 6; }
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(2),
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(3) { grid-column: span 3; }
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(4),
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(5) { grid-column: span 6; }
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(1) .shelf-card-thumb,
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(4) .shelf-card-thumb,
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(5) .shelf-card-thumb {
+    height: 255px;
   }
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(2) .shelf-card-thumb,
+  .shelf-cards-scroll.shelf-mode-rail[data-count="5"] .shelf-card:nth-child(3) .shelf-card-thumb {
+    height: 255px;
+  }
+  /* 6-item Bento: clean 3+3 (span 4 each) */
+  .shelf-cards-scroll.shelf-mode-rail[data-count="6"] .shelf-card { grid-column: span 4; }
+  .shelf-cards-scroll.shelf-mode-rail[data-count="6"] .shelf-card-thumb { height: 245px; }
+  /* 7-item Bento: Row 1 = 4 cards (span 3), Row 2 = 3 cards (span 4) */
+  .shelf-cards-scroll.shelf-mode-rail[data-count="7"] .shelf-card:nth-child(n+5) { grid-column: span 4; }
+  /* Laptops never need horizontal rail scroll buttons */
   .shelf-has-rail .shelf-rail-nav-btn {
-    display: inline-flex;
+    display: none;
   }
+}
+
+/* Dynamic Contextual Card Live Slide Engine */
+.shelf-ctx-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shelf-ctx-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #E2C49A;
+}
+
+.shelf-ctx-live-dot::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+
+.shelf-ctx-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 3;
+}
+
+.shelf-ctx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.shelf-ctx-dot.active {
+  width: 18px;
+  background: #E2C49A;
+}
+
+.shelf-ctx-slide {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+  animation: ctxFadeIn 0.35s ease;
+}
+
+.shelf-ctx-slide.active {
+  display: flex;
+}
+
+@keyframes ctxFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.shelf-ctx-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.shelf-ctx-metric {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 196, 154, 0.18);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.shelf-ctx-metric strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.shelf-ctx-metric span {
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.shelf-ctx-partner-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(226, 196, 154, 0.2);
+  border-radius: 14px;
+  padding: 10px;
+  margin-top: 6px;
+}
+
+.shelf-ctx-partner-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.shelf-ctx-partner-meta strong {
+  display: block;
+  font-size: 0.88rem;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.shelf-ctx-partner-meta span {
+  font-size: 0.74rem;
+  color: #E2C49A;
 }
 
 
