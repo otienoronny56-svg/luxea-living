@@ -1318,7 +1318,11 @@ body.detail-open .stays-page-wrap {
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 18px !important;
   }
-  .browse-feed.layout-bento .browse-card:first-child {
+  .browse-feed.layout-bento .browse-card:first-child,
+  .browse-feed.layout-bento .browse-card:nth-child(even):last-child {
+    grid-column: span 2;
+  }
+  .browse-feed.layout-grid .browse-card:nth-child(odd):last-child {
     grid-column: span 2;
   }
 }

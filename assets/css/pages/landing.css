@@ -1171,3 +1171,269 @@
     display: inline-flex;
   }
 }
+
+
+/* =========================================================================
+   NUCLEAR MOBILE, TABLET & FOLDABLE RESPONSIVE ENGINE
+   Covers: Cover Screens (<=360px), Phones (<600px), Tablets & Foldables (600–991px)
+   ========================================================================= */
+
+/* Phones (< 600px): Full-bleed edge-to-edge + native horizontal snap-carousels */
+@media (max-width: 599px) {
+  .landing-content {
+    max-width: 100%;
+    padding: 12px 14px 96px;
+  }
+
+  .mobile-hero-banner {
+    height: 270px;
+    border-radius: 22px;
+    margin-bottom: 18px;
+  }
+
+  .hero-overlay {
+    padding: 22px 18px;
+  }
+
+  .hero-title-clean {
+    font-size: 1.95rem;
+    line-height: 1.1;
+  }
+
+  .hero-subtitle-clean {
+    font-size: 0.86rem;
+  }
+
+  .location-shelf-section {
+    margin-bottom: 28px;
+  }
+
+  .shelf-title {
+    font-size: 1.18rem;
+  }
+
+  /* Mode 1 (Single Villa): Edge-to-edge editorial with 4 tap-to-swap angles */
+  .shelf-cards-scroll.shelf-mode-1 {
+    display: block;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .shelf-hero-editorial {
+    padding: 12px;
+    border-radius: 20px;
+    gap: 14px;
+  }
+  .shelf-hero-main-wrap {
+    height: 230px;
+    border-radius: 15px;
+  }
+  .shelf-hero-angles {
+    gap: 7px;
+  }
+  .shelf-hero-angle-btn {
+    height: 58px;
+    border-radius: 10px;
+  }
+  .shelf-hero-cta-group {
+    width: 100%;
+  }
+  .shelf-hero-cta-group .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 42px;
+  }
+
+  /* Mode 2 (2 items): 2-column symmetric grid + full-width contextual card below */
+  .shelf-cards-scroll.shelf-mode-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card-thumb {
+    height: 155px;
+    border-radius: 15px;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-context-card {
+    grid-column: 1 / -1;
+    min-height: auto;
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  /* Mode 3, 4, Rail (3+ items): Lush Airbnb-style 78vw snap-carousel with 22% next-card peek */
+  .shelf-cards-scroll.shelf-mode-3,
+  .shelf-cards-scroll.shelf-mode-4,
+  .shelf-cards-scroll.shelf-mode-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    padding-bottom: 6px;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card,
+  .shelf-cards-scroll.shelf-mode-4 .shelf-card,
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card {
+    flex: 0 0 78vw;
+    max-width: 310px;
+    scroll-snap-align: start;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card-thumb,
+  .shelf-cards-scroll.shelf-mode-4 .shelf-card-thumb,
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card-thumb {
+    height: 210px;
+    border-radius: 18px;
+  }
+
+  /* Host callout stacks gracefully on phones */
+  .featured-area-card {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding: 14px;
+    gap: 12px;
+  }
+  .featured-area-thumb {
+    width: 100%;
+    height: 165px;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .featured-area-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Ultra-narrow foldable cover screens (<= 360px) */
+@media (max-width: 360px) {
+  .mobile-hero-banner {
+    height: 230px;
+  }
+  .hero-title-clean {
+    font-size: 1.65rem;
+  }
+  .shelf-cards-scroll.shelf-mode-2 {
+    grid-template-columns: 1fr;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card-thumb {
+    height: 195px;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card,
+  .shelf-cards-scroll.shelf-mode-4 .shelf-card,
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card {
+    flex: 0 0 86vw;
+  }
+}
+
+/* Tablets & Unfolded Foldables (600px – 991px): Eliminate 600px center trap! */
+@media (min-width: 600px) and (max-width: 991px) {
+  .landing-content {
+    max-width: min(100%, 96vw);
+    padding: 20px 24px 96px;
+  }
+
+  .mobile-hero-banner {
+    height: 280px;
+    border-radius: 24px;
+  }
+
+  /* Mode 1: Split editorial 1.25fr 1fr */
+  .shelf-cards-scroll.shelf-mode-1 {
+    display: block;
+    overflow: visible;
+  }
+  .shelf-hero-editorial {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    padding: 18px;
+  }
+  .shelf-hero-main-wrap {
+    height: 300px;
+  }
+
+  /* Mode 2: 2 cards on Row 1 + sleek full-width horizontal Contextual Banner on Row 2 */
+  .shelf-cards-scroll.shelf-mode-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    overflow: visible;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card {
+    flex: none;
+    width: 100%;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card-thumb {
+    height: 225px;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-context-card {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    min-height: auto;
+    padding: 20px 24px;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-context-actions {
+    flex-shrink: 0;
+    min-width: 220px;
+  }
+
+  /* Mode 3: 3-col edge-to-edge */
+  .shelf-cards-scroll.shelf-mode-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    overflow: visible;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card {
+    flex: none;
+    width: 100%;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card-thumb {
+    height: 195px;
+  }
+
+  /* Mode 4: Balanced 2x2 grid (zero dead space) */
+  .shelf-cards-scroll.shelf-mode-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    overflow: visible;
+  }
+  .shelf-cards-scroll.shelf-mode-4 .shelf-card {
+    flex: none;
+    width: 100%;
+  }
+  .shelf-cards-scroll.shelf-mode-4 .shelf-card-thumb {
+    height: 220px;
+  }
+
+  /* Mode Rail (5+ items): Smooth 2.35-card snap rail with nav buttons */
+  .shelf-cards-scroll.shelf-mode-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 8px;
+  }
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card {
+    flex: 0 0 calc((100% - 36px) / 2.35);
+    scroll-snap-align: start;
+  }
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card-thumb {
+    height: 215px;
+  }
+  .shelf-has-rail .shelf-rail-nav-btn {
+    display: inline-flex;
+  }
+}

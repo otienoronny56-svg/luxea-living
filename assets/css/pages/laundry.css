@@ -657,7 +657,11 @@
     grid-template-columns: repeat(2, 1fr) !important;
     gap: 18px !important;
   }
-  .laundry-providers-grid.layout-bento .provider-card:first-child {
+  .laundry-providers-grid.layout-bento .provider-card:first-child,
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(even):last-child {
+    grid-column: span 2;
+  }
+  .laundry-providers-grid.layout-grid .provider-card:nth-child(odd):last-child {
     grid-column: span 2;
   }
 }

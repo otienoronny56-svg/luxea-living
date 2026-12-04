@@ -276,23 +276,28 @@ em {
 }
 
 /* ==========================================================================
-   MOBILE FLOATING BOTTOM NAV BAR
+   MOBILE FLOATING GLASSMORPHIC APP DOCK (iOS / Android / Foldable Ready)
    ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
 .mobile-bottom-nav {
   display: none;
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 64px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(18px);
-  border-top: 1px solid var(--color-khaki-light);
+  min-height: 64px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-top: 1px solid rgba(178, 135, 86, 0.22);
   z-index: 95;
-  box-shadow: 0 -4px 20px rgba(74, 52, 42, 0.08);
+  box-shadow: 0 -6px 26px rgba(36, 24, 18, 0.1);
   justify-content: space-around;
   align-items: center;
-  padding: 0 10px;
+  padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
 }
 
 .mobile-nav-item {
@@ -305,21 +310,30 @@ em {
   gap: 3px;
   color: var(--color-cocoa);
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  transition: var(--transition);
+  min-width: 52px;
+  min-height: 44px;
+  padding: 5px 8px;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: transform 0.15s ease, color 0.2s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav-item:active {
+  transform: scale(0.92);
 }
 
 .mobile-nav-item.active,
 .mobile-nav-item:hover {
   color: var(--color-espresso);
+  background: rgba(178, 135, 86, 0.12);
 }
 
 .mobile-nav-item.active svg {
-  stroke: var(--color-camel);
+  stroke: var(--color-camel, #B28756);
   stroke-width: 2.3;
 }
 
@@ -331,9 +345,17 @@ em {
     display: flex;
   }
   body {
-    padding-bottom: 70px;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
   .footer-container {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-nav-item {
+    min-width: 44px;
+    padding: 4px 5px;
+    font-size: 0.62rem;
   }
 }
