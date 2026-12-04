@@ -30,8 +30,10 @@
     /* Default: Futuristic Asymmetric Bento Grid */
     #hotelsGrid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; align-items: stretch; }
     #hotelsGrid.layout-bento .hotel-card { grid-column: span 6; }
-    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
-    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) .hotel-media { height: 100%; min-height: 300px; }
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1),
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+2):last-child { grid-column: span 12; display: grid; grid-template-columns: 1.15fr 1fr; }
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+1) .hotel-media,
+    #hotelsGrid.layout-bento .hotel-card:nth-child(3n+2):last-child .hotel-media { height: 100%; min-height: 300px; }
     /* Classic Even Grid */
     #hotelsGrid.layout-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
     #hotelsGrid.layout-grid .hotel-card { grid-column: auto; display: flex; flex-direction: column; }

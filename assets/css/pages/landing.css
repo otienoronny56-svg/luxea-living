@@ -818,3 +818,356 @@
   }
 }
 
+
+
+/* =========================================================================
+   ADAPTIVE ZERO-DEAD-SPACE EDITORIAL SHELVES (Hybrid Bento + Rail Engine)
+   ========================================================================= */
+.shelf-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shelf-rail-nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--color-khaki-light);
+  color: var(--color-espresso);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.shelf-rail-nav-btn:hover {
+  background: var(--color-espresso);
+  color: #FFFFFF;
+  border-color: var(--color-espresso);
+}
+
+/* Mode 1: Full-Width Editorial Multi-Angle Showcase (1 property) */
+.shelf-hero-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(178, 135, 86, 0.22);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 12px 34px rgba(36, 24, 18, 0.06);
+  width: 100%;
+}
+
+.shelf-hero-media-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shelf-hero-main-wrap {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: block;
+}
+
+.shelf-hero-main-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.shelf-hero-main-wrap:hover img {
+  transform: scale(1.03);
+}
+
+.shelf-hero-angles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.shelf-hero-angle-btn {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 70px;
+  cursor: pointer;
+  background: #F4EFE6;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.shelf-hero-angle-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.shelf-hero-angle-btn:hover,
+.shelf-hero-angle-btn.active {
+  border-color: var(--color-camel, #B28756);
+  transform: translateY(-1px);
+}
+
+.shelf-hero-info-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 4px;
+}
+
+.shelf-hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-camel-dark, #8C6436);
+}
+
+.shelf-hero-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-espresso);
+  line-height: 1.12;
+  margin: 4px 0 6px;
+}
+
+.shelf-hero-specs {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-camel-dark, #8C6436);
+}
+
+.shelf-hero-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-cocoa, #604D42);
+  margin: 0;
+}
+
+.shelf-hero-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shelf-hero-amenity-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--color-linen, #F9F6F0);
+  border: 1px solid rgba(178, 135, 86, 0.22);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+}
+
+.shelf-hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(178, 135, 86, 0.18);
+}
+
+.shelf-hero-price {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--color-espresso);
+}
+
+.shelf-hero-price small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-cocoa);
+}
+
+.shelf-hero-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Mode 2 Contextual Dark-Espresso Ecosystem / Radius Card */
+.shelf-context-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #241812 0%, #3A2519 60%, #4E3424 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(226, 196, 154, 0.24);
+  box-shadow: 0 12px 30px rgba(36, 24, 18, 0.14);
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
+}
+
+.shelf-context-card::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(178, 135, 86, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.shelf-context-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #E2C49A;
+}
+
+.shelf-context-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 6px 0 8px;
+  color: #FFFFFF;
+}
+
+.shelf-context-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+.shelf-context-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.shelf-context-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: #B28756;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.shelf-context-btn-primary:hover {
+  background: #C89B67;
+  transform: translateY(-1px);
+}
+
+.shelf-context-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F6EFE6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.shelf-context-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (min-width: 992px) {
+  /* 1 item: full-width editorial split showcase */
+  .shelf-cards-scroll.shelf-mode-1 {
+    display: block;
+    overflow: visible;
+  }
+  .shelf-hero-editorial {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 28px;
+    padding: 20px;
+  }
+  .shelf-hero-main-wrap {
+    height: 360px;
+  }
+  .shelf-hero-angle-btn {
+    height: 82px;
+  }
+
+  /* 2 items: 2 generous cards + 1 contextual dark-espresso ecosystem card = 100% width */
+  .shelf-cards-scroll.shelf-mode-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.12fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .shelf-cards-scroll.shelf-mode-2 .shelf-card-thumb {
+    height: 245px;
+  }
+
+  /* 3 items: clean 3-column 100% edge-to-edge grid */
+  .shelf-cards-scroll.shelf-mode-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .shelf-cards-scroll.shelf-mode-3 .shelf-card-thumb {
+    height: 255px;
+  }
+
+  /* 4 items: standard 4-column edge-to-edge grid */
+  .shelf-cards-scroll.shelf-mode-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  /* 5+ items: Airbnb-style single-row horizontal rail (zero orphan rows!) */
+  .shelf-cards-scroll.shelf-mode-rail {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 22px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 8px;
+  }
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card {
+    flex: 0 0 calc((100% - 66px) / 4.18);
+    width: auto;
+    scroll-snap-align: start;
+  }
+  .shelf-cards-scroll.shelf-mode-rail .shelf-card-thumb {
+    height: 225px;
+  }
+  .shelf-has-rail .shelf-rail-nav-btn {
+    display: inline-flex;
+  }
+}

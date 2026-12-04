@@ -1277,6 +1277,15 @@ body.detail-open .stays-page-wrap {
   .browse-feed.layout-bento .browse-card:nth-child(5n+2) .browse-card-media {
     height: 320px;
   }
+  /* Zero-dead-space auto-stretch for trailing cards in any filtered count */
+  .browse-feed.layout-bento .browse-card:nth-child(5n+1):last-child,
+  .browse-feed.layout-bento .browse-card:nth-child(5n+3):last-child {
+    grid-column: span 12;
+  }
+  .browse-feed.layout-bento .browse-card:nth-child(5n+3):nth-last-child(2),
+  .browse-feed.layout-bento .browse-card:nth-child(5n+4):last-child {
+    grid-column: span 6;
+  }
 
   .browse-feed.layout-grid {
     display: grid !important;

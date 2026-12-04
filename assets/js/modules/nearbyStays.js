@@ -39,6 +39,7 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
 
   let activeTypeFilter = 'all'; // all, apartment, villa, hotel, penthouse, townhouse
   let activeLocationFilter = 'all'; // all, near_me, ruaka, westlands, roysambu, mombasa, karen, naivasha
+  let nearbyRadiusKm = 15; // Expandable interactively to 40 km or all Kenya
 
   function filterStays(items) {
     return items.filter(stay => {
@@ -94,18 +95,21 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
 
       const filteredNearby = filterStays(allWithDist);
       if (filteredNearby.length > 0) {
-        const within15 = filteredNearby.filter(s => s.distanceKm <= 15);
-        const useRadius = within15.length >= 2;
-        const itemsToShow = useRadius ? within15.slice(0, 4) : filteredNearby.slice(0, 4);
+        const withinRadius = filteredNearby.filter(s => s.distanceKm <= nearbyRadiusKm);
+        const useRadius = userCoords && withinRadius.length >= 2;
+        const itemsToShow = useRadius ? withinRadius.slice(0, 6) : filteredNearby.slice(0, 4);
 
         renderShelf(container, {
-          title: userCoords 
-            ? (useRadius ? 'Stays near you (Within 15 km)' : 'Stays closest to your location')
+          id: 'nearby',
+          title: userCoords
+            ? (useRadius ? `Stays near you (Within ${nearbyRadiusKm} km)` : 'Stays closest to your location')
             : 'Stays near you',
           subtitle: userCoords ? 'Live GPS proximity calculation' : 'Top verified stays across Nairobi & beyond',
           link: '/stays/?near=true',
           items: itemsToShow,
-          isNearbyShelf: true
+          isNearbyShelf: true,
+          totalNearbyAvailable: filteredNearby.length,
+          canExpandRadius: Boolean(userCoords && useRadius && withinRadius.length < filteredNearby.length && nearbyRadiusKm < 50)
         });
       }
     } else if (!isLocationBannerDismissed) {
@@ -230,8 +234,20 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
   }
 
   function renderShelf(parent, config) {
+    const count = config.items.length;
+    const isRail = count >= 5;
+    const modeClass = count === 1
+      ? 'shelf-mode-1'
+      : count === 2
+        ? 'shelf-mode-2'
+        : count === 3
+          ? 'shelf-mode-3'
+          : count === 4
+            ? 'shelf-mode-4'
+            : 'shelf-mode-rail';
+
     const shelf = document.createElement('section');
-    shelf.className = 'location-shelf-section';
+    shelf.className = `location-shelf-section ${isRail ? 'shelf-has-rail' : ''}`;
 
     const header = document.createElement('div');
     header.className = 'shelf-head-row';
@@ -240,16 +256,94 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
         <h2 class="shelf-title">${config.title}</h2>
         ${config.subtitle ? `<span class="shelf-sub">${config.subtitle}</span>` : ''}
       </div>
-      <a href="${config.link}" class="shelf-arrow-btn" aria-label="See all ${config.title}">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
+      <div class="shelf-head-actions">
+        ${isRail ? `
+          <button type="button" class="shelf-rail-nav-btn rail-prev" aria-label="Scroll left" title="Previous">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="shelf-rail-nav-btn rail-next" aria-label="Scroll right" title="Next">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        ` : ''}
+        <a href="${config.link}" class="shelf-arrow-btn" aria-label="See all ${config.title}" title="See all">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
     `;
     shelf.appendChild(header);
 
     const scrollWrap = document.createElement('div');
-    scrollWrap.className = 'shelf-cards-scroll';
+    scrollWrap.className = `shelf-cards-scroll ${modeClass}`;
 
     const availMap = JSON.parse(localStorage.getItem('luxea_host_avail_map') || '{}');
+
+    // MODE 1: Single-property Full-Width Editorial Multi-Angle Showcase (Zero Dead Space!)
+    if (count === 1) {
+      const item = config.items[0];
+      const isAvail = availMap[item.id] !== undefined ? availMap[item.id] : (item.is_available !== false);
+      const gallery = (item.images && item.images.length > 0) ? item.images : [item.image];
+      const thumbAngles = gallery.slice(0, 4);
+      const amenities = (item.amenities || ['Verified Multi-Angle', 'Direct Concierge', 'Instant Confirmation']).slice(0, 4);
+
+      const heroCard = document.createElement('div');
+      heroCard.className = 'shelf-hero-editorial';
+      heroCard.innerHTML = `
+        <div class="shelf-hero-media-col">
+          <a href="/stays/?id=${item.id}" class="shelf-hero-main-wrap">
+            <img src="${gallery[0]}" alt="${item.name}" class="shelf-hero-main-img" loading="lazy">
+            <span class="guest-favorite-badge ${isAvail ? '' : 'badge-unavailable'}">
+              ${isAvail ? `✦ ${item.propertyTypeName || 'Verified Residence'} • ${gallery.length} Angles` : '🚫 Dates Blocked'}
+            </span>
+          </a>
+          ${thumbAngles.length > 1 ? `
+            <div class="shelf-hero-angles">
+              ${thumbAngles.map((src, i) => `
+                <button type="button" class="shelf-hero-angle-btn ${i === 0 ? 'active' : ''}" data-src="${src}" aria-label="Preview angle ${i + 1}">
+                  <img src="${src}" alt="${item.name} angle ${i + 1}" loading="lazy">
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+        <div class="shelf-hero-info-col">
+          <div>
+            <div class="shelf-hero-eyebrow">✦ SIGNATURE ESCAPE • ${item.city}</div>
+            <h3 class="shelf-hero-title">${item.name}</h3>
+            <div class="shelf-hero-specs">${item.specs || `${item.propertyTypeName} • ${item.city}`} &nbsp;•&nbsp; ${item.rating}</div>
+          </div>
+          <p class="shelf-hero-desc">${item.description || 'Verified luxury residence with curated multi-angle photography and direct Luxea concierge support.'}</p>
+          <div class="shelf-hero-amenities">
+            ${amenities.map(a => `<span class="shelf-hero-amenity-pill">✓ ${a}</span>`).join('')}
+          </div>
+          <div class="shelf-hero-footer">
+            <div>
+              <div class="shelf-hero-price price-num" data-usd="${item.usdPrice}" data-kes="${item.kesPrice}">KSh ${(item.kesPrice).toLocaleString()} <small>/ night</small></div>
+              ${item.distanceKm !== undefined && userCoords ? `<div class="shelf-dist-pill">📍 ${item.distanceKm.toFixed(1)} km from you</div>` : ''}
+            </div>
+            <div class="shelf-hero-cta-group">
+              <a href="/stays/?id=${item.id}" class="btn btn-primary btn-sm">Explore &amp; Reserve &rarr;</a>
+              <a href="/host/" class="btn btn-outline btn-sm">List in ${item.city}</a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const mainImg = heroCard.querySelector('.shelf-hero-main-img');
+      const angleBtns = heroCard.querySelectorAll('.shelf-hero-angle-btn');
+      angleBtns.forEach(btn => {
+        const activate = () => {
+          if (mainImg && btn.dataset.src) mainImg.src = btn.dataset.src;
+          angleBtns.forEach(b => b.classList.toggle('active', b === btn));
+        };
+        btn.addEventListener('mouseenter', activate);
+        btn.addEventListener('click', activate);
+      });
+
+      scrollWrap.appendChild(heroCard);
+      shelf.appendChild(scrollWrap);
+      parent.appendChild(shelf);
+      return;
+    }
 
     config.items.forEach(item => {
       const isAvail = availMap[item.id] !== undefined ? availMap[item.id] : (item.is_available !== false);
@@ -358,6 +452,63 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
 
       scrollWrap.appendChild(card);
     });
+
+    // MODE 2: Fill column 3 with an interactive Contextual Radius / Host Ecosystem Card (Zero Dead Space!)
+    if (count === 2) {
+      const ctxCard = document.createElement('div');
+      ctxCard.className = 'shelf-context-card';
+      if (config.isNearbyShelf) {
+        const nextRadius = nearbyRadiusKm < 40 ? 40 : 120;
+        ctxCard.innerHTML = `
+          <div>
+            <div class="shelf-context-eyebrow">✦ LIVE PROXIMITY CONCIERGE</div>
+            <h3 class="shelf-context-title">Explore Beyond ${nearbyRadiusKm} km</h3>
+            <p class="shelf-context-desc">
+              ${config.totalNearbyAvailable || LUXEA_STAYS.length} verified residences &amp; boutique suites across Nairobi, Naivasha, and the Kenyan coast — each inspected with multi-angle galleries.
+            </p>
+          </div>
+          <div class="shelf-context-actions">
+            ${config.canExpandRadius ? `
+              <button type="button" class="shelf-context-btn-primary expand-radius-btn">
+                Expand Radius to ${nextRadius} km &rarr;
+              </button>
+            ` : `
+              <a href="/stays/" class="shelf-context-btn-primary">Browse All Verified Stays &rarr;</a>
+            `}
+            <a href="/laundry/" class="shelf-context-btn-ghost">Book Same-Day Laundry Valet &rarr;</a>
+          </div>
+        `;
+        ctxCard.querySelector('.expand-radius-btn')?.addEventListener('click', () => {
+          nearbyRadiusKm = nextRadius;
+          renderAllSections();
+        });
+      } else {
+        const areaName = config.items[0]?.city || 'Kenya';
+        ctxCard.innerHTML = `
+          <div>
+            <div class="shelf-context-eyebrow">✦ GROWING DESTINATION • ${areaName.toUpperCase()}</div>
+            <h3 class="shelf-context-title">Own a Luxury Home in ${areaName}?</h3>
+            <p class="shelf-context-desc">
+              Guest demand in ${areaName} is rising fast. Join Luxea Living with up to 12 verified angle photos, instant calendar sync, and automated M-Pesa payouts.
+            </p>
+          </div>
+          <div class="shelf-context-actions">
+            <a href="/host/" class="shelf-context-btn-primary">List Your ${areaName} Property &rarr;</a>
+            <a href="/hotels/" class="shelf-context-btn-ghost">Compare Partner Hotels &rarr;</a>
+          </div>
+        `;
+      }
+      scrollWrap.appendChild(ctxCard);
+    }
+
+    // Wire Airbnb-style horizontal rail arrows when 5+ cards exist
+    if (isRail) {
+      const prevRail = header.querySelector('.rail-prev');
+      const nextRail = header.querySelector('.rail-next');
+      const stepPx = () => Math.max(320, Math.round(scrollWrap.clientWidth * 0.72));
+      prevRail?.addEventListener('click', () => scrollWrap.scrollBy({ left: -stepPx(), behavior: 'smooth' }));
+      nextRail?.addEventListener('click', () => scrollWrap.scrollBy({ left: stepPx(), behavior: 'smooth' }));
+    }
 
     shelf.appendChild(scrollWrap);
     parent.appendChild(shelf);

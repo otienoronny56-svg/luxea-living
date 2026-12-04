@@ -619,6 +619,15 @@
   .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+2) {
     grid-column: span 5;
   }
+  /* Zero-dead-space auto-stretch for trailing cards in any filtered count */
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+1):last-child,
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+3):last-child {
+    grid-column: span 12;
+  }
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+3):nth-last-child(2),
+  .laundry-providers-grid.layout-bento .provider-card:nth-child(5n+4):last-child {
+    grid-column: span 6;
+  }
   .laundry-providers-grid.layout-grid {
     display: grid !important;
     grid-template-columns: repeat(3, 1fr) !important;
