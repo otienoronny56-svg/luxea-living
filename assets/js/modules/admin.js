@@ -329,7 +329,7 @@ export function initAdminDashboard() {
       if (window.LuxeaAuth) {
         const result = await window.LuxeaAuth.loginAdmin(email, pass);
         if (result.success) {
-          if (window.showToast) window.showToast(`✅ Welcome, ${result.user?.name?.split(' ')[0] || 'Admin'}!`);
+          if (window.showToast) window.showToast(`Welcome, ${result.user?.name?.split(' ')[0] || 'Admin'}!`);
           await checkAuth();
         } else if (loginErrorMsg) {
           loginErrorMsg.textContent = result.message || 'Invalid admin credentials.';
@@ -1129,7 +1129,7 @@ export function initAdminDashboard() {
         e.stopPropagation();
         const ref = btn.getAttribute('data-ref');
         navigator.clipboard.writeText(ref);
-        if (window.showToast) window.showToast(`📋 Copied Ref ID: ${ref}`);
+        if (window.showToast) window.showToast(`Copied Ref ID: ${ref}`);
       });
     });
 
@@ -1244,7 +1244,7 @@ export function initAdminDashboard() {
           hostObj.review_status = 'approved';
           hostObj.status = 'approved';
         }
-        if (window.showToast) window.showToast(`✅ Host ${currentInspectedRef} officially APPROVED!`);
+        if (window.showToast) window.showToast(`Host ${currentInspectedRef} officially APPROVED!`);
         inspectModal?.classList.remove('open');
         await loadDashboardData();
       }
@@ -1271,7 +1271,7 @@ export function initAdminDashboard() {
           hostObj.review_status = 'rejected';
           hostObj.status = 'rejected';
         }
-        if (window.showToast) window.showToast(`❌ Host ${currentInspectedRef} marked as Rejected.`);
+        if (window.showToast) window.showToast(`Host ${currentInspectedRef} marked as Rejected.`);
         inspectModal?.classList.remove('open');
         await loadDashboardData();
       }
@@ -1374,7 +1374,7 @@ export function initAdminDashboard() {
         e.stopPropagation();
         const ref = btn.getAttribute('data-ref');
         navigator.clipboard.writeText(ref);
-        if (window.showToast) window.showToast(`📋 Copied Host Ref: ${ref}`);
+        if (window.showToast) window.showToast(`Copied Host Ref: ${ref}`);
       });
     });
 
@@ -1439,7 +1439,7 @@ export function initAdminDashboard() {
           <div class="host-cell-name cell-ellipsis" title="${esc(name)}">${esc(name)}</div>
           <div class="host-cell-sub cell-inline-row">
             <span style="flex-shrink: 0;">${esc(phone)}</span>
-            ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none; flex-shrink: 0;">💬</a>` : ''}
+            ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none; flex-shrink: 0;"></a>` : ''}
             <span class="cell-ellipsis" title="${esc(email)}">${esc(email)}</span>
           </div>
         </td>
@@ -1514,7 +1514,7 @@ export function initAdminDashboard() {
           <div class="host-cell-name cell-ellipsis" title="${esc(name)}">${esc(name)}</div>
           <div class="host-cell-sub cell-inline-row">
             <span style="flex-shrink: 0;">${esc(phone)}</span>
-            ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none; flex-shrink: 0;">💬</a>` : ''}
+            ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none; flex-shrink: 0;"></a>` : ''}
             <span class="cell-ellipsis" title="${esc(email)}">${esc(email)}</span>
           </div>
         </td>
@@ -1624,7 +1624,7 @@ export function initAdminDashboard() {
             <div style="min-width: 0; flex: 1;">
               <div class="host-cell-name cell-inline-row">
                 <span class="cell-ellipsis" title="${esc(name)}">${esc(name)}</span>
-                ${isSuperAdminRole ? '<span title="Super Admin" style="font-size: 11px; flex-shrink: 0;">👑</span>' : ''}
+                ${isSuperAdminRole ? '<span title="Super Admin" style="font-size: 11px; flex-shrink: 0;"></span>' : ''}
               </div>
               <div class="host-cell-sub cell-ellipsis" style="font-family: monospace; font-size: 0.64rem; color: #8F847C;" title="${esc(p.id || '')}">
                 ${p.id ? esc(p.id.substring(0, 8)) : '—'}
@@ -1685,10 +1685,10 @@ export function initAdminDashboard() {
             const idx = cachedProfiles.findIndex(cp => cp.id === userId);
             if (idx !== -1) cachedProfiles[idx].role = newRole;
 
-            if (window.showToast) window.showToast(`✅ Successfully updated ${userEmail} role to ${newRole}!`);
+            if (window.showToast) window.showToast(`Successfully updated ${userEmail} role to ${newRole}!`);
             renderMetricsAndAnalytics();
           } else {
-            if (window.showToast) window.showToast(`⚠️ Role update error: ${res.error || 'Check database permissions'}`);
+            if (window.showToast) window.showToast(`Role update error: ${res.error || 'Check database permissions'}`);
           }
         }
         select.disabled = false;
@@ -1765,7 +1765,7 @@ export function initAdminDashboard() {
               <div class="host-cell-name cell-ellipsis" style="font-size: 0.76rem;" title="${esc(contact)}">${esc(contact)}</div>
               <div class="host-cell-sub cell-inline-row" style="font-size: 0.7rem;">
                 <span>${esc(phone)}</span>
-                ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none;">💬</a>` : ''}
+                ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none;"></a>` : ''}
               </div>
             </td>
             <td>
@@ -1860,7 +1860,7 @@ export function initAdminDashboard() {
               <div class="host-cell-name cell-ellipsis" style="font-size: 0.76rem;" title="${esc(custName)}">${esc(custName)}</div>
               <div class="host-cell-sub cell-inline-row" style="font-size: 0.7rem;">
                 <span>${esc(custPhone)}</span>
-                ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none;">💬</a>` : ''}
+                ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" style="color: #22C55E; font-size: 11px; text-decoration: none;"></a>` : ''}
               </div>
             </td>
             <td>
@@ -2156,11 +2156,11 @@ export function initAdminDashboard() {
   copyLaundryInviteLinkBtn?.addEventListener('click', () => {
     const inviteUrl = `${window.location.origin}/laundry/?partner=register`;
     navigator.clipboard.writeText(inviteUrl).then(() => {
-      if (window.showToast) window.showToast('📋 Partner registration invite link copied to clipboard!');
+      if (window.showToast) window.showToast('Partner registration invite link copied to clipboard!');
       const span = copyLaundryInviteLinkBtn.querySelector('span');
       if (span) {
         const orig = span.textContent;
-        span.textContent = '✓ Link Copied!';
+        span.textContent = 'Link Copied!';
         setTimeout(() => { span.textContent = orig; }, 2500);
       }
     }).catch(() => {
@@ -2242,7 +2242,7 @@ export function initAdminDashboard() {
     refreshAdminDataBtn.classList.add('rotating');
     await loadDashboardData();
     refreshAdminDataBtn.classList.remove('rotating');
-    if (window.showToast) window.showToast('✅ Super Admin data refreshed from Supabase.');
+    if (window.showToast) window.showToast('Super Admin data refreshed from Supabase.');
   });
 
   // =========================================================================
@@ -2327,7 +2327,7 @@ export function initAdminDashboard() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    if (window.showToast) window.showToast(`📥 Exported ${filename}`);
+    if (window.showToast) window.showToast(`Exported ${filename}`);
   }
 
   // Live Sync Engine Button
@@ -2335,12 +2335,12 @@ export function initAdminDashboard() {
   refreshBtn?.addEventListener('click', async () => {
     refreshBtn.disabled = true;
     refreshBtn.style.opacity = '0.7';
-    if (window.showToast) window.showToast('🔄 Synchronizing live portfolio data...');
+    if (window.showToast) window.showToast('Synchronizing live portfolio data...');
     await loadDashboardData();
     setTimeout(() => {
       refreshBtn.disabled = false;
       refreshBtn.style.opacity = '1';
-      if (window.showToast) window.showToast('✅ Live engine synchronized.');
+      if (window.showToast) window.showToast('Live engine synchronized.');
     }, 400);
   });
 
@@ -2351,7 +2351,7 @@ export function initAdminDashboard() {
   const triggerLiveReload = () => {
     if (reloadTimer) clearTimeout(reloadTimer);
     reloadTimer = setTimeout(async () => {
-      console.log('⚡ [Admin Realtime] Live change detected -> refreshing admin views');
+      console.log('[Admin Realtime] Live change detected -> refreshing admin views');
       await loadDashboardData();
     }, 300);
   };
@@ -2388,8 +2388,8 @@ export function initAdminDashboard() {
       if (res && res.success) {
         if (window.showToast) {
           window.showToast(nextState
-            ? '🔒 Host portal access suspended. Earnings, payouts & personal details are now hidden.'
-            : '🔓 Host portal access successfully restored.');
+            ? 'Host portal access suspended. Earnings, payouts & personal details are now hidden.'
+            : 'Host portal access successfully restored.');
         }
         await loadDashboardData();
       } else {
@@ -2413,8 +2413,8 @@ export function initAdminDashboard() {
       if (res && res.success) {
         if (window.showToast) {
           window.showToast(nextState
-            ? '🚫 Host properties delisted and unpublished from the live platform.'
-            : '🌐 Host properties relisted and published live on the platform catalog.');
+            ? 'Host properties delisted and unpublished from the live platform.'
+            : 'Host properties relisted and published live on the platform catalog.');
         }
         await loadDashboardData();
       } else {
@@ -2450,12 +2450,12 @@ export function initAdminDashboard() {
   function updateSecurityButtonsUI() {
     if (labelToggleSuspend && btnToggleSuspendHost) {
       if (activeEditingIsSuspended) {
-        labelToggleSuspend.textContent = '🔓 Unblock / Restore Access';
+        labelToggleSuspend.textContent = 'Unblock / Restore Access';
         btnToggleSuspendHost.style.color = '#15803D';
         btnToggleSuspendHost.style.borderColor = '#86EFAC';
         btnToggleSuspendHost.style.background = '#DCFCE7';
       } else {
-        labelToggleSuspend.textContent = '🔒 Block / Suspend Access';
+        labelToggleSuspend.textContent = 'Block / Suspend Access';
         btnToggleSuspendHost.style.color = '#DC2626';
         btnToggleSuspendHost.style.borderColor = '#FCA5A5';
         btnToggleSuspendHost.style.background = 'transparent';
@@ -2464,12 +2464,12 @@ export function initAdminDashboard() {
 
     if (labelToggleDelist && btnToggleDelistHost) {
       if (activeEditingIsDelisted) {
-        labelToggleDelist.textContent = '🌐 Relist on Platform';
+        labelToggleDelist.textContent = 'Relist on Platform';
         btnToggleDelistHost.style.color = '#1D4ED8';
         btnToggleDelistHost.style.borderColor = '#93C5FD';
         btnToggleDelistHost.style.background = '#DBEAFE';
       } else {
-        labelToggleDelist.textContent = '🚫 Delist from Platform';
+        labelToggleDelist.textContent = 'Delist from Platform';
         btnToggleDelistHost.style.color = '#D97706';
         btnToggleDelistHost.style.borderColor = '#FCD34D';
         btnToggleDelistHost.style.background = 'transparent';
@@ -2540,7 +2540,7 @@ export function initAdminDashboard() {
           if (activeEditingUserId && updates.role && typeof window.LuxeaDB.updateProfileRole === 'function') {
             await window.LuxeaDB.updateProfileRole(activeEditingUserId, updates.role);
           }
-          if (window.showToast) window.showToast('✅ Profile updated successfully!');
+          if (window.showToast) window.showToast('Profile updated successfully!');
           closeEditProfileModal();
           await loadDashboardData();
         } else {
@@ -2607,7 +2607,7 @@ export function initAdminDashboard() {
       }
       if (res && res.success) {
         if (window.showToast) {
-          window.showToast(`✅ Account successfully created for ${accountData.email}! ${accountData.send_credentials ? 'Credentials dispatched via email.' : ''}`);
+          window.showToast(`Account successfully created for ${accountData.email}! ${accountData.send_credentials ? 'Credentials dispatched via email.' : ''}`);
         }
         closeCreateAccountModal();
         await loadDashboardData();
@@ -2619,7 +2619,7 @@ export function initAdminDashboard() {
         }
       } else {
         if (window.showToast) {
-          window.showToast(`❌ Provisioning notice: ${res?.error || 'Account could not be created.'}`);
+          window.showToast(`Provisioning notice: ${res?.error || 'Account could not be created.'}`);
         }
         closeCreateAccountModal();
         await loadDashboardData();
@@ -2670,7 +2670,7 @@ export function initAdminDashboard() {
     const passInput = document.getElementById('newAccPassword');
     if (passInput) passInput.value = pass;
     if (navigator.clipboard) navigator.clipboard.writeText(pass);
-    if (window.showToast) window.showToast(`📋 Secure password generated & copied: ${pass}`);
+    if (window.showToast) window.showToast(`Secure password generated & copied: ${pass}`);
   });
 
   newAccAvatarFile?.addEventListener('change', () => {
@@ -2694,7 +2694,7 @@ export function initAdminDashboard() {
     if (file && editProfileAvatarImg && editProfileAvatarStatus) {
       editProfileAvatarImg.src = URL.createObjectURL(file);
       editProfileAvatarImg.style.display = 'block';
-      editProfileAvatarStatus.textContent = '✓ New photo selected';
+      editProfileAvatarStatus.textContent = 'New photo selected';
       editProfileAvatarStatus.style.color = '#15803D';
     }
   });
@@ -2704,7 +2704,7 @@ export function initAdminDashboard() {
     if (file && editProfilePropImg && editProfilePropStatus) {
       editProfilePropImg.src = URL.createObjectURL(file);
       editProfilePropImg.style.display = 'block';
-      editProfilePropStatus.textContent = '✓ New property photo selected';
+      editProfilePropStatus.textContent = 'New property photo selected';
       editProfilePropStatus.style.color = '#15803D';
     }
   });

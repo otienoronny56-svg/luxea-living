@@ -586,7 +586,7 @@
             </div>
             <div class="kpi-card">
               <span class="kpi-label">Client Rating</span>
-              <span class="kpi-val" id="statPartnerRating">★ 5.0</span>
+              <span class="kpi-val" id="statPartnerRating">5.0</span>
               <span class="kpi-sub" id="statOrdersCount">Verified Luxea Valet</span>
             </div>
           </div>
@@ -950,7 +950,7 @@
 
         document.getElementById('partnerDisplayName').textContent = activePartner.business_name;
         document.getElementById('partnerDisplayRef').textContent = activePartner.ref_id || 'VERIFIED';
-        document.getElementById('statPartnerRating').textContent = `★ ${activePartner.rating || '5.0'}`;
+        document.getElementById('statPartnerRating').textContent = `${activePartner.rating || '5.0'}`;
         document.getElementById('statOrdersCount').textContent = `${activePartner.completed_orders_count || 0} completed orders`;
         document.getElementById('revMpesaNumber').textContent = activePartner.mpesa_number || activePartner.phone || 'Not set';
 
