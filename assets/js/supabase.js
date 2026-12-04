@@ -1412,5 +1412,81 @@
     clearCaches: clearAllLocalCaches
   };
 
+  // Universal Show/Hide Password Eye Toggle across every page & modal
+  function initGlobalPasswordToggles() {
+    if (typeof document === 'undefined') return;
+    const EYE_OPEN = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+
+    function enhanceInput(input) {
+      if (!input || input.dataset.pwToggleAttached === '1') return;
+      const parent = input.parentElement;
+      if (!parent) return;
+      if (parent.querySelector('.lux-pw-toggle-btn, [data-pw-toggle]')) {
+        input.dataset.pwToggleAttached = '1';
+        return;
+      }
+
+      input.dataset.pwToggleAttached = '1';
+      const wrap = document.createElement('div');
+      wrap.className = 'lux-pw-wrap';
+      wrap.style.cssText = 'position:relative;display:flex;align-items:center;width:100%;';
+
+      parent.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      input.style.paddingRight = '42px';
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lux-pw-toggle-btn';
+      btn.setAttribute('aria-label', 'Show password');
+      btn.setAttribute('title', 'Show password');
+      btn.style.cssText = 'position:absolute;right:8px;top:50%;transform:translateY(-50%);background:transparent;border:none;padding:4px 6px;cursor:pointer;color:#756256;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;line-height:1;';
+      btn.innerHTML = EYE_OPEN;
+
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const showing = input.type === 'text';
+        input.type = showing ? 'password' : 'text';
+        btn.innerHTML = showing ? EYE_OPEN : EYE_OFF;
+        btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        btn.setAttribute('title', showing ? 'Show password' : 'Hide password');
+        input.focus();
+      });
+
+      wrap.appendChild(btn);
+    }
+
+    function scan(root) {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll('input[type="password"]').forEach(enhanceInput);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => scan(document));
+    } else {
+      scan(document);
+    }
+
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          m.addedNodes.forEach((node) => {
+            if (node.nodeType !== 1) return;
+            if (node.matches && node.matches('input[type="password"]')) enhanceInput(node);
+            else scan(node);
+          });
+        }
+      });
+      const startObs = () => {
+        if (document.body) obs.observe(document.body, { childList: true, subtree: true });
+      };
+      if (document.body) startObs();
+      else document.addEventListener('DOMContentLoaded', startObs);
+    }
+  }
+
+  initGlobalPasswordToggles();
   init();
 })();
