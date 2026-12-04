@@ -23,8 +23,7 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/nordic_bed.webp',
     images: [
       '/assets/images/stays/nordic_bed.webp',
-      '/assets/images/stays/westlands_loft_bath.webp',
-      '/assets/images/stays/nairobi_apts_1.webp'
+      'https://images.pexels.com/photos/4933154/pexels-photo-4933154.jpeg?auto=compress&cs=tinysrgb&w=900'
     ],
     description: 'A minimalist Nordic-inspired penthouse in Ruaka with seamless access to Two Rivers and Westlands. Panoramic sunset views, private rooftop terrace, high-speed fiber WiFi, and bespoke modern furnishings.',
     amenities: ['Rooftop Terrace', 'High-Speed Fiber', 'Smart TV 65"', 'Secure Covered Parking', 'Gym Access', '24/7 Security']
@@ -73,7 +72,8 @@ export const LUXEA_STAYS = [
     images: [
       '/assets/images/stays/westlands_loft_1.webp',
       '/assets/images/stays/westlands_loft_2.webp',
-      '/assets/images/stays/westlands_loft_bath.webp'
+      '/assets/images/stays/westlands_loft_bath.webp',
+      '/assets/images/stays/westlands_sunset_aerial.webp'
     ],
     description: 'Perched high above Nairobi with dual-aspect skyline vistas. Features soaring double-height ceilings, bespoke camel leather accents, curated contemporary African art, marble kitchen island, and high-speed executive boardroom setup.',
     amenities: ['Sky Terrace & Fire Pit', 'Ultra High-Speed Fiber', 'Heated Rooftop Pool', 'Concierge & Chauffeur Staging', 'Biometric Access', 'Full Acoustic Glazing']
@@ -93,11 +93,10 @@ export const LUXEA_STAYS = [
     kesPrice: 19500,
     rating: '★ 4.97 (45)',
     specs: '1 Bed • 1 Bath • 1,100 sqft',
-    image: '/assets/images/hotels/urban_hotel_suite.webp',
+    image: '/assets/images/hotels/sarit_exec_room.webp',
     images: [
-      '/assets/images/hotels/urban_hotel_suite.webp',
-      '/assets/images/hotels/jw_marriott_day.webp',
-      '/assets/images/stays/westlands_loft_bath.webp'
+      '/assets/images/hotels/sarit_exec_room.webp',
+      '/assets/images/hotels/urban_hotel_suite.webp'
     ],
     description: 'Luxury boutique hotel suite with 24/7 concierge, room service, executive work lounge, marble rainfall shower, and complimentary artisan breakfast.',
     amenities: ['24/7 Concierge', 'Complimentary Breakfast', 'High-Speed Fiber', 'Marble Bath', 'Valet Parking', 'Fitness Center']
@@ -122,8 +121,7 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/nairobi_apts_2.webp',
     images: [
       '/assets/images/stays/nairobi_apts_2.webp',
-      '/assets/images/stays/ruaka_studio_kitchen.webp',
-      '/assets/images/stays/nordic_bed.webp'
+      '/assets/images/stays/mirema_loft_bed.webp'
     ],
     description: 'Chic, sunlit modern executive suite with warm mustard and cream tones, plush velvet lounging, high-speed streaming setup, and dedicated workstation near Garden City & TRM.',
     amenities: ['High-Speed WiFi', 'Dedicated Workspace', 'Smart 55" OLED TV', 'Balcony Sunset View', 'Full Kitchen', 'Elevator & Security']
@@ -146,8 +144,7 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/roysambu_amber.webp',
     images: [
       '/assets/images/stays/roysambu_amber.webp',
-      '/assets/images/stays/ruaka_studio_kitchen.webp',
-      '/assets/images/stays/westlands_loft_bath.webp'
+      '/assets/images/stays/nairobi_apts_1.webp'
     ],
     description: 'Warm ambient lighting, bespoke timber bar, plush memory foam queen bedding, and tranquil acoustic glass insulation offering a serene escape right by Nairobi’s vibrant hub.',
     amenities: ['Artisan Coffee Station', 'Fast Fiber WiFi', 'Smart Security Access', 'Free Resident Parking', 'Housekeeping']
@@ -192,10 +189,11 @@ export const LUXEA_STAYS = [
     kesPrice: 24700,
     rating: '★ 5.0 (29)',
     specs: '2 Beds • 2 Baths • 1,750 sqft',
-    image: '/assets/images/stays/diani_villa_bed.webp',
+    image: '/assets/images/stays/nyali_suite_1.webp',
     images: [
-      '/assets/images/stays/diani_villa_bed.webp',
-      '/assets/images/stays/diani_villa_living.webp'
+      '/assets/images/stays/nyali_suite_1.webp',
+      '/assets/images/stays/nyali_suite_2.webp',
+      '/assets/images/stays/nyali_suite_3.webp'
     ],
     description: 'Direct views of the Indian Ocean, private sea-facing balcony, coastal boho aesthetic with custom Swahili carved wood, and swimming pool access.',
     amenities: ['Direct Beach Walkway', 'Swimming Pool', 'Air Conditioning', 'High-Speed Fiber', 'Sea-View Balcony', 'Secure Estate']
@@ -244,8 +242,8 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/kitisuru_bed.webp',
     images: [
       '/assets/images/stays/kitisuru_bed.webp',
-      '/assets/images/hotels/guest_morning.webp',
-      '/assets/images/stays/westlands_loft_bath.webp'
+      '/assets/images/stays/kitisuru_morning_robe.webp',
+      '/assets/images/hotels/guest_morning.webp'
     ],
     description: 'A serene boutique sanctuary tailored for romantic escapes and discerning executive stays. Fitted with natural organic linen bedding, brass fittings, private terrace overlooking coffee orchards, and an artisan coffee station.',
     amenities: ['Private Garden Balcony', 'Smart 65" OLED TV', 'Artisan Coffee Bar', 'High-Speed WiFi', 'Secure Parking', 'Premium Toiletries']
@@ -272,8 +270,7 @@ export const LUXEA_STAYS = [
       '/assets/images/stays/safari_bed_3.webp',
       '/assets/images/stays/safari_bed_4.webp',
       '/assets/images/stays/safari_bed_5.webp',
-      '/assets/images/stays/safari_bed_6.webp',
-      '/assets/images/stays/safari_dining.webp'
+      '/assets/images/stays/safari_bed_6.webp'
     ],
     description: 'A magnificent stone and timber safari villa facing Lake Naivasha. Features resident zebras grazing on the lawn, wrap-around sunset deck, private plunge pool, and wood-burning stone hearth.',
     amenities: ['Lake View Deck', 'Private Plunge Pool', 'Wood Fireplace', 'Chef on Demand', 'Game Viewing', 'Starlink WiFi']
@@ -298,8 +295,7 @@ export const LUXEA_STAYS = [
     image: '/assets/images/stays/rhapta_bed.webp',
     images: [
       '/assets/images/stays/rhapta_bed.webp',
-      '/assets/images/stays/nairobi_apts_1.webp',
-      '/assets/images/stays/westlands_loft_bath.webp'
+      '/assets/images/stays/kilimani_aerial.webp'
     ],
     description: 'A curated modern Airbnb with industrial black glass partitions, custom acacia dining counter, high-speed Starlink WiFi, washer/dryer, and heated swimming pool.',
     amenities: ['High-Speed WiFi', 'Heated Pool', 'Washer & Dryer', 'Full Kitchen', 'Dedicated Workspace', 'Gym']
@@ -319,10 +315,11 @@ export const LUXEA_STAYS = [
     kesPrice: 75400,
     rating: '★ 4.99 (36)',
     specs: '4 Beds • 4 Baths • 4,800 sqft',
-    image: '/assets/images/stays/diani_villa_living.webp',
+    image: '/assets/images/stays/vipingo_suite_1.webp',
     images: [
-      '/assets/images/stays/diani_villa_living.webp',
-      '/assets/images/stays/diani_villa_bed.webp'
+      '/assets/images/stays/vipingo_suite_1.webp',
+      '/assets/images/stays/vipingo_suite_2.webp',
+      '/assets/images/stays/kilifi_coastal_bed.webp'
     ],
     description: 'Perched above pristine coral cliffs with private stairs down to turquoise waters. Private infinity edge pool, open-air coral stone dining loggia, and resident chef.',
     amenities: ['Cliffside Infinity Pool', 'Private Beach Stairs', 'Private Chef', 'Air Conditioning', 'Generator Backup', 'Starlink']
@@ -342,11 +339,10 @@ export const LUXEA_STAYS = [
     kesPrice: 33800,
     rating: '★ 4.98 (29)',
     specs: '1 Bed • 1 Bath • 1,200 sqft',
-    image: '/assets/images/stays/safari_bed_2.webp',
+    image: '/assets/images/stays/karen_cottage_bed.webp',
     images: [
-      '/assets/images/stays/safari_bed_2.webp',
-      '/assets/images/stays/safari_dining.webp',
-      '/assets/images/stays/kitisuru_bed.webp'
+      '/assets/images/stays/karen_cottage_bed.webp',
+      '/assets/images/stays/karen_cottage_dining.webp'
     ],
     description: 'Classic colonial luxury meets contemporary bespoke service. Butler service, clawfoot soaking tub, afternoon tea terrace, and serene views of the Ngong Hills.',
     amenities: ['Butler Service', 'Ngong Hills View', 'Clawfoot Soaking Tub', 'Complimentary Breakfast', 'Fine Dining Lounge', 'High-Speed WiFi']

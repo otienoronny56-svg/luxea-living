@@ -232,16 +232,16 @@ export function initLaundryManager() {
     }
 
     const FALLBACK_COVERS = [
+      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
+      '/assets/images/laundry/westlands_dryclean_atelier.jpg',
       'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=900&q=80',
       'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=900&q=80',
-      'https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&w=900&q=80'
+      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=900&q=80'
     ];
     const FALLBACK_GALLERY = [
-      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80',
-      'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=400&q=80',
-      'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=400&q=80'
+      '/assets/images/laundry/kenyan_valet_bedmaking.webp',
+      '/assets/images/laundry/westlands_dryclean_atelier.jpg',
+      'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=400&q=80'
     ];
 
     providersContainer.innerHTML = filtered.map((provider, idx) => {
