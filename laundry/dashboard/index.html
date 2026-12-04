@@ -690,7 +690,7 @@
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
                   <div><label class="field-label" for="wsLogoUpload">Business Logo (PNG / JPG / WEBP)</label><input type="file" id="wsLogoUpload" class="field-input" accept="image/*"></div>
-                  <div><label class="field-label" for="wsGalleryUpload">Client Satisfaction &amp; Work Photos (up to 4)</label><input type="file" id="wsGalleryUpload" class="field-input" accept="image/*" multiple></div>
+                  <div><label class="field-label" for="wsGalleryUpload">Client Satisfaction &amp; Work Photos (up to 12)</label><input type="file" id="wsGalleryUpload" class="field-input" accept="image/*" multiple></div>
                 </div>
                 <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
                   <input type="checkbox" id="wsExpressToggle"> Offer Express Same-Day Service (under 6 hours)
@@ -1020,7 +1020,7 @@
         };
         const logoFile = document.getElementById('wsLogoUpload')?.files?.[0];
         if (logoFile) { const u = await uploadImg(logoFile, 'logos'); if (u) updates.logo_url = u; }
-        const galFiles = Array.from(document.getElementById('wsGalleryUpload')?.files || []).slice(0, 4);
+        const galFiles = Array.from(document.getElementById('wsGalleryUpload')?.files || []).slice(0, 12);
         if (galFiles.length) {
           const urls = [];
           for (const f of galFiles) { const u = await uploadImg(f, 'gallery'); if (u) urls.push(u); }

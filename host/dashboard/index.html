@@ -625,7 +625,7 @@
           <div><label class="field-label">Bedrooms</label><input type="number" id="nrBeds" class="field-input" value="2" min="1" max="15" required></div>
           <div><label class="field-label">Bathrooms</label><input type="number" id="nrBaths" class="field-input" value="2" min="1" max="15" step="0.5" required></div>
         </div>
-        <div><label class="field-label">Cover Photo</label><input type="file" id="nrPhoto" class="field-input" accept="image/*"></div>
+        <div><label class="field-label">Residence Photos — Different Angles (up to 12)</label><input type="file" id="nrPhoto" class="field-input" accept="image/*" multiple></div>
         <button type="submit" class="btn btn-primary" style="margin-top:6px;">Publish Residence</button>
       </form>
     </div>
@@ -1012,12 +1012,17 @@
         e.preventDefault();
         const client = window.LuxeaDB.getClient();
         let coverUrl = '/assets/images/stays/westlands_loft_1.webp';
-        const file = document.getElementById('nrPhoto')?.files?.[0];
-        if (file) {
-          const path = `properties/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const uploadedGallery = [];
+        const files = Array.from(document.getElementById('nrPhoto')?.files || []).slice(0, 12);
+        for (const file of files) {
+          const path = `properties/${Date.now()}_${Math.random().toString(36).slice(2,6)}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           const { error: upErr } = await client.storage.from('lux_listings').upload(path, file, { upsert: true });
-          if (!upErr) coverUrl = client.storage.from('lux_listings').getPublicUrl(path)?.data?.publicUrl || coverUrl;
+          if (!upErr) {
+            const url = client.storage.from('lux_listings').getPublicUrl(path)?.data?.publicUrl;
+            if (url) uploadedGallery.push(url);
+          }
         }
+        if (uploadedGallery.length > 0) coverUrl = uploadedGallery[0];
         const name = document.getElementById('nrName').value.trim();
         const kes = Number(document.getElementById('nrKes').value) || 25000;
         const area = document.getElementById('nrArea').value.trim();
@@ -1035,6 +1040,7 @@
           bedrooms: parseInt(document.getElementById('nrBeds').value, 10) || 2,
           bathrooms: parseFloat(document.getElementById('nrBaths').value) || 2,
           cover_image_url: coverUrl,
+          gallery_images: uploadedGallery.length > 0 ? uploadedGallery : [coverUrl],
           owner_id: activeUser.id,
           host_ref_id: activeHost?.ref_id || null,
           is_available: true,

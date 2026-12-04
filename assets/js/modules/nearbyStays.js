@@ -306,15 +306,29 @@ export function initNearbyStays(containerId = 'locationSectionsContainer') {
           });
         };
 
+        // Smooth hover-to-preview alternate angle of the same residence
+        let hoverTimer = null;
+        let userClickedCarousel = false;
+        card.addEventListener('mouseenter', () => {
+          if (userClickedCarousel || gallery.length < 2) return;
+          hoverTimer = setTimeout(() => { updateImage(1); }, 180);
+        });
+        card.addEventListener('mouseleave', () => {
+          clearTimeout(hoverTimer);
+          if (!userClickedCarousel && activeIdx !== 0) updateImage(0);
+        });
+
         prevBtn?.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
+          userClickedCarousel = true;
           updateImage(activeIdx - 1);
         });
 
         nextBtn?.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
+          userClickedCarousel = true;
           updateImage(activeIdx + 1);
         });
 

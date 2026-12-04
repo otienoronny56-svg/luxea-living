@@ -350,13 +350,14 @@ export function initHostForm(formId = 'luxeaHostForm') {
     photosInput.addEventListener('change', () => {
       if (photosGallery && photosInput.files) {
         photosGallery.innerHTML = '';
-        const count = photosInput.files.length;
+        const selectedFiles = Array.from(photosInput.files).slice(0, 12);
+        const count = selectedFiles.length;
         if (photosText) {
-          photosText.textContent = count >= 3 
-            ? `✓ ${count} Photos Selected` 
-            : `${count} of 3 minimum photos selected`;
+          photosText.textContent = count >= 3
+            ? `✓ ${count} Photo${count === 1 ? '' : 's'} Selected (max 12)`
+            : `${count} of 3 minimum photos selected (up to 12 allowed)`;
         }
-        Array.from(photosInput.files).forEach(file => {
+        selectedFiles.forEach(file => {
           const img = document.createElement('img');
           img.className = 'photo-thumb-item';
           img.src = URL.createObjectURL(file);

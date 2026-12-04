@@ -279,7 +279,7 @@
 
     uploadListingPhotos: async function (files, folder = 'properties') {
       if (!files || files.length === 0) return [];
-      const fileList = Array.from(files).slice(0, 6);
+      const fileList = Array.from(files).slice(0, 12);
       const results = await Promise.all(fileList.map((f) => this.uploadListingPhoto(f, folder)));
       return results.filter(Boolean);
     },

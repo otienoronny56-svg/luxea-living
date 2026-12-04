@@ -383,7 +383,7 @@
                     <input type="file" id="wsLogoUpload" class="form-control" accept="image/*">
                   </div>
                   <div class="form-group">
-                    <label class="form-label" for="wsGalleryUpload">Upload Client Satisfaction Photos (up to 4)</label>
+                    <label class="form-label" for="wsGalleryUpload">Upload Client Satisfaction Photos (up to 12)</label>
                     <input type="file" id="wsGalleryUpload" class="form-control" accept="image/*" multiple>
                   </div>
                 </div>
@@ -575,7 +575,7 @@
                 <input type="file" id="regLogoFile" class="form-control" accept="image/*">
               </div>
               <div class="form-group">
-                <label class="form-label" for="regGalleryFiles">Work &amp; Client Satisfaction Photos (up to 4)</label>
+                <label class="form-label" for="regGalleryFiles">Work &amp; Client Satisfaction Photos (up to 12)</label>
                 <input type="file" id="regGalleryFiles" class="form-control" accept="image/*" multiple>
               </div>
             </div>
@@ -967,7 +967,7 @@
           const url = await uploadImg(logoFile, 'logos');
           if (url) updates.logo_url = url;
         }
-        const galFiles = Array.from(document.getElementById('wsGalleryUpload')?.files || []).slice(0, 4);
+        const galFiles = Array.from(document.getElementById('wsGalleryUpload')?.files || []).slice(0, 12);
         if (galFiles.length > 0) {
           const urls = [];
           for (const f of galFiles) {

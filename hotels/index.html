@@ -368,7 +368,8 @@
             mealPlan: rm.meal_plan || 'Bed & Breakfast',
             availableUnits: rm.available_units,
             specs: `${rm.specs || 'Luxury Suite'}${rm.available_units !== undefined ? ` • ${rm.available_units} rooms left` : ''}`,
-            image: rm.image_url || dh.cover_image_url
+            image: rm.image_url || dh.cover_image_url,
+            gallery: Array.isArray(rm.gallery_urls) && rm.gallery_urls.length ? rm.gallery_urls.slice(0, 12) : [rm.image_url || dh.cover_image_url]
           }))
         })).filter(dh => dh.rooms.length > 0);
       }
@@ -432,6 +433,11 @@
               ${gallery.slice(0, 4).map(src => `<img src="${src}" alt="${h.name} gallery" loading="lazy">`).join('')}
             </div>
           </div>
+          ${gallery.length > 4 ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:-12px 0 24px;">
+              ${gallery.slice(4, 12).map(src => `<img src="${src}" alt="${h.name} extra angle" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:12px;">`).join('')}
+            </div>
+          ` : ''}
 
           <div class="hotel-detail-header">
             <div>
@@ -451,13 +457,20 @@
 
           <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.85rem; margin:0 0 16px;">Available Rooms &amp; Suites (${h.rooms.length})</h2>
           <div class="hotel-rooms-showcase">
-            ${h.rooms.map(r => `
-              <div class="hotel-room-card">
-                <img src="${r.image || h.image}" alt="${r.name}" loading="lazy">
+            ${h.rooms.map((r, rIdx) => {
+              const roomImgs = (Array.isArray(r.gallery) && r.gallery.length ? r.gallery : [r.image || h.image]).slice(0, 12);
+              return `
+              <div class="hotel-room-card" data-room-idx="${rIdx}">
+                <img src="${roomImgs[0]}" alt="${r.name}" class="hotel-room-main-img" loading="lazy">
                 <div class="hotel-room-card-body">
                   <div>
                     <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.4rem; margin:0 0 4px;">${r.name}</h3>
                     <div style="font-size:0.82rem; color:#604D42;">${r.specs}</div>
+                    ${roomImgs.length > 1 ? `
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                        ${roomImgs.map((src, i) => `<img src="${src}" alt="${r.name} angle ${i + 1}" class="hotel-room-angle-thumb" data-src="${src}" style="width:46px;height:36px;object-fit:cover;border-radius:7px;cursor:pointer;border:2px solid ${i === 0 ? '#B28756' : 'transparent'};">`).join('')}
+                      </div>
+                    ` : ''}
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid rgba(178,135,86,0.16);">
                     <div style="font-size:1.08rem; font-weight:800; color:#241812;" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)} <small style="font-size:0.74rem; font-weight:500; color:#756256;">/ night</small></div>
@@ -465,7 +478,8 @@
                   </div>
                 </div>
               </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `;
 
@@ -475,6 +489,30 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         window.history.replaceState(null, '', `?hotel=${encodeURIComponent(h.id)}`);
         window.LuxeaCurrency?.refreshPrices?.();
+
+        detailSection.querySelectorAll('.hotel-room-card').forEach(rc => {
+          const mainImg = rc.querySelector('.hotel-room-main-img');
+          const thumbs = Array.from(rc.querySelectorAll('.hotel-room-angle-thumb'));
+          if (!mainImg || thumbs.length < 2) return;
+          let picked = false;
+          let hoverT = null;
+          thumbs.forEach(t => {
+            t.addEventListener('click', (e) => {
+              e.stopPropagation();
+              picked = true;
+              mainImg.src = t.dataset.src;
+              thumbs.forEach(x => { x.style.borderColor = x === t ? '#B28756' : 'transparent'; });
+            });
+          });
+          rc.addEventListener('mouseenter', () => {
+            if (picked) return;
+            hoverT = setTimeout(() => { mainImg.src = thumbs[1].dataset.src; }, 180);
+          });
+          rc.addEventListener('mouseleave', () => {
+            clearTimeout(hoverT);
+            if (!picked) mainImg.src = thumbs[0].dataset.src;
+          });
+        });
 
         detailSection.querySelectorAll('.book-hotel-room-btn').forEach(btn => {
           btn.addEventListener('click', () => openRoomBookingModal(h, {
@@ -591,6 +629,19 @@
       });
 
       grid.querySelectorAll('.hotel-card').forEach(card => {
+        const h = list.find(item => item.id === card.dataset.hotelId);
+        const imgEl = card.querySelector('.hotel-media img');
+        const altAngle = h && Array.isArray(h.gallery) ? h.gallery.find(src => src && src !== h.image) : null;
+        if (imgEl && altAngle) {
+          let hoverTimer = null;
+          card.addEventListener('mouseenter', () => {
+            hoverTimer = setTimeout(() => { imgEl.src = altAngle; }, 180);
+          });
+          card.addEventListener('mouseleave', () => {
+            clearTimeout(hoverTimer);
+            imgEl.src = h.image;
+          });
+        }
         card.addEventListener('click', () => openHotelDetail(card.dataset.hotelId));
       });
 

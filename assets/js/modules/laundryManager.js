@@ -252,7 +252,7 @@ export function initLaundryManager() {
         ? `<img src="${provider.logo_url}" alt="${provider.business_name} logo" loading="lazy">`
         : `<span>${initials}</span>`;
       const gallery = (Array.isArray(provider.gallery_urls) && provider.gallery_urls.length > 0)
-        ? provider.gallery_urls.slice(0, 3)
+        ? provider.gallery_urls.slice(0, 12)
         : FALLBACK_GALLERY;
 
       return `
@@ -352,8 +352,8 @@ export function initLaundryManager() {
                 ${(p.coverage_areas || []).map(a => `<span class="provider-area-tag">${a}</span>`).join('')}
               </div>
               <div style="font-size:0.74rem;font-weight:700;color:#8C6436;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">✦ Client Satisfaction &amp; Quality Gallery</div>
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-                ${gallery.slice(0, 3).map(img => `<img src="${img}" alt="Client work showcase" style="width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(178,135,86,0.2);">`).join('')}
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;">
+                ${gallery.slice(0, 12).map(img => `<img src="${img}" alt="Client work showcase" style="width:100%;height:84px;object-fit:cover;border-radius:10px;border:1px solid rgba(178,135,86,0.2);">`).join('')}
               </div>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -844,7 +844,7 @@ export function initLaundryManager() {
     const logoFile = regForm.querySelector('#regLogoFile')?.files?.[0];
     if (logoFile) logoUrl = await uploadLaundryImg(logoFile, 'logos');
 
-    const galleryFiles = Array.from(regForm.querySelector('#regGalleryFiles')?.files || []).slice(0, 4);
+    const galleryFiles = Array.from(regForm.querySelector('#regGalleryFiles')?.files || []).slice(0, 12);
     for (const f of galleryFiles) {
       const url = await uploadLaundryImg(f, 'gallery');
       if (url) galleryUrls.push(url);

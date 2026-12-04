@@ -502,7 +502,7 @@
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
                   <div><label class="field-label">Update Hotel Cover Photo</label><input type="file" id="hpCoverFile" class="field-input" accept="image/*"></div>
-                  <div><label class="field-label">Upload Hotel Gallery Photos (up to 4)</label><input type="file" id="hpGalleryFiles" class="field-input" accept="image/*" multiple></div>
+                  <div><label class="field-label">Upload Hotel Gallery Photos (up to 12)</label><input type="file" id="hpGalleryFiles" class="field-input" accept="image/*" multiple></div>
                 </div>
                 <div><button type="submit" class="btn btn-primary">Save Hotel Profile</button></div>
               </form>
@@ -597,7 +597,7 @@
           </div>
           <div><label class="field-label">Room Specs</label><input type="text" id="rmSpecs" class="field-input" placeholder="1 King • 52 m² • Lounge Access" required></div>
         </div>
-        <div><label class="field-label">Room Photo</label><input type="file" id="rmPhoto" class="field-input" accept="image/*"></div>
+        <div><label class="field-label">Room Photos — Multiple Angles (up to 12)</label><input type="file" id="rmPhoto" class="field-input" accept="image/*" multiple></div>
         <button type="submit" class="btn btn-primary" style="margin-top:6px;">Add Room Category</button>
       </form>
     </div>
@@ -971,12 +971,17 @@
         e.preventDefault();
         const client = window.LuxeaDB.getClient();
         let imgUrl = activeHotel.cover_image_url || '/assets/images/hotels/urban_hotel_suite.webp';
-        const file = document.getElementById('rmPhoto')?.files?.[0];
-        if (file) {
-          const path = `hotels/rooms/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const roomGallery = [];
+        const files = Array.from(document.getElementById('rmPhoto')?.files || []).slice(0, 12);
+        for (const file of files) {
+          const path = `hotels/rooms/${Date.now()}_${Math.random().toString(36).slice(2,6)}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
           const { error: upErr } = await client.storage.from('lux_listings').upload(path, file, { upsert: true });
-          if (!upErr) imgUrl = client.storage.from('lux_listings').getPublicUrl(path)?.data?.publicUrl || imgUrl;
+          if (!upErr) {
+            const url = client.storage.from('lux_listings').getPublicUrl(path)?.data?.publicUrl;
+            if (url) roomGallery.push(url);
+          }
         }
+        if (roomGallery.length > 0) imgUrl = roomGallery[0];
         const units = Math.max(1, parseInt(document.getElementById('rmUnits').value, 10) || 5);
         const { error } = await client.from('lux_hotel_rooms').insert([{
           hotel_id: activeHotel.id,
@@ -986,7 +991,8 @@
           available_units: units,
           meal_plan: document.getElementById('rmMeal').value,
           specs: document.getElementById('rmSpecs').value.trim(),
-          image_url: imgUrl
+          image_url: imgUrl,
+          gallery_urls: roomGallery.length > 0 ? roomGallery : [imgUrl]
         }]);
         if (error) { toast(error.message); return; }
         newRoomModal.classList.add('hidden');
@@ -1062,7 +1068,7 @@
         };
         const coverF = document.getElementById('hpCoverFile')?.files?.[0];
         if (coverF) { const u = await uploadImg(coverF, 'covers'); if (u) updates.cover_image_url = u; }
-        const galFiles = Array.from(document.getElementById('hpGalleryFiles')?.files || []).slice(0, 4);
+        const galFiles = Array.from(document.getElementById('hpGalleryFiles')?.files || []).slice(0, 12);
         if (galFiles.length) {
           const urls = [];
           for (const f of galFiles) { const u = await uploadImg(f, 'gallery'); if (u) urls.push(u); }

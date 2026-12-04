@@ -764,15 +764,28 @@
               dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
             };
 
+            let hoverTimer = null;
+            let userManualNav = false;
+            card.addEventListener('mouseenter', () => {
+              if (userManualNav || gallery.length < 2) return;
+              hoverTimer = setTimeout(() => { updateImg(1); }, 180);
+            });
+            card.addEventListener('mouseleave', () => {
+              clearTimeout(hoverTimer);
+              if (!userManualNav && activeIdx !== 0) updateImg(0);
+            });
+
             prevBtn?.addEventListener('click', (e) => {
               e.preventDefault();
               e.stopPropagation();
+              userManualNav = true;
               updateImg(activeIdx - 1);
             });
 
             nextBtn?.addEventListener('click', (e) => {
               e.preventDefault();
               e.stopPropagation();
+              userManualNav = true;
               updateImg(activeIdx + 1);
             });
 
