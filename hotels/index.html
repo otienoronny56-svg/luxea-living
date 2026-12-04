@@ -346,7 +346,36 @@
           }));
       }
 
-      const list = [...HOTELS, ...extraHotels];
+      // Include live hotels + room inventory from public.lux_hotels & hotel-type lux_properties
+      let liveDbHotels = [];
+      if (window.LuxeaDB?.fetchHotelsWithRooms) {
+        const dbRows = await window.LuxeaDB.fetchHotelsWithRooms();
+        liveDbHotels = (dbRows || []).map(dh => ({
+          id: dh.slug || dh.id,
+          dbHotelId: dh.id,
+          name: dh.name,
+          area: dh.area || dh.city || 'Nairobi',
+          image: dh.cover_image_url || '/assets/images/hotels/jw_marriott_day.webp',
+          gallery: Array.isArray(dh.gallery_urls) && dh.gallery_urls.length ? dh.gallery_urls : [dh.cover_image_url || '/assets/images/hotels/jw_marriott_night.webp'],
+          rating: `★ ${dh.rating || '4.98'}`,
+          reviewsCount: dh.reviews_count || 48,
+          description: dh.description,
+          amenities: Array.isArray(dh.amenities) ? dh.amenities : ['Verified Partner', 'Direct Concierge'],
+          rooms: (dh.lux_hotel_rooms || []).map(rm => ({
+            roomId: rm.id,
+            name: rm.name,
+            kes: Number(rm.price_per_night_kes) || 25000,
+            mealPlan: rm.meal_plan || 'Bed & Breakfast',
+            availableUnits: rm.available_units,
+            specs: `${rm.specs || 'Luxury Suite'}${rm.available_units !== undefined ? ` • ${rm.available_units} rooms left` : ''}`,
+            image: rm.image_url || dh.cover_image_url
+          }))
+        })).filter(dh => dh.rooms.length > 0);
+      }
+
+      const dbNames = new Set(liveDbHotels.map(d => d.name.trim().toLowerCase()));
+      const mergedStatic = HOTELS.filter(s => !dbNames.has(s.name.trim().toLowerCase()));
+      const list = [...liveDbHotels, ...mergedStatic, ...extraHotels];
       const countEl = document.getElementById('hotelsCountLabel');
       if (countEl) countEl.textContent = `${list.length} Verified Luxury Partner Hotels`;
 
@@ -432,7 +461,7 @@
                   </div>
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid rgba(178,135,86,0.16);">
                     <div style="font-size:1.08rem; font-weight:800; color:#241812;" data-kes="${r.kes}" data-per-night="true">${fmt(r.kes)} <small style="font-size:0.74rem; font-weight:500; color:#756256;">/ night</small></div>
-                    <a href="https://wa.me/254700000000?text=${encodeURIComponent(`Hello Luxea Concierge, I would like to book "${r.name}" at ${h.name} (${fmt(r.kes)}/night).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Book This Room →</a>
+                    <button type="button" class="btn btn-primary btn-sm book-hotel-room-btn" data-room-name="${r.name.replace(/"/g, '&quot;')}" data-room-id="${r.roomId || ''}" data-room-kes="${r.kes}" data-room-meal="${(r.mealPlan || 'Bed & Breakfast').replace(/"/g, '&quot;')}">Book This Room →</button>
                   </div>
                 </div>
               </div>
@@ -447,6 +476,15 @@
         window.history.replaceState(null, '', `?hotel=${encodeURIComponent(h.id)}`);
         window.LuxeaCurrency?.refreshPrices?.();
 
+        detailSection.querySelectorAll('.book-hotel-room-btn').forEach(btn => {
+          btn.addEventListener('click', () => openRoomBookingModal(h, {
+            roomId: btn.dataset.roomId || null,
+            name: btn.dataset.roomName,
+            kes: Number(btn.dataset.roomKes) || 25000,
+            mealPlan: btn.dataset.roomMeal || 'Bed & Breakfast'
+          }));
+        });
+
         document.getElementById('backToHotelsBtn')?.addEventListener('click', () => {
           detailSection.classList.remove('active');
           if (browseSection) browseSection.style.display = '';
@@ -455,6 +493,102 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
+
+      // Instant Hotel Room Reservation Modal (Syncs directly to Front-Desk Workspace + WhatsApp Concierge)
+      const modalBackdrop = document.createElement('div');
+      modalBackdrop.style.cssText = 'position:fixed;inset:0;background:rgba(24,16,12,0.62);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:200;';
+      modalBackdrop.innerHTML = `
+        <div style="width:100%;max-width:480px;background:#FFF;border-radius:18px;padding:24px;border:1px solid rgba(178,135,86,0.28);box-shadow:0 24px 50px rgba(24,16,12,0.22);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px;">
+            <div>
+              <div id="hrModalHotel" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#8C6436;">HOTEL</div>
+              <h3 id="hrModalRoom" style="margin:3px 0 0;font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:#241812;">Suite</h3>
+            </div>
+            <button type="button" id="hrCloseBtn" style="background:#F9F6F0;border:1px solid rgba(178,135,86,0.25);border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>
+          </div>
+          <form id="hrBookingForm" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">Check-In</label><input type="date" id="hrCheckIn" class="form-control" required></div>
+              <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">Check-Out</label><input type="date" id="hrCheckOut" class="form-control" required></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">Rooms Needed</label><input type="number" id="hrRoomsQty" class="form-control" value="1" min="1" max="15" required></div>
+              <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">Guests</label><input type="number" id="hrGuestsQty" class="form-control" value="2" min="1" max="20" required></div>
+            </div>
+            <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">Full Name</label><input type="text" id="hrGuestName" class="form-control" placeholder="Your full name" required></div>
+            <div><label style="display:block;font-size:0.75rem;font-weight:700;margin-bottom:4px;">WhatsApp / Phone Number</label><input type="tel" id="hrGuestPhone" class="form-control" placeholder="+254 7XX XXX XXX" required></div>
+            <div style="background:#FDFBF7;padding:12px 14px;border-radius:12px;border:1px solid rgba(178,135,86,0.2);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:0.82rem;color:#604D42;">Estimated Stay Total</span>
+              <strong id="hrTotalDisplay" style="font-size:1.1rem;color:#241812;">KSh 0</strong>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;">Reserve Room &amp; Confirm via Concierge →</button>
+          </form>
+        </div>
+      `;
+      document.body.appendChild(modalBackdrop);
+
+      let selectedHotelCtx = null;
+      let selectedRoomCtx = null;
+      const todayIso = new Date().toISOString().split('T')[0];
+      const tmrIso = new Date(Date.now() + 86400000 * 2).toISOString().split('T')[0];
+
+      function recalcHotelModalTotal() {
+        if (!selectedRoomCtx) return;
+        const cin = document.getElementById('hrCheckIn').value;
+        const cout = document.getElementById('hrCheckOut').value;
+        const qty = Math.max(1, parseInt(document.getElementById('hrRoomsQty').value, 10) || 1);
+        const nights = Math.max(1, Math.round((new Date(cout) - new Date(cin)) / 86400000) || 1);
+        const totalKes = selectedRoomCtx.kes * qty * nights;
+        document.getElementById('hrTotalDisplay').textContent = fmt(totalKes);
+        return { nights, qty, totalKes };
+      }
+
+      function openRoomBookingModal(hotel, room) {
+        selectedHotelCtx = hotel;
+        selectedRoomCtx = room;
+        document.getElementById('hrModalHotel').textContent = hotel.name;
+        document.getElementById('hrModalRoom').textContent = `${room.name} (${room.mealPlan || 'B&B'})`;
+        document.getElementById('hrCheckIn').value = todayIso;
+        document.getElementById('hrCheckOut').value = tmrIso;
+        recalcHotelModalTotal();
+        modalBackdrop.style.display = 'flex';
+      }
+
+      document.getElementById('hrCloseBtn')?.addEventListener('click', () => { modalBackdrop.style.display = 'none'; });
+      ['hrCheckIn','hrCheckOut','hrRoomsQty'].forEach(id => document.getElementById(id)?.addEventListener('change', recalcHotelModalTotal));
+
+      document.getElementById('hrBookingForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedHotelCtx || !selectedRoomCtx) return;
+        const { nights, qty, totalKes } = recalcHotelModalTotal();
+        const cin = document.getElementById('hrCheckIn').value;
+        const cout = document.getElementById('hrCheckOut').value;
+        const gName = document.getElementById('hrGuestName').value.trim();
+        const gPhone = document.getElementById('hrGuestPhone').value.trim();
+        const gCount = parseInt(document.getElementById('hrGuestsQty').value, 10) || 2;
+
+        let refSuffix = '';
+        if (selectedHotelCtx.dbHotelId && window.LuxeaDB?.createHotelReservation) {
+          const res = await window.LuxeaDB.createHotelReservation({
+            hotel_id: selectedHotelCtx.dbHotelId,
+            room_id: selectedRoomCtx.roomId,
+            room_name: selectedRoomCtx.name,
+            rooms_booked: qty,
+            guest_name: gName,
+            guest_phone: gPhone,
+            guests_count: gCount,
+            meal_plan: selectedRoomCtx.mealPlan,
+            check_in: cin,
+            check_out: cout,
+            total_kes: totalKes
+          });
+          if (res?.success && res.reservation_code) refSuffix = ` (Ref: ${res.reservation_code})`;
+        }
+
+        modalBackdrop.style.display = 'none';
+        const msg = `Hello Luxea Concierge, my name is ${gName} (${gPhone}). I would like to reserve ${qty}x "${selectedRoomCtx.name}" at ${selectedHotelCtx.name} from ${cin} to ${cout} (${nights} night${nights > 1 ? 's' : ''}, ${gCount} guest${gCount > 1 ? 's' : ''}). Total: ${fmt(totalKes)}${refSuffix}.`;
+        window.open(`https://wa.me/254745806488?text=${encodeURIComponent(msg)}`, '_blank');
+      });
 
       grid.querySelectorAll('.hotel-card').forEach(card => {
         card.addEventListener('click', () => openHotelDetail(card.dataset.hotelId));

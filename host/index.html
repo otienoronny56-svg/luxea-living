@@ -20,6 +20,11 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js?v=2.8.0"></script>
   <script src="/assets/js/supabase.js?v=2.8.0"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).get('mode') === 'manage') {
+      window.location.replace('/host/dashboard');
+    }
+  </script>
 </head>
 <body>
 
@@ -192,7 +197,7 @@
               </p>
               <div class="concierge-contact-row">
                 <span>💬 WhatsApp / Phone:</span>
-                <strong>+254 757 912 429</strong>
+                <strong>+254 745 806 488</strong>
               </div>
               <div class="concierge-contact-row">
                 <span>✉️ Email:</span>
@@ -863,7 +868,7 @@
 
           <!-- Action Buttons -->
           <div style="display: flex; flex-direction: column; gap: 10px; max-width: 440px; margin: 0 auto;">
-            <a id="pendingWhatsAppBtn" href="https://wa.me/254757912429" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content: center; gap: 8px; text-decoration: none;">
+            <a id="pendingWhatsAppBtn" href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content: center; gap: 8px; text-decoration: none;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 16.67c-1.5 0-2.96-.39-4.24-1.13l-.3-.18-3.15.83.84-3.07-.2-.32A7.918 7.918 0 0 1 4.12 11.9c0-4.37 3.56-7.93 7.93-7.93 2.12 0 4.11.83 5.61 2.33 1.5 1.5 2.33 3.49 2.33 5.61 0 4.38-3.56 7.94-7.94 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
               <span>Fast-Track with Admins on WhatsApp</span>
             </a>
@@ -1008,7 +1013,7 @@
         </div>
 
         <div style="display:flex; flex-direction:column; gap:10px;">
-          <a id="modalPendingWaBtn" href="https://wa.me/254757912429" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center; gap:8px; text-decoration:none; padding: 12px 20px;">
+          <a id="modalPendingWaBtn" href="https://wa.me/254745806488" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content:center; gap:8px; text-decoration:none; padding: 12px 20px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 16.67c-1.5 0-2.96-.39-4.24-1.13l-.3-.18-3.15.83.84-3.07-.2-.32A7.918 7.918 0 0 1 4.12 11.9c0-4.37 3.56-7.93 7.93-7.93 2.12 0 4.11.83 5.61 2.33 1.5 1.5 2.33 3.49 2.33 5.61 0 4.38-3.56 7.94-7.94 7.94zm4.35-5.95c-.24-.12-1.41-.7-1.63-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.47-.39-.41-.54-.42l-.46-.01c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.41-.58 1.61-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
             <span>Fast-Track with Admins on WhatsApp</span>
           </a>
@@ -1258,7 +1263,7 @@
 
             const waText = encodeURIComponent(`Hello Ronald & Dennis, my name is ${hostName}. I registered my property "${propName}" on Luxea Living (Ref: ${refId}). Could you please update me on the verification review status?`);
             if (pWaBtn) {
-              pWaBtn.href = `https://wa.me/254757912429?text=${waText}`;
+              pWaBtn.href = `https://wa.me/254745806488?text=${waText}`;
             }
 
             // Populate and show communicative pop-up modal
@@ -1274,7 +1279,7 @@
             }
             if (mRef) mRef.textContent = refId;
             if (mProp) mProp.textContent = propName;
-            if (mWaBtn) mWaBtn.href = `https://wa.me/254757912429?text=${waText}`;
+            if (mWaBtn) mWaBtn.href = `https://wa.me/254745806488?text=${waText}`;
 
             // Auto-open modal unless explicitly silenced
             if (pendingNoticeModal && !opts.silentModal) {

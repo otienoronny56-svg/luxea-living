@@ -617,7 +617,7 @@ export function initHostOps() {
         const userSession = JSON.parse(localStorage.getItem('luxea_user_session') || 'null');
         await window.LuxeaDB.createLaundryOrder({
           customerName: userSession?.name || 'Host Turnover',
-          customerPhone: userSession?.phone || b.guest_phone || '0700000000',
+          customerPhone: userSession?.phone || b.guest_phone || '0745806488',
           orderType: 'host_turnover',
           propertyName: b.property_name,
           locationArea: 'Nairobi',

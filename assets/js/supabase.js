@@ -1097,6 +1097,83 @@
       return { success: true, data };
     },
 
+    getCurrentHostPartner: async function () {
+      const client = this.getClient();
+      if (!client) return null;
+      const { data: userData } = await client.auth.getUser();
+      const u = userData?.user;
+      if (!u) return null;
+
+      let { data } = await client
+        .from('lux_hosts')
+        .select('*')
+        .eq('user_id', u.id)
+        .maybeSingle();
+
+      if (!data && u.email) {
+        const res = await client
+          .from('lux_hosts')
+          .select('*')
+          .ilike('email', u.email)
+          .maybeSingle();
+        data = res.data || null;
+      }
+      return data || null;
+    },
+
+    getCurrentHotelPartner: async function () {
+      const client = this.getClient();
+      if (!client) return null;
+      const { data: userData } = await client.auth.getUser();
+      const u = userData?.user;
+      if (!u) return null;
+
+      const { data } = await client
+        .from('lux_hotels')
+        .select('*')
+        .eq('user_id', u.id)
+        .eq('status', 'approved')
+        .maybeSingle();
+      return data || null;
+    },
+
+    fetchHotelsWithRooms: async function () {
+      const client = this.getClient();
+      if (!client) return [];
+      const { data, error } = await client
+        .from('lux_hotels')
+        .select('*, lux_hotel_rooms(*)')
+        .eq('status', 'approved')
+        .order('created_at', { ascending: true });
+      if (error) return [];
+      return data || [];
+    },
+
+    createHotelReservation: async function (payload = {}) {
+      const client = this.getClient();
+      if (!client) return { success: false, error: 'Database unavailable' };
+      const code = `LXR-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      const row = {
+        reservation_code: code,
+        hotel_id: payload.hotel_id,
+        room_id: payload.room_id || null,
+        room_name: payload.room_name || 'Standard Suite',
+        rooms_booked: Math.max(1, parseInt(payload.rooms_booked, 10) || 1),
+        guest_name: (payload.guest_name || 'Luxea Guest').trim(),
+        guest_phone: (payload.guest_phone || '').trim() || null,
+        guest_email: (payload.guest_email || '').trim().toLowerCase() || null,
+        guests_count: Math.max(1, parseInt(payload.guests_count, 10) || 2),
+        meal_plan: payload.meal_plan || 'Bed & Breakfast',
+        check_in: payload.check_in,
+        check_out: payload.check_out,
+        total_kes: Number(payload.total_kes) || 0,
+        special_requests: payload.special_requests || null
+      };
+      const { error } = await client.from('lux_hotel_reservations').insert([row]);
+      if (error) return { success: false, error: error.message };
+      return { success: true, reservation_code: code };
+    },
+
     // =========================================================================
     // 7. BOOKINGS, HOST CALENDAR & CLIENT PAYMENT LEDGER (lux_bookings)
     // =========================================================================

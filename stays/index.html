@@ -981,7 +981,7 @@
           const waBtn = document.getElementById('whatsappConciergeBtn');
           if (waBtn) {
             const msg = `Hello Luxea Concierge, I would like to reserve "${stay.name}" in ${stay.location.split('•')[0].trim()} for ${nights} night(s) (${cinVal} to ${coutVal}) for ${guests} guest(s). Estimated total: ${fmtPrice(subtotal)}. Please confirm availability.`;
-            waBtn.href = `https://wa.me/254700000000?text=${encodeURIComponent(msg)}`;
+            waBtn.href = `https://wa.me/254745806488?text=${encodeURIComponent(msg)}`;
           }
         }
 
@@ -1149,7 +1149,7 @@
           }
 
           const msg = `Hello Luxea Concierge, I would like to reserve "${stay.name}" in ${stay.location.split('•')[0].trim()} for ${nights} night(s) from ${cinVal} to ${coutVal} for ${guests} guest(s). Total: ${fmtPrice(subtotal)}${codeText}.`;
-          window.open(`https://wa.me/254700000000?text=${encodeURIComponent(msg)}`, '_blank');
+          window.open(`https://wa.me/254745806488?text=${encodeURIComponent(msg)}`, '_blank');
         };
 
         const directBtn = document.getElementById('directReserveBtn');

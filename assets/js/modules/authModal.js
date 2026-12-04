@@ -193,31 +193,44 @@ export function updateHeaderAuthState() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
                 <span>Super Admin Console</span>
               </a>
-              <a href="/host?mode=manage" class="dropdown-link">
+              <a href="/host/dashboard" class="dropdown-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                <span>Host Partner Suite</span>
+                <span>Host Workspace (Airbnb)</span>
+              </a>
+              <a href="/hotels/dashboard" class="dropdown-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+                <span>Hotel Front-Desk Workspace</span>
+              </a>
+              <a href="/laundry/dashboard" class="dropdown-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/></svg>
+                <span>Laundry Valet Workspace</span>
               </a>
             ` : user.role === 'host' ? `
-              <a href="/host?mode=manage" class="dropdown-link active-link">
+              <a href="/host/dashboard" class="dropdown-link active-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-                <span>Host Suite Dashboard</span>
+                <span>Host Workspace</span>
               </a>
               <a href="/host" class="dropdown-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-                <span>Register Another Property</span>
+                <span>Register Another Residence</span>
               </a>
             ` : isLaundryPartner ? `
               <a href="/laundry/dashboard" class="dropdown-link active-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
-                <span>Laundry Partner Dashboard</span>
+                <span>Laundry Partner Workspace</span>
               </a>
             ` : ''}
 
-            <div id="luxDynamicLaundrySlot"></div>
+            <div id="luxDynamicPartnerSlot"></div>
 
             <a href="/stays" class="dropdown-link">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
               <span>Browse All Stays</span>
+            </a>
+
+            <a href="/hotels" class="dropdown-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+              <span>Browse Hotels &amp; Suites</span>
             </a>
 
             <a href="/trips" class="dropdown-link">
@@ -230,14 +243,7 @@ export function updateHeaderAuthState() {
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 <span>Host with Luxea</span>
               </a>
-            ` : isLaundryPartner ? `
-              <a href="/laundry/dashboard" class="dropdown-link active-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
-                <span>Laundry Partner Dashboard</span>
-              </a>
             ` : ''}
-
-            <div id="luxDynamicLaundrySlot"></div>
 
             <div class="dropdown-divider"></div>
 
@@ -263,25 +269,45 @@ export function updateHeaderAuthState() {
         await handleSignOut();
       });
 
-      // Dynamically detect approved Laundry Valet Partners and show their Dashboard link
-      if (!isLaundryPartner && window.LuxeaDB && typeof window.LuxeaDB.getCurrentLaundryPartner === 'function') {
-        window.LuxeaDB.getCurrentLaundryPartner().then((partner) => {
-          if (!partner) return;
-          const slot = authContainer.querySelector('#luxDynamicLaundrySlot');
-          if (slot) {
-            slot.innerHTML = `
-              <a href="/laundry/dashboard" class="dropdown-link active-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
-                <span>Laundry Partner Dashboard</span>
+      // Dynamically detect approved Hotel, Host, and Laundry Partners
+      if (!isAdmin && window.LuxeaDB) {
+        Promise.all([
+          typeof window.LuxeaDB.getCurrentHotelPartner === 'function' ? window.LuxeaDB.getCurrentHotelPartner().catch(() => null) : Promise.resolve(null),
+          !isLaundryPartner && typeof window.LuxeaDB.getCurrentLaundryPartner === 'function' ? window.LuxeaDB.getCurrentLaundryPartner().catch(() => null) : Promise.resolve(null),
+          user.role !== 'host' && typeof window.LuxeaDB.getCurrentHostPartner === 'function' ? window.LuxeaDB.getCurrentHostPartner().catch(() => null) : Promise.resolve(null)
+        ]).then(([hotelPartner, laundryPartner, hostPartner]) => {
+          const slot = authContainer.querySelector('#luxDynamicPartnerSlot');
+          const badge = authContainer.querySelector('.user-info-role');
+          let linksHtml = '';
+          if (hotelPartner) {
+            linksHtml += `
+              <a href="/hotels/dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+                <span>Hotel Front-Desk Workspace</span>
               </a>
             `;
+            if (badge) { badge.textContent = 'Hotel Partner'; badge.className = 'user-info-role badge-host'; }
           }
-          const badge = authContainer.querySelector('.user-info-role');
-          if (badge && !isAdmin && user.role !== 'host') {
-            badge.textContent = 'Laundry Valet Partner';
-            badge.className = 'user-info-role badge-host';
+          if (hostPartner) {
+            linksHtml += `
+              <a href="/host/dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span>Host Workspace</span>
+              </a>
+            `;
+            if (badge && !hotelPartner) { badge.textContent = 'Host Partner'; badge.className = 'user-info-role badge-host'; }
           }
-        }).catch(() => {});
+          if (laundryPartner) {
+            linksHtml += `
+              <a href="/laundry/dashboard" class="dropdown-link active-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M7 7h.01M11 7h.01"/></svg>
+                <span>Laundry Partner Workspace</span>
+              </a>
+            `;
+            if (badge && !hotelPartner && !hostPartner) { badge.textContent = 'Laundry Valet Partner'; badge.className = 'user-info-role badge-host'; }
+          }
+          if (slot && linksHtml) slot.innerHTML = linksHtml;
+        });
       }
     } else {
       authContainer.innerHTML = `
