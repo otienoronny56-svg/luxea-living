@@ -1104,20 +1104,12 @@
       const u = userData?.user;
       if (!u) return null;
 
-      let { data } = await client
+      const { data } = await client
         .from('lux_hosts')
         .select('*')
         .eq('user_id', u.id)
+        .eq('review_status', 'approved')
         .maybeSingle();
-
-      if (!data && u.email) {
-        const res = await client
-          .from('lux_hosts')
-          .select('*')
-          .ilike('email', u.email)
-          .maybeSingle();
-        data = res.data || null;
-      }
       return data || null;
     },
 
@@ -1142,7 +1134,7 @@
       if (!client) return [];
       const { data, error } = await client
         .from('lux_hotels')
-        .select('*, lux_hotel_rooms(*)')
+        .select('id, ref_id, name, slug, area, city, star_rating, rating, reviews_count, description, amenities, cover_image_url, gallery_urls, phone, status, is_available, is_demo, created_at, lux_hotel_rooms(*)')
         .eq('status', 'approved')
         .order('created_at', { ascending: true });
       if (error) return [];

@@ -266,7 +266,8 @@
     <div class="auth-gate-card">
       <div class="rail-monogram" style="margin:0 auto 14px;width:44px;height:44px;font-size:1.5rem;">L</div>
       <h1 style="font-family:var(--font-serif);font-size:1.9rem;margin:0 0 8px;">Host Partner Workspace</h1>
-      <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 22px;line-height:1.5;">Sign in with your approved Luxea Airbnb / Residence Host account to manage villas, penthouses, calendar availability, guest stays, and payouts.</p>
+      <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0 0 16px;line-height:1.5;">Sign in with your approved Luxea Airbnb / Residence Host account to manage villas, penthouses, calendar availability, guest stays, and payouts.</p>
+      <div id="wsGateNotice" class="hidden" style="margin-bottom:14px;padding:10px 12px;border-radius:10px;background:#FEF3C7;color:#92400E;font-size:0.78rem;font-weight:600;text-align:left;border:1px solid #FDE68A;"></div>
       <form id="wsInlineLoginForm" style="display:flex;flex-direction:column;gap:12px;text-align:left;">
         <div>
           <label class="field-label" for="wsLoginEmail">Host Email</label>
@@ -712,6 +713,7 @@
       document.getElementById('wsInlineLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const client = window.LuxeaDB.getClient();
+        await client.auth.signOut().catch(() => {});
         const { error } = await client.auth.signInWithPassword({
           email: document.getElementById('wsLoginEmail').value.trim(),
           password: document.getElementById('wsLoginPassword').value
@@ -948,14 +950,19 @@
           root.classList.add('hidden');
           return;
         }
+        const noticeEl = document.getElementById('wsGateNotice');
         activeHost = await window.LuxeaDB.getCurrentHostPartner();
-        const { data: prof } = await client.from('lux_profiles').select('*').eq('id', activeUser.id).maybeSingle();
-        const isAllowed = Boolean(activeHost) || prof?.role === 'host' || prof?.role === 'super_admin' || prof?.role === 'admin';
-        if (!isAllowed) {
+        if (!activeHost) {
+          if (noticeEl && activeUser?.email) {
+            noticeEl.textContent = `Currently signed in as ${activeUser.email}, which is not linked to an approved Residence Host account. Enter your Host Partner credentials below to switch accounts.`;
+            noticeEl.classList.remove('hidden');
+          }
           gate.classList.remove('hidden');
           root.classList.add('hidden');
           return;
         }
+        noticeEl?.classList.add('hidden');
+        const { data: prof } = await client.from('lux_profiles').select('*').eq('id', activeUser.id).maybeSingle();
 
         gate.classList.add('hidden');
         root.classList.remove('hidden');
