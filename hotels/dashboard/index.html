@@ -11,7 +11,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2310161D'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='44' fill='%23E2C49A'>L</text></svg>">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/assets/js/config.js?v=3.0.0"></script>
-  <script src="/assets/js/supabase.js?v=3.0.0"></script>
+  <script src="/assets/js/supabase.js?v=3.1.0"></script>
   <style>
     :root {
       --bg-canvas: #F4F5F7;
@@ -685,13 +685,18 @@
       document.getElementById('wsInlineLoginForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const client = window.LuxeaDB.getClient();
-        await client.auth.signOut().catch(() => {});
-        const { error } = await client.auth.signInWithPassword({
+        const { data, error } = await client.auth.signInWithPassword({
           email: document.getElementById('wsLoginEmail').value.trim(),
           password: document.getElementById('wsLoginPassword').value
         });
         if (error) { toast(error.message); return; }
-        boot();
+        if (data?.session) {
+          await client.auth.setSession({
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token
+          });
+        }
+        window.location.reload();
       });
       document.getElementById('wsSignOutBtn')?.addEventListener('click', async () => {
         await window.LuxeaDB.getClient().auth.signOut();
