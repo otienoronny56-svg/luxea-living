@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>About Us | Luxea Living</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css?v=4.4.0">
   <link rel="stylesheet" href="/assets/css/components.css?v=3.0.0">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%234A342A'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='serif' font-size='44' fill='%23F5F1EA'>L</text></svg>">
   <style>
@@ -22,6 +22,17 @@
     .pillar-card div { padding: 16px 18px; }
     .pillar-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
     .pillar-card p { margin: 0; font-size: 0.84rem; color: #604D42; }
+    .about-section { margin-top: 40px; }
+    .about-sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.65rem, 2.6vw, 2.2rem); margin: 0 0 14px; color: #241812; }
+    .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .how-card { background: #FFFFFF; border: 1px solid rgba(178,135,86,0.22); border-radius: 16px; padding: 20px; }
+    .how-step { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #8C6436; margin-bottom: 6px; }
+    .how-card h3 { margin: 0 0 6px; font-size: 1.08rem; color: #241812; }
+    .how-card p { margin: 0; font-size: 0.85rem; color: #604D42; line-height: 1.55; }
+    .safety-box { background: linear-gradient(135deg, #241812 0%, #3A2519 100%); color: #FFFFFF; border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .safety-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(226,196,154,0.2); border-radius: 14px; padding: 16px; }
+    .safety-item strong { display: block; font-size: 0.92rem; color: #E2C49A; margin-bottom: 4px; }
+    .safety-item span { font-size: 0.82rem; color: rgba(255,255,255,0.84); line-height: 1.5; display: block; }
   </style>
 </head>
 <body>
@@ -84,7 +95,55 @@
         </div>
       </article>
     </section>
+
+    <section id="how-it-works" class="about-section">
+      <h2 class="about-sec-title">How Luxea Works</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <span class="how-step">Step 01 • Discover</span>
+          <h3>Inspect Multi-Angle Verified Spaces</h3>
+          <p>Every residence, hotel room category, and laundry valet is audited with up to 12 real, same-space photos so what you see is exactly what you get.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-step">Step 02 • Reserve</span>
+          <h3>Book Directly in Transparent KSh</h3>
+          <p>Lock dates instantly with zero double-bookings, direct WhatsApp concierge support (+254 745 806 488), and clear nightly or per-kg pricing.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-step">Step 03 • Care &amp; Valet</span>
+          <h3>Seamless Stays &amp; Doorstep Laundry</h3>
+          <p>Pair any stay or hotel booking with same-day garment care, steam pressing, and host linen turnover from verified Nairobi &amp; coastal valets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety" class="about-section">
+      <h2 class="about-sec-title">Safety, Verification &amp; Standards</h2>
+      <div class="safety-box">
+        <div class="safety-item">
+          <strong>✓ Physical &amp; Multi-Angle Audit</strong>
+          <span>Zero stock-photo fraud. Every partner listing is verified across bedroom, bath, living, and exterior angles before going live.</span>
+        </div>
+        <div class="safety-item">
+          <strong>✓ Partner KYC &amp; Role Isolation</strong>
+          <span>Hosts, hotels, and laundry valets complete ID/business verification and operate inside strict, isolated partner workspaces.</span>
+        </div>
+        <div class="safety-item">
+          <strong>✓ Protected Payouts &amp; Data Privacy</strong>
+          <span>Sensitive M-Pesa and bank settlement details are access-controlled, encrypted in transit, and handled under Kenyan data protection standards.</span>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- Mobile Bottom Nav (All 5 Core Luxea Pillars) -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Discover</span></a>
+    <a href="/stays/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Stays</span></a>
+    <a href="/hotels/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/></svg><span>Hotels</span></a>
+    <a href="/laundry/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h2"/><path d="M15 6h2"/></svg><span>Laundry</span></a>
+    <a href="/host/" class="mobile-nav-item"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg><span>Host</span></a>
+  </nav>
 
   <script src="/assets/js/main.js?v=3.0.0"></script>
   <script type="module">
