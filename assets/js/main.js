@@ -129,3 +129,18 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleDrawer(false); });
   }
 });
+
+// Global Google Analytics 4 (Luxea Living — G-L2L9W3NPKW)
+(function () {
+  if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') return;
+  if (document.querySelector('script[src*="googletagmanager.com/gtag/js?id=G-L2L9W3NPKW"]')) return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-L2L9W3NPKW';
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = gtag;
+  gtag('js', new Date());
+  gtag('config', 'G-L2L9W3NPKW');
+})();

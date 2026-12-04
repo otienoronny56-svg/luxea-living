@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /host/dashboard/
+Disallow: /hotels/dashboard/
+Disallow: /laundry/dashboard/
+
+Sitemap: https://luxealiving.co.ke/sitemap.xml
