@@ -324,26 +324,25 @@ export function updateHeaderAuthState() {
   });
 
   const mobileNav = document.querySelector('.mobile-bottom-nav');
-  if (mobileNav && !mobileNav.querySelector('#mobileAuthNavBtn')) {
-    const authNavItem = document.createElement('a');
-    authNavItem.href = '#';
-    authNavItem.className = 'mobile-nav-item';
-    authNavItem.id = 'mobileAuthNavBtn';
-    authNavItem.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>${user ? 'Account' : 'Sign In'}</span>
-    `;
-    authNavItem.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (activeVerifiedUser) {
-        if (activeVerifiedUser.isSuperAdmin || activeVerifiedUser.role === 'admin') window.location.href = '/admin';
-        else if (activeVerifiedUser.role === 'host') window.location.href = '/host?mode=manage';
-        else window.openAuthModal();
-      } else {
+  if (mobileNav) {
+    const existingAuthBtn = mobileNav.querySelector('#mobileAuthNavBtn');
+    if (user) {
+      if (existingAuthBtn) existingAuthBtn.remove();
+    } else if (!existingAuthBtn) {
+      const authNavItem = document.createElement('a');
+      authNavItem.href = '#';
+      authNavItem.className = 'mobile-nav-item';
+      authNavItem.id = 'mobileAuthNavBtn';
+      authNavItem.innerHTML = `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Sign In</span>
+      `;
+      authNavItem.addEventListener('click', (e) => {
+        e.preventDefault();
         window.openAuthModal();
-      }
-    });
-    mobileNav.appendChild(authNavItem);
+      });
+      mobileNav.appendChild(authNavItem);
+    }
   }
 }
 
